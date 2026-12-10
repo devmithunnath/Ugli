@@ -128,22 +128,11 @@ pub(crate) fn active_project_hint_file() -> Option<PathBuf> {
             return Some(p);
         }
     }
-    #[cfg(target_os = "macos")]
-    {
-        let home = env::home_dir()?;
-        Some(home.join("Library/Application Support/Ugli/active_project.json"))
-    }
-    #[cfg(target_os = "windows")]
-    {
-        let base =
-            dirs::data_dir().or_else(|| env::home_dir().map(|h| h.join("AppData/Roaming")))?;
-        Some(base.join("Ugli/active_project.json"))
-    }
-    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-    {
-        let home = env::home_dir()?;
-        Some(home.join(".config/ugli/active_project.json"))
-    }
+    Some(
+        super::paths::OsPaths::resolve()?
+            .app_data_dir
+            .join("active_project.json"),
+    )
 }
 
 /// Record or clear the currently open Ugli project so `ugli-mcp` (`get_active_project` and MCP
@@ -264,22 +253,11 @@ pub(crate) fn editor_context_file() -> Option<PathBuf> {
             return Some(p);
         }
     }
-    #[cfg(target_os = "macos")]
-    {
-        let home = env::home_dir()?;
-        Some(home.join("Library/Application Support/Ugli/editor_context.json"))
-    }
-    #[cfg(target_os = "windows")]
-    {
-        let base =
-            dirs::data_dir().or_else(|| env::home_dir().map(|h| h.join("AppData/Roaming")))?;
-        Some(base.join("Ugli/editor_context.json"))
-    }
-    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-    {
-        let home = env::home_dir()?;
-        Some(home.join(".config/ugli/editor_context.json"))
-    }
+    Some(
+        super::paths::OsPaths::resolve()?
+            .app_data_dir
+            .join("editor_context.json"),
+    )
 }
 
 /// Publish or clear live Studio playhead & selection state so `get_editor_context` in `ugli-mcp`

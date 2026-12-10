@@ -66,9 +66,7 @@ pub fn is_valid_project_key(key: &str) -> bool {
     hex.len() == 16 && hex.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
-/// Computes a deterministic opaque URL-safe handle (`prj_<16 hex>`) for a `.ugli` package path
-/// so browser tabs (`?p=prj_...`) and SSE streams stay pinned to one video without exposing
-/// raw filesystem paths in browser URLs (`LITE-20f`).
+/// Compute a stable, opaque handle for an MCP session project.
 pub fn project_key_for_path(path: &Path) -> String {
     let canon = canonicalize_portable(path).unwrap_or_else(|_| path.to_path_buf());
     let norm = normalize_display_path(&canon);
@@ -82,8 +80,7 @@ pub fn project_key_for_path(path: &Path) -> String {
     out
 }
 
-/// Registers a `.ugli` package path in the process's project-handle table and returns its opaque
-/// `prj_<16 hex>` key for multi-tab browser isolation (`LITE-20f`).
+/// Register a project and return its opaque key.
 pub fn register_session_project_key(path: &Path) -> String {
     let canon = canonicalize_portable(path).unwrap_or_else(|_| path.to_path_buf());
     let key = project_key_for_path(&canon);
@@ -96,10 +93,7 @@ pub fn register_session_project_key(path: &Path) -> String {
 
 /// Resolves an opaque `prj_<16 hex>` key back to its registered `.ugli` package path.
 ///
-/// On an in-memory registry miss (for example, when a user refreshes an already-open
-/// `http://127.0.0.1:<port>/editor?p=prj_...` tab after a `ugli-mcp` restart), hydrates
-/// cleanly by scanning the active project hints and immediate `*.ugli` / `*.roughcut`
-/// packages under `OsPaths::projects_dir` and `SandboxPolicy::approved_roots` (`LITE-20f`).
+/// After restart, look up the active project hints and packages under approved roots.
 pub fn lookup_session_project_key(key: &str) -> Option<PathBuf> {
     if !is_valid_project_key(key) {
         return None;
@@ -840,7 +834,7 @@ pub fn get_lite_prompt(params: &Value) -> Result<Value, String> {
 }
 
 /// Resolves `args["projectKey"]` or `args["project"]` or falls back to the process-local active
-/// project (then `<app_data_dir>/lite_active_project.json` and Studio's `active_project.json`).
+/// project, then the persisted project hints in the application data directory.
 ///
 /// Explicit `projectKey` / `project` arguments never overwrite an already-active session project
 /// so concurrent chats and pinned browser tabs editing different videos stay strictly isolated

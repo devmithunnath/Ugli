@@ -29,7 +29,7 @@ pub fn set_editing_dna_dir_override(path: Option<PathBuf>) {
     }
 }
 
-/// Resolve the canonical local Editing DNA directory (`~/Library/Application Support/Ugli` on macOS).
+/// Resolve the canonical local Editing DNA directory.
 pub fn default_editing_dna_dir() -> Result<PathBuf, EditingDnaError> {
     if let Ok(guard) = EDITING_DNA_DIR_OVERRIDE.lock()
         && let Some(explicit) = guard.as_ref()
@@ -42,17 +42,11 @@ pub fn default_editing_dna_dir() -> Result<PathBuf, EditingDnaError> {
             return Ok(p);
         }
     }
-    let home = env::home_dir().ok_or_else(|| {
-        EditingDnaError::storage("Could not determine home directory for Editing DNA storage")
-    })?;
-    #[cfg(target_os = "macos")]
-    {
-        Ok(home.join("Library/Application Support/Ugli"))
-    }
-    #[cfg(not(target_os = "macos"))]
-    {
-        Ok(home.join(".config/ugli"))
-    }
+    crate::settings::paths::OsPaths::resolve()
+        .map(|paths| paths.app_data_dir)
+        .ok_or_else(|| {
+            EditingDnaError::storage("Could not determine editing preferences directory")
+        })
 }
 
 fn atomic_write(dir: &Path, filename: &str, bytes: &[u8]) -> Result<(), EditingDnaError> {

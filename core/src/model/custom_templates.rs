@@ -1,7 +1,7 @@
 //! User-saved & Agent-learned declarative custom templates + hybrid reference video analyzer.
 //!
 //! Custom templates are stored atomically as validated JSON specs under
-//! `~/Library/Application Support/Ugli/CustomTemplates/<id>.json` (or `$UGLI_CUSTOM_TEMPLATES_DIR`)
+//! `<app-data>/CustomTemplates/<id>.json` (or `$UGLI_CUSTOM_TEMPLATES_DIR`)
 //! and seamlessly join Ugli's built-in template catalog, Studio sidebar, planner, and MCP tools.
 use super::{
     project::ProjectCanvas,
@@ -48,12 +48,9 @@ pub fn custom_templates_dir() -> Option<PathBuf> {
             return Some(PathBuf::from(trimmed));
         }
     }
-    let home = std::env::var_os("HOME")?;
     Some(
-        PathBuf::from(home)
-            .join("Library")
-            .join("Application Support")
-            .join("Ugli")
+        crate::settings::paths::OsPaths::resolve()?
+            .app_data_dir
             .join("CustomTemplates"),
     )
 }

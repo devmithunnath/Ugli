@@ -598,8 +598,10 @@ pub(super) fn folder(
         if let Some(path) = ctx.project_path.filter(|p| p.join("CURRENT").is_file()) {
             path.join("assets").join("reel-styles")
         } else {
-            PathBuf::from(std::env::var_os("HOME").ok_or("Missing user media directory")?)
-                .join("Library/Application Support/Ugli/Reel Media")
+            crate::settings::paths::OsPaths::resolve()
+                .ok_or("Missing user media directory")?
+                .app_data_dir
+                .join("Reel Media")
                 .join(doc.project.id.as_uuid().to_string())
         }
     } else {

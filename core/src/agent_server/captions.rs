@@ -116,17 +116,9 @@ pub(super) fn tools() -> Vec<Value> {
     specs
 }
 fn settings_dir() -> Result<PathBuf> {
-    #[cfg(target_os = "macos")]
-    let path =
-        std::env::var_os("HOME").map(|v| PathBuf::from(v).join("Library/Application Support/Ugli"));
-    #[cfg(target_os = "windows")]
-    let path = std::env::var_os("APPDATA").map(|v| PathBuf::from(v).join("dev.ugli.ugli"));
-    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-    let path = std::env::var_os("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .or_else(|| std::env::var_os("HOME").map(|v| PathBuf::from(v).join(".config")))
-        .map(|p| p.join("dev.ugli.ugli"));
-    path.filter(|v| v.is_absolute())
+    crate::settings::paths::OsPaths::resolve()
+        .map(|paths| paths.config_dir)
+        .filter(|path| path.is_absolute())
         .ok_or_else(|| "App settings unavailable.".to_owned())
 }
 fn items<'a>(args: &'a Value, key: &str) -> Result<&'a [Value]> {

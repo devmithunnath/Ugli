@@ -1266,10 +1266,6 @@ fn execute_list_projects(args: &Value, ctx: &ToolContext<'_>) -> ToolResult<Tool
             .map_err(ToolError::from)?
     } else if let Some(parent) = ctx.project_path.and_then(Path::parent) {
         parent.to_path_buf()
-    } else if cfg!(target_os = "macos")
-        && let Some(home) = std::env::var_os("HOME")
-    {
-        PathBuf::from(home).join("Movies").join("Ugli")
     } else if let Some(os_paths) = crate::settings::paths::OsPaths::resolve() {
         os_paths.projects_dir
     } else {
