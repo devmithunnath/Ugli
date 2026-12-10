@@ -1,0 +1,69 @@
+{
+  "id": "hf.code_snippet_type",
+  "name": "JetBrains Mono Code Typewriter",
+  "engine": "hyperframes",
+  "category": "tech",
+  "description": "Developer code & CLI terminal card with deterministic character typewriter reveal in JetBrains Mono.",
+  "tags": [
+    "code",
+    "cli",
+    "terminal",
+    "developer",
+    "typewriter",
+    "tech",
+    "mono"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3600,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "fileName",
+      "label": "Tab Title",
+      "type": "string",
+      "value": "terminal — zsh",
+      "default": "terminal — zsh",
+      "maxLength": 40,
+      "group": "Header"
+    },
+    {
+      "id": "line1",
+      "label": "Line 1",
+      "type": "string",
+      "value": "$ npx @ugli/lite setup",
+      "default": "$ npx @ugli/lite setup",
+      "maxLength": 64,
+      "group": "Code"
+    },
+    {
+      "id": "line2",
+      "label": "Line 2",
+      "type": "string",
+      "value": "✓ Parakeet-TDT INT8 speech ready",
+      "default": "✓ Parakeet-TDT INT8 speech ready",
+      "maxLength": 64,
+      "group": "Code"
+    },
+    {
+      "id": "line3",
+      "label": "Line 3",
+      "type": "string",
+      "value": "✓ 1080x1920 -14 LUFS reel ready",
+      "default": "✓ 1080x1920 -14 LUFS reel ready",
+      "maxLength": 64,
+      "group": "Code"
+    },
+    {
+      "id": "accentColor",
+      "label": "Prompt Accent",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "hf.character_stagger_pop",
+  "name": "Grapheme Character Stagger Pop",
+  "engine": "hyperframes",
+  "category": "kinetic_typography",
+  "description": "Intl.Segmenter grapheme-cluster character wave animation safe for emoji & accented scripts (`CRE-08c` character_stagger).",
+  "tags": [
+    "character_stagger",
+    "kinetic",
+    "grapheme",
+    "letters",
+    "pop",
+    "title"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 2800,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "type": "string",
+      "value": "NEW RELEASE",
+      "default": "NEW RELEASE",
+      "maxLength": 36,
+      "group": "Typography"
+    },
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "string",
+      "value": "Ugli Core 1.0",
+      "default": "Ugli Core 1.0",
+      "maxLength": 32,
+      "group": "Typography"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    },
+    {
+      "id": "fontFamily",
+      "label": "Font Family",
+      "type": "font",
+      "value": "Montserrat",
+      "default": "Montserrat",
+      "allowedFonts": [
+        "Inter",
+        "Montserrat",
+        "Poppins",
+        "Anton",
+        "Bebas Neue",
+        "Barlow Condensed",
+        "Oswald",
+        "Archivo",
+        "Space Grotesk",
+        "Sora",
+        "DM Sans",
+        "Manrope",
+        "Playfair Display",
+        "Fraunces",
+        "Merriweather",
+        "JetBrains Mono"
+      ],
+      "group": "Style"
+    }
+  ]
+}

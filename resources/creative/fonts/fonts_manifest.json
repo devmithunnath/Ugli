@@ -1,0 +1,891 @@
+{
+  "schema_version": 1,
+  "creator_families_count": 16,
+  "fallback_families_count": 5,
+  "total_families_count": 21,
+  "total_ttf_files": 45,
+  "total_ttf_bytes": 16229912,
+  "google_fonts_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+  "merriweather_static_commit": "e9263a54d43d89ddcf351c5ae8ab2179f1aebc89",
+  "fallback_chain": [
+    "font.noto_sans",
+    "font.noto_sans_arabic",
+    "font.noto_sans_devanagari",
+    "font.noto_sans_malayalam",
+    "font.twemoji_mozilla"
+  ],
+  "families": [
+    {
+      "id": "font.inter",
+      "family": "Inter",
+      "slug": "inter",
+      "role": "creator",
+      "category": "Minimal / UI Sans",
+      "scripts": [
+        "Latin",
+        "Cyrillic",
+        "Greek"
+      ],
+      "recommended_pairings": [
+        "font.space_grotesk",
+        "font.jetbrains_mono"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/inter-OFL.txt",
+      "license_sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Inter-Variable.ttf",
+          "upstream_file": "Inter[opsz,wght].ttf",
+          "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+          "size_bytes": 876576,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        },
+        {
+          "file": "Inter-Italic-Variable.ttf",
+          "upstream_file": "Inter-Italic[opsz,wght].ttf",
+          "sha256": "acd98e64795781b2058f07b18475e0ecee2a0fe2b42a49e2f9e37d0d6bf66ce6",
+          "size_bytes": 906596,
+          "weight": "100..900",
+          "italic": true,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.montserrat",
+      "family": "Montserrat",
+      "slug": "montserrat",
+      "role": "creator",
+      "category": "Bold Reel Captions",
+      "scripts": [
+        "Latin",
+        "Cyrillic"
+      ],
+      "recommended_pairings": [
+        "font.inter",
+        "font.playfair_display"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/montserrat-OFL.txt",
+      "license_sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Montserrat-Variable.ttf",
+          "upstream_file": "Montserrat[wght].ttf",
+          "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+          "size_bytes": 744936,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        },
+        {
+          "file": "Montserrat-Italic-Variable.ttf",
+          "upstream_file": "Montserrat-Italic[wght].ttf",
+          "sha256": "51607f316bc020e59f03cbf51543eecffbea501c0b31d73e5b82927c5cca442c",
+          "size_bytes": 762376,
+          "weight": "100..900",
+          "italic": true,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.poppins",
+      "family": "Poppins",
+      "slug": "poppins",
+      "role": "creator",
+      "category": "Creator Geometric Sans",
+      "scripts": [
+        "Latin",
+        "Devanagari"
+      ],
+      "recommended_pairings": [
+        "font.dm_sans",
+        "font.fraunces"
+      ],
+      "variable": false,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/poppins-OFL.txt",
+      "license_sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Poppins-Regular.ttf",
+          "upstream_file": "Poppins-Regular.ttf",
+          "sha256": "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+          "size_bytes": 160316,
+          "weight": "400",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "Poppins-Italic.ttf",
+          "upstream_file": "Poppins-Italic.ttf",
+          "sha256": "4fa76ae75b40f926420514044722cb97f32186cafd3b38263cc34dad7174d46d",
+          "size_bytes": 184544,
+          "weight": "400",
+          "italic": true,
+          "variable": false
+        },
+        {
+          "file": "Poppins-SemiBold.ttf",
+          "upstream_file": "Poppins-SemiBold.ttf",
+          "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+          "size_bytes": 157312,
+          "weight": "600",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "Poppins-SemiBoldItalic.ttf",
+          "upstream_file": "Poppins-SemiBoldItalic.ttf",
+          "sha256": "16bb118aa232c9a13fa238027d24d7854dd1a1d9cbaf99b17fec4388d56b432c",
+          "size_bytes": 181108,
+          "weight": "600",
+          "italic": true,
+          "variable": false
+        },
+        {
+          "file": "Poppins-Bold.ttf",
+          "upstream_file": "Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c",
+          "size_bytes": 155996,
+          "weight": "700",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "Poppins-BoldItalic.ttf",
+          "upstream_file": "Poppins-BoldItalic.ttf",
+          "sha256": "3572ac8116a0ac7317d342262b29937bcbaf94d8f03f90df6fe666fa7e2fb43a",
+          "size_bytes": 179108,
+          "weight": "700",
+          "italic": true,
+          "variable": false
+        },
+        {
+          "file": "Poppins-ExtraBold.ttf",
+          "upstream_file": "Poppins-ExtraBold.ttf",
+          "sha256": "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1",
+          "size_bytes": 154836,
+          "weight": "800",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "Poppins-ExtraBoldItalic.ttf",
+          "upstream_file": "Poppins-ExtraBoldItalic.ttf",
+          "sha256": "dc00a2eb988373e9f4e99bf8ff76c6315ee21d36b341cbbff024e4c18cc7ac03",
+          "size_bytes": 176468,
+          "weight": "800",
+          "italic": true,
+          "variable": false
+        },
+        {
+          "file": "Poppins-Black.ttf",
+          "upstream_file": "Poppins-Black.ttf",
+          "sha256": "d82aaaf98a9283f9a8edd24e51173337d8eaf09e25cd3d98831f8ec8461748a1",
+          "size_bytes": 153440,
+          "weight": "900",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "Poppins-BlackItalic.ttf",
+          "upstream_file": "Poppins-BlackItalic.ttf",
+          "sha256": "f4852ca89c29f69d800e14f097ed4d1f0a0cc454e9f77d73bfd6db1f71c287a0",
+          "size_bytes": 174116,
+          "weight": "900",
+          "italic": true,
+          "variable": false
+        }
+      ]
+    },
+    {
+      "id": "font.anton",
+      "family": "Anton",
+      "slug": "anton",
+      "role": "creator",
+      "category": "High-Energy Hooks & Depth",
+      "scripts": [
+        "Latin",
+        "Cyrillic",
+        "Vietnamese"
+      ],
+      "recommended_pairings": [
+        "font.inter",
+        "font.manrope"
+      ],
+      "variable": false,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/anton-OFL.txt",
+      "license_sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Anton-Regular.ttf",
+          "upstream_file": "Anton-Regular.ttf",
+          "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+          "size_bytes": 170812,
+          "weight": "400",
+          "italic": false,
+          "variable": false
+        }
+      ]
+    },
+    {
+      "id": "font.bebas_neue",
+      "family": "Bebas Neue",
+      "slug": "bebas-neue",
+      "role": "creator",
+      "category": "Condensed Display Hook",
+      "scripts": [
+        "Latin"
+      ],
+      "recommended_pairings": [
+        "font.montserrat",
+        "font.dm_sans"
+      ],
+      "variable": false,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/bebas-neue-OFL.txt",
+      "license_sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "BebasNeue-Regular.ttf",
+          "upstream_file": "BebasNeue-Regular.ttf",
+          "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+          "size_bytes": 61400,
+          "weight": "400",
+          "italic": false,
+          "variable": false
+        }
+      ]
+    },
+    {
+      "id": "font.barlow_condensed",
+      "family": "Barlow Condensed",
+      "slug": "barlow-condensed",
+      "role": "creator",
+      "category": "Bold Condensed",
+      "scripts": [
+        "Latin",
+        "Vietnamese"
+      ],
+      "recommended_pairings": [
+        "font.inter",
+        "font.jetbrains_mono"
+      ],
+      "variable": false,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/barlow-condensed-OFL.txt",
+      "license_sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "BarlowCondensed-SemiBold.ttf",
+          "upstream_file": "BarlowCondensed-SemiBold.ttf",
+          "sha256": "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9",
+          "size_bytes": 109428,
+          "weight": "600",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "BarlowCondensed-SemiBoldItalic.ttf",
+          "upstream_file": "BarlowCondensed-SemiBoldItalic.ttf",
+          "sha256": "dc83cbbb7545a117ab9e4c10ed07d35eef6f563b77621a1d357f25a3194987d1",
+          "size_bytes": 112272,
+          "weight": "600",
+          "italic": true,
+          "variable": false
+        },
+        {
+          "file": "BarlowCondensed-Bold.ttf",
+          "upstream_file": "BarlowCondensed-Bold.ttf",
+          "sha256": "e476562ec9c1e16cf16475895b511f08c804f438cc9a9f80a44ea50a0eeb5b65",
+          "size_bytes": 109912,
+          "weight": "700",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "BarlowCondensed-BoldItalic.ttf",
+          "upstream_file": "BarlowCondensed-BoldItalic.ttf",
+          "sha256": "d8694f65cd70c3e5e600ead37657aab0adb5f63b275d0c1f6f4a7046de222145",
+          "size_bytes": 112196,
+          "weight": "700",
+          "italic": true,
+          "variable": false
+        },
+        {
+          "file": "BarlowCondensed-ExtraBold.ttf",
+          "upstream_file": "BarlowCondensed-ExtraBold.ttf",
+          "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260",
+          "size_bytes": 110296,
+          "weight": "800",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "BarlowCondensed-ExtraBoldItalic.ttf",
+          "upstream_file": "BarlowCondensed-ExtraBoldItalic.ttf",
+          "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9",
+          "size_bytes": 113004,
+          "weight": "800",
+          "italic": true,
+          "variable": false
+        }
+      ]
+    },
+    {
+      "id": "font.oswald",
+      "family": "Oswald",
+      "slug": "oswald",
+      "role": "creator",
+      "category": "Editorial Condensed",
+      "scripts": [
+        "Latin",
+        "Cyrillic"
+      ],
+      "recommended_pairings": [
+        "font.merriweather",
+        "font.manrope"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/oswald-OFL.txt",
+      "license_sha256": "0fd731a904b729a4e02eaf5e8ebd06783edd9abe400e8882760160230675b652",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Oswald-Variable.ttf",
+          "upstream_file": "Oswald[wght].ttf",
+          "sha256": "5b38c246e255a12f5712d640d56bcced0472466fc68983d2d0410ec0457c2817",
+          "size_bytes": 172088,
+          "weight": "200..700",
+          "italic": false,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.archivo",
+      "family": "Archivo",
+      "slug": "archivo",
+      "role": "creator",
+      "category": "Variable Width Grotesk",
+      "scripts": [
+        "Latin"
+      ],
+      "recommended_pairings": [
+        "font.jetbrains_mono",
+        "font.inter"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/archivo-OFL.txt",
+      "license_sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Archivo-Variable.ttf",
+          "upstream_file": "Archivo[wdth,wght].ttf",
+          "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+          "size_bytes": 658596,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        },
+        {
+          "file": "Archivo-Italic-Variable.ttf",
+          "upstream_file": "Archivo-Italic[wdth,wght].ttf",
+          "sha256": "305d13b4eb80e62f7d517f78d7c045250d977552a420f2dbed906f314e761305",
+          "size_bytes": 741368,
+          "weight": "100..900",
+          "italic": true,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.space_grotesk",
+      "family": "Space Grotesk",
+      "slug": "space-grotesk",
+      "role": "creator",
+      "category": "Technology Creator",
+      "scripts": [
+        "Latin",
+        "Vietnamese"
+      ],
+      "recommended_pairings": [
+        "font.inter",
+        "font.jetbrains_mono"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/space-grotesk-OFL.txt",
+      "license_sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "SpaceGrotesk-Variable.ttf",
+          "upstream_file": "SpaceGrotesk[wght].ttf",
+          "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+          "size_bytes": 136676,
+          "weight": "300..700",
+          "italic": false,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.sora",
+      "family": "Sora",
+      "slug": "sora",
+      "role": "creator",
+      "category": "Modern Futuristic Tech",
+      "scripts": [
+        "Latin"
+      ],
+      "recommended_pairings": [
+        "font.dm_sans",
+        "font.jetbrains_mono"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/sora-OFL.txt",
+      "license_sha256": "ba0b9729c9428ba79a0459ab8ec575791b51509dbec213e383d0316d37fec299",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Sora-Variable.ttf",
+          "upstream_file": "Sora[wght].ttf",
+          "sha256": "84ff7096ae3ec6c8be47d906d1a0ba4de7f2ce78c615275c77301964a316e16c",
+          "size_bytes": 111400,
+          "weight": "100..800",
+          "italic": false,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.dm_sans",
+      "family": "DM Sans",
+      "slug": "dm-sans",
+      "role": "creator",
+      "category": "Minimal Professional",
+      "scripts": [
+        "Latin"
+      ],
+      "recommended_pairings": [
+        "font.fraunces",
+        "font.space_grotesk"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/dm-sans-OFL.txt",
+      "license_sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "DMSans-Variable.ttf",
+          "upstream_file": "DMSans[opsz,wght].ttf",
+          "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+          "size_bytes": 240164,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        },
+        {
+          "file": "DMSans-Italic-Variable.ttf",
+          "upstream_file": "DMSans-Italic[opsz,wght].ttf",
+          "sha256": "22259c0cc8237221b80f44c76ba8d36e6bce3cda72779f5b2773643d499720ae",
+          "size_bytes": 285040,
+          "weight": "100..900",
+          "italic": true,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.manrope",
+      "family": "Manrope",
+      "slug": "manrope",
+      "role": "creator",
+      "category": "Clean Modern UI",
+      "scripts": [
+        "Latin",
+        "Cyrillic",
+        "Greek"
+      ],
+      "recommended_pairings": [
+        "font.anton",
+        "font.playfair_display"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/manrope-OFL.txt",
+      "license_sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Manrope-Variable.ttf",
+          "upstream_file": "Manrope[wght].ttf",
+          "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+          "size_bytes": 164700,
+          "weight": "200..800",
+          "italic": false,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.playfair_display",
+      "family": "Playfair Display",
+      "slug": "playfair-display",
+      "role": "creator",
+      "category": "Luxury & Editorial Serif",
+      "scripts": [
+        "Latin",
+        "Cyrillic"
+      ],
+      "recommended_pairings": [
+        "font.dm_sans",
+        "font.montserrat"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/playfair-display-OFL.txt",
+      "license_sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "PlayfairDisplay-Variable.ttf",
+          "upstream_file": "PlayfairDisplay[wght].ttf",
+          "sha256": "c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6",
+          "size_bytes": 300724,
+          "weight": "400..900",
+          "italic": false,
+          "variable": true
+        },
+        {
+          "file": "PlayfairDisplay-Italic-Variable.ttf",
+          "upstream_file": "PlayfairDisplay-Italic[wght].ttf",
+          "sha256": "a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b",
+          "size_bytes": 278688,
+          "weight": "400..900",
+          "italic": true,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.fraunces",
+      "family": "Fraunces",
+      "slug": "fraunces",
+      "role": "creator",
+      "category": "Expressive Storytelling",
+      "scripts": [
+        "Latin"
+      ],
+      "recommended_pairings": [
+        "font.dm_sans",
+        "font.inter"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/fraunces-OFL.txt",
+      "license_sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "Fraunces-Variable.ttf",
+          "upstream_file": "Fraunces[SOFT,WONK,opsz,wght].ttf",
+          "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+          "size_bytes": 360440,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        },
+        {
+          "file": "Fraunces-Italic-Variable.ttf",
+          "upstream_file": "Fraunces-Italic[SOFT,WONK,opsz,wght].ttf",
+          "sha256": "b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01",
+          "size_bytes": 414904,
+          "weight": "100..900",
+          "italic": true,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.merriweather",
+      "family": "Merriweather",
+      "slug": "merriweather",
+      "role": "creator",
+      "category": "Long-Form / Journalism",
+      "scripts": [
+        "Latin",
+        "Cyrillic"
+      ],
+      "recommended_pairings": [
+        "font.oswald",
+        "font.inter"
+      ],
+      "variable": false,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/merriweather-OFL.txt",
+      "license_sha256": "a7ba785ad99b6eae0444ab89910e512d4af9865937fddbcb5c72c4f59f55d6ad",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "e9263a54d43d89ddcf351c5ae8ab2179f1aebc89",
+      "faces": [
+        {
+          "file": "Merriweather-Regular.ttf",
+          "upstream_file": "Merriweather-Regular.ttf",
+          "sha256": "bc38fe756b3e259248183fc0b75ad81b02774f3ca68e5e544e925827b0186d40",
+          "size_bytes": 156096,
+          "weight": "400",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "Merriweather-Italic.ttf",
+          "upstream_file": "Merriweather-Italic.ttf",
+          "sha256": "fc80dbac0ca9da894ae1801df9abe58f6dcca179ec4f8f6f7ea80fd13a1d387d",
+          "size_bytes": 149340,
+          "weight": "400",
+          "italic": true,
+          "variable": false
+        },
+        {
+          "file": "Merriweather-Bold.ttf",
+          "upstream_file": "Merriweather-Bold.ttf",
+          "sha256": "55139769a87085bff777f68e3ecf92450c21a04c5ddd1e9e9528960ba4088c9f",
+          "size_bytes": 149112,
+          "weight": "700",
+          "italic": false,
+          "variable": false
+        },
+        {
+          "file": "Merriweather-BoldItalic.ttf",
+          "upstream_file": "Merriweather-BoldItalic.ttf",
+          "sha256": "403b1bece3d70420e65c670315693e9bca255e9c95884d9cb2b334838e67b509",
+          "size_bytes": 150560,
+          "weight": "700",
+          "italic": true,
+          "variable": false
+        }
+      ]
+    },
+    {
+      "id": "font.jetbrains_mono",
+      "family": "JetBrains Mono",
+      "slug": "jetbrains-mono",
+      "role": "creator",
+      "category": "Code & Data Monospace",
+      "scripts": [
+        "Latin",
+        "Cyrillic",
+        "Greek"
+      ],
+      "recommended_pairings": [
+        "font.space_grotesk",
+        "font.inter"
+      ],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/jetbrains-mono-OFL.txt",
+      "license_sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "JetBrainsMono-Variable.ttf",
+          "upstream_file": "JetBrainsMono[wght].ttf",
+          "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+          "size_bytes": 187208,
+          "weight": "100..800",
+          "italic": false,
+          "variable": true
+        },
+        {
+          "file": "JetBrainsMono-Italic-Variable.ttf",
+          "upstream_file": "JetBrainsMono-Italic[wght].ttf",
+          "sha256": "85ae2a5cd3f56baf1ce1c21a851322c58e3d8fbe8e8ad4a4d090a820dd7fe558",
+          "size_bytes": 191556,
+          "weight": "100..800",
+          "italic": true,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.noto_sans",
+      "family": "Noto Sans",
+      "slug": "noto-sans",
+      "role": "fallback_script",
+      "category": "Global Script Fallback (Latin/Greek/Cyrillic)",
+      "scripts": [
+        "Latin",
+        "Greek",
+        "Cyrillic",
+        "Vietnamese"
+      ],
+      "recommended_pairings": [],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/noto-sans-OFL.txt",
+      "license_sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "NotoSans-Variable.ttf",
+          "upstream_file": "NotoSans[wdth,wght].ttf",
+          "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+          "size_bytes": 2049096,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.noto_sans_arabic",
+      "family": "Noto Sans Arabic",
+      "slug": "noto-sans-arabic",
+      "role": "fallback_script",
+      "category": "Global RTL Script Fallback (Arabic)",
+      "scripts": [
+        "Arabic"
+      ],
+      "recommended_pairings": [],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/noto-sans-arabic-OFL.txt",
+      "license_sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "NotoSansArabic-Variable.ttf",
+          "upstream_file": "NotoSansArabic[wdth,wght].ttf",
+          "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+          "size_bytes": 844676,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.noto_sans_devanagari",
+      "family": "Noto Sans Devanagari",
+      "slug": "noto-sans-devanagari",
+      "role": "fallback_script",
+      "category": "Global Indic Script Fallback (Devanagari)",
+      "scripts": [
+        "Devanagari"
+      ],
+      "recommended_pairings": [],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/noto-sans-devanagari-OFL.txt",
+      "license_sha256": "a216f6f8d85c7228093e0ee5e258d9d377e6671f68acb4db1930b29583d0f331",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "NotoSansDevanagari-Variable.ttf",
+          "upstream_file": "NotoSansDevanagari[wdth,wght].ttf",
+          "sha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+          "size_bytes": 641944,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.noto_sans_malayalam",
+      "family": "Noto Sans Malayalam",
+      "slug": "noto-sans-malayalam",
+      "role": "fallback_script",
+      "category": "Global Indic Script Fallback (Malayalam)",
+      "scripts": [
+        "Malayalam"
+      ],
+      "recommended_pairings": [],
+      "variable": true,
+      "license": "OFL-1.1",
+      "license_file": "LICENSES/noto-sans-malayalam-OFL.txt",
+      "license_sha256": "1df18163a0bf60f02131401ba1609df90051f40c4047684dda1c8a2e9586f7f2",
+      "source_repo": "https://github.com/google/fonts",
+      "source_commit": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "faces": [
+        {
+          "file": "NotoSansMalayalam-Variable.ttf",
+          "upstream_file": "NotoSansMalayalam[wdth,wght].ttf",
+          "sha256": "312e0e7c3cc15fa09eb42a8f749eeb246b593ed420e3c81aafe8d910c3a6fb56",
+          "size_bytes": 504204,
+          "weight": "100..900",
+          "italic": false,
+          "variable": true
+        }
+      ]
+    },
+    {
+      "id": "font.twemoji_mozilla",
+      "family": "Twemoji Mozilla",
+      "slug": "twemoji-mozilla",
+      "role": "fallback_emoji",
+      "category": "Color Emoji COLR/CPAL Fallback",
+      "scripts": [
+        "Emoji"
+      ],
+      "recommended_pairings": [],
+      "variable": false,
+      "color_colr": true,
+      "license": "CC-BY-4.0 AND Apache-2.0",
+      "attribution": "Twemoji graphics Copyright Twitter, Inc and other contributors (CC-BY-4.0); COLR font packaging Copyright Mozilla Foundation (Apache-2.0).",
+      "license_file": "LICENSES/twemoji-mozilla-LICENSE.txt",
+      "license_sha256": "64419edc28e9163204c3be73f835a8dfc34cd6c9b8f7d067bb685f119f839a99",
+      "source_repo": "https://github.com/mozilla/twemoji-colr",
+      "source_release": "v0.7.0",
+      "faces": [
+        {
+          "file": "TwemojiMozilla.ttf",
+          "upstream_file": "Twemoji.Mozilla.ttf",
+          "sha256": "6d90152ee0d29e82fe2a87793af5aa4b7ad13e6538360889e141e81ed299ee8e",
+          "size_bytes": 1474284,
+          "weight": "400",
+          "italic": false,
+          "variable": false
+        }
+      ]
+    }
+  ]
+}

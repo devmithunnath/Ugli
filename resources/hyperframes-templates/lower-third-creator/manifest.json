@@ -1,0 +1,86 @@
+{
+  "id": "hf.lower_third_creator",
+  "name": "Creator Identity Lower Third",
+  "engine": "hyperframes",
+  "category": "identity",
+  "description": "9:16 safe-zone speaker lower third positioned cleanly above the short-form caption band.",
+  "tags": [
+    "lower_third",
+    "speaker",
+    "name",
+    "handle",
+    "creator",
+    "identity",
+    "bio"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3400,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "name",
+      "label": "Speaker Name",
+      "type": "string",
+      "value": "Alex Rivera",
+      "default": "Alex Rivera",
+      "maxLength": 44,
+      "group": "Identity"
+    },
+    {
+      "id": "role",
+      "label": "Title / Role",
+      "type": "string",
+      "value": "Staff Systems Engineer",
+      "default": "Staff Systems Engineer",
+      "maxLength": 56,
+      "group": "Identity"
+    },
+    {
+      "id": "handle",
+      "label": "Social Handle",
+      "type": "string",
+      "value": "@alexbuilds",
+      "default": "@alexbuilds",
+      "maxLength": 32,
+      "group": "Identity"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    },
+    {
+      "id": "fontFamily",
+      "label": "Font Family",
+      "type": "font",
+      "value": "Space Grotesk",
+      "default": "Space Grotesk",
+      "allowedFonts": [
+        "Inter",
+        "Montserrat",
+        "Poppins",
+        "Anton",
+        "Bebas Neue",
+        "Barlow Condensed",
+        "Oswald",
+        "Archivo",
+        "Space Grotesk",
+        "Sora",
+        "DM Sans",
+        "Manrope",
+        "Playfair Display",
+        "Fraunces",
+        "Merriweather",
+        "JetBrains Mono"
+      ],
+      "group": "Style"
+    }
+  ]
+}

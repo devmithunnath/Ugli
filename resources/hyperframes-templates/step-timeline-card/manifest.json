@@ -1,0 +1,80 @@
+{
+  "id": "hf.step_timeline_card",
+  "name": "3-Step Pipeline Roadmap Card",
+  "engine": "hyperframes",
+  "category": "educational",
+  "description": "Vertical 3-stage process card highlighting numbered steps with animated active-stage indicator.",
+  "tags": [
+    "steps",
+    "timeline",
+    "pipeline",
+    "roadmap",
+    "process",
+    "tutorial",
+    "explainer"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3800,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "title",
+      "label": "Header",
+      "type": "string",
+      "value": "3-Stage Reel Pipeline",
+      "default": "3-Stage Reel Pipeline",
+      "maxLength": 48,
+      "group": "Content"
+    },
+    {
+      "id": "step1",
+      "label": "Stage 1",
+      "type": "string",
+      "value": "1. Local Parakeet Speech & Cut Spine",
+      "default": "1. Local Parakeet Speech & Cut Spine",
+      "maxLength": 64,
+      "group": "Steps"
+    },
+    {
+      "id": "step2",
+      "label": "Stage 2",
+      "type": "string",
+      "value": "2. Word-Anchored Alpha Motion Graphics",
+      "default": "2. Word-Anchored Alpha Motion Graphics",
+      "maxLength": 64,
+      "group": "Steps"
+    },
+    {
+      "id": "step3",
+      "label": "Stage 3",
+      "type": "string",
+      "value": "3. Single-Pass -14 LUFS Master Export",
+      "default": "3. Single-Pass -14 LUFS Master Export",
+      "maxLength": 64,
+      "group": "Steps"
+    },
+    {
+      "id": "activeStep",
+      "label": "Highlighted Stage",
+      "type": "number",
+      "value": 2,
+      "default": 2,
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "group": "Steps"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    }
+  ]
+}

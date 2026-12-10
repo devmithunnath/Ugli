@@ -1,0 +1,88 @@
+{
+  "id": "hf.word_stagger_reveal",
+  "name": "Word Stagger Mask Reveal",
+  "engine": "hyperframes",
+  "category": "kinetic_typography",
+  "description": "Intl.Segmenter word-by-word masked spring reveal with subline (`CRE-08c` word_stagger).",
+  "tags": [
+    "word_stagger",
+    "kinetic",
+    "words",
+    "stagger",
+    "reveal",
+    "headline"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3000,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "text",
+      "label": "Headline",
+      "type": "string",
+      "value": "Every cut snaps cleanly to the spoken word.",
+      "default": "Every cut snaps cleanly to the spoken word.",
+      "maxLength": 96,
+      "group": "Typography"
+    },
+    {
+      "id": "subtext",
+      "label": "Subtext",
+      "type": "string",
+      "value": "FLICK-EXACT 705.6 MHz MASTER CLOCK",
+      "default": "FLICK-EXACT 705.6 MHz MASTER CLOCK",
+      "maxLength": 64,
+      "group": "Typography"
+    },
+    {
+      "id": "staggerMs",
+      "label": "Word Stagger",
+      "type": "number",
+      "value": 70,
+      "default": 70,
+      "min": 20,
+      "max": 250,
+      "step": 5,
+      "unit": "ms",
+      "group": "Timing"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    },
+    {
+      "id": "fontFamily",
+      "label": "Font Family",
+      "type": "font",
+      "value": "Space Grotesk",
+      "default": "Space Grotesk",
+      "allowedFonts": [
+        "Inter",
+        "Montserrat",
+        "Poppins",
+        "Anton",
+        "Bebas Neue",
+        "Barlow Condensed",
+        "Oswald",
+        "Archivo",
+        "Space Grotesk",
+        "Sora",
+        "DM Sans",
+        "Manrope",
+        "Playfair Display",
+        "Fraunces",
+        "Merriweather",
+        "JetBrains Mono"
+      ],
+      "group": "Style"
+    }
+  ]
+}

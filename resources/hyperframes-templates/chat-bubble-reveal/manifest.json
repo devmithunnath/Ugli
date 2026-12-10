@@ -1,0 +1,69 @@
+{
+  "id": "hf.chat_bubble_reveal",
+  "name": "Staggered Chat Bubble Reveal",
+  "engine": "hyperframes",
+  "category": "social",
+  "description": "Staggered 3-message conversation thread with spring pop-in for storytelling hooks.",
+  "tags": [
+    "chat",
+    "bubble",
+    "message",
+    "dm",
+    "thread",
+    "social",
+    "hook"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3600,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "senderName",
+      "label": "Sender Label",
+      "type": "string",
+      "value": "Creator Thread",
+      "default": "Creator Thread",
+      "maxLength": 36,
+      "group": "Content"
+    },
+    {
+      "id": "bubble1",
+      "label": "Message 1",
+      "type": "string",
+      "value": "Did you seriously cut & caption that in 30 seconds?",
+      "default": "Did you seriously cut & caption that in 30 seconds?",
+      "maxLength": 90,
+      "group": "Messages"
+    },
+    {
+      "id": "bubble2",
+      "label": "Message 2 (Reply)",
+      "type": "string",
+      "value": "100% local on my laptop — zero cloud upload.",
+      "default": "100% local on my laptop — zero cloud upload.",
+      "maxLength": 90,
+      "group": "Messages"
+    },
+    {
+      "id": "bubble3",
+      "label": "Message 3",
+      "type": "string",
+      "value": "Send me the setup command right now.",
+      "default": "Send me the setup command right now.",
+      "maxLength": 90,
+      "group": "Messages"
+    },
+    {
+      "id": "accentColor",
+      "label": "Reply Bubble Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    }
+  ]
+}

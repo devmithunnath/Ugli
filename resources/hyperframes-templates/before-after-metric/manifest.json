@@ -1,0 +1,69 @@
+{
+  "id": "hf.before_after_metric",
+  "name": "Before -> After Metric Delta Pill",
+  "engine": "hyperframes",
+  "category": "data",
+  "description": "Compact transformation banner animating from baseline metric to upgraded outcome with delta tag.",
+  "tags": [
+    "before",
+    "after",
+    "delta",
+    "metric",
+    "roi",
+    "improvement",
+    "kpi"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3200,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "metricName",
+      "label": "Metric Name",
+      "type": "string",
+      "value": "EXPORT FILE SIZE",
+      "default": "EXPORT FILE SIZE",
+      "maxLength": 40,
+      "group": "Content"
+    },
+    {
+      "id": "beforeValue",
+      "label": "Before",
+      "type": "string",
+      "value": "410 MB",
+      "default": "410 MB",
+      "maxLength": 24,
+      "group": "Values"
+    },
+    {
+      "id": "afterValue",
+      "label": "After",
+      "type": "string",
+      "value": "38 MB",
+      "default": "38 MB",
+      "maxLength": 24,
+      "group": "Values"
+    },
+    {
+      "id": "deltaBadge",
+      "label": "Delta Pill",
+      "type": "string",
+      "value": "-90.7% Leaner",
+      "default": "-90.7% Leaner",
+      "maxLength": 24,
+      "group": "Values"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Color",
+      "type": "color",
+      "value": "#22C55E",
+      "default": "#22C55E",
+      "group": "Style"
+    }
+  ]
+}

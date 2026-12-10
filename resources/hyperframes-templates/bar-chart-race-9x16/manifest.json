@@ -1,0 +1,112 @@
+{
+  "id": "hf.bar_chart_race_9x16",
+  "name": "9:16 Benchmark Bar Chart",
+  "engine": "hyperframes",
+  "category": "data",
+  "description": "Staggered 4-bar vertical 9:16 benchmark comparison chart with spring growth and value pills.",
+  "tags": [
+    "bar",
+    "chart",
+    "benchmark",
+    "race",
+    "data",
+    "comparison",
+    "graph",
+    "speed"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3800,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "title",
+      "label": "Chart Title",
+      "type": "string",
+      "value": "60s Reel Render Speed",
+      "default": "60s Reel Render Speed",
+      "maxLength": 64,
+      "group": "Content"
+    },
+    {
+      "id": "bar1Label",
+      "label": "Bar 1 Label",
+      "type": "string",
+      "value": "Ugli Core v1.0",
+      "default": "Ugli Core v1.0",
+      "maxLength": 32,
+      "group": "Bars"
+    },
+    {
+      "id": "bar1Value",
+      "label": "Bar 1 Value",
+      "type": "number",
+      "value": 96,
+      "default": 96,
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "group": "Bars"
+    },
+    {
+      "id": "bar2Label",
+      "label": "Bar 2 Label",
+      "type": "string",
+      "value": "Desktop NLE",
+      "default": "Desktop NLE",
+      "maxLength": 32,
+      "group": "Bars"
+    },
+    {
+      "id": "bar2Value",
+      "label": "Bar 2 Value",
+      "type": "number",
+      "value": 54,
+      "default": 54,
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "group": "Bars"
+    },
+    {
+      "id": "bar3Label",
+      "label": "Bar 3 Label",
+      "type": "string",
+      "value": "Cloud Web Editor",
+      "default": "Cloud Web Editor",
+      "maxLength": 32,
+      "group": "Bars"
+    },
+    {
+      "id": "bar3Value",
+      "label": "Bar 3 Value",
+      "type": "number",
+      "value": 31,
+      "default": 31,
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "group": "Bars"
+    },
+    {
+      "id": "unit",
+      "label": "Unit Suffix",
+      "type": "string",
+      "value": " fps",
+      "default": " fps",
+      "maxLength": 12,
+      "group": "Bars"
+    },
+    {
+      "id": "accentColor",
+      "label": "Leader Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    }
+  ]
+}

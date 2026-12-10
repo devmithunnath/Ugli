@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Perspective Product Frame</title>
+  <link rel="stylesheet" href="ugli-fonts.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+    }
+    /* Strictly inside Universal 9:16 Safe Zone (x: 76..920, y: 230..1360) */
+    .safe-card {
+      position: absolute;
+      left: 76px;
+      width: 848px;
+      border-radius: 28px;
+      background: rgba(14, 16, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+    .eyebrow {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+    .hero-num {
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #FFFFFF;
+      margin: 14px 0 20px 0;
+      letter-spacing: -0.02em;
+    }
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 7px;
+    }
+    .sub-copy {
+      font-size: 25px;
+      font-weight: 600;
+      color: #D4D4D8;
+      line-height: 1.35;
+    }
+    .chat-msg {
+      max-width: 78%;
+      padding: 22px 28px;
+      border-radius: 24px;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.35;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+    }
+    .kin-line {
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 1.04;
+      color: #FFFFFF;
+      letter-spacing: 0.01em;
+      text-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body
+  data-width="1080"
+  data-height="1920"
+  data-fps="30"
+  data-duration="3.6"
+  data-composition-variables='[{"id":"eyebrow","label":"Eyebrow","type":"string","value":"LIVE PRODUCT DEMO","default":"LIVE PRODUCT DEMO","maxLength":36,"group":"Content"},{"id":"headline","label":"Feature Headline","type":"string","value":"Zero-Regen Canvas Transforms","default":"Zero-Regen Canvas Transforms","maxLength":64,"group":"Content"},{"id":"metricBadge","label":"Floating Badge","type":"string","value":"0 ms Cache Hit","default":"0 ms Cache Hit","maxLength":28,"group":"Content"},{"id":"tiltDeg","label":"3D Tilt Angle","type":"number","value":11,"default":11,"min":-22,"max":22,"step":1,"unit":"deg","group":"3D"},{"id":"accentColor","label":"Accent Color","type":"color","value":"#38BDF8","default":"#38BDF8","group":"Style"}]'
+>
+  <div id="stage" data-composition-id="main" data-width="1080" data-height="1920" data-fps="30">
+    <div style="position:absolute; left:80px; width:840px; top:320px; perspective:1200px;">
+      <div id="card3d" style="padding:46px; border-radius:30px; background:linear-gradient(155deg, rgba(18,22,30,0.95), rgba(10,12,16,0.92)); border:2px solid rgba(255,255,255,0.16); box-shadow:0 34px 80px rgba(0,0,0,0.55);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+          <span id="eyebrow" style="font-size:21px; font-weight:800; letter-spacing:0.1em;"></span>
+          <span id="badge" style="font-size:22px; font-weight:800; padding:8px 18px; border-radius:999px; color:#0E1012;"></span>
+        </div>
+        <div id="headline" style="font-size:46px; line-height:1.18; font-weight:800; color:#FFFFFF; margin-bottom:26px;"></div>
+        <div style="height:140px; border-radius:18px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:space-around; padding:0 24px;">
+          <div style="width:28%; height:18px; border-radius:9px; background:rgba(255,255,255,0.18);"></div>
+          <div id="mock-pill" style="width:48%; height:30px; border-radius:15px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      function resolveDurationSec() {
+        const attr = document.body && document.body.getAttribute("data-duration");
+        const n = Number(attr);
+        return Number.isFinite(n) && n >= 0.2 ? n : 3.6;
+      }
+      function resolveFps() {
+        const attr = document.body && document.body.getAttribute("data-fps");
+        const n = Number(attr);
+        return Number.isFinite(n) && n >= 1 ? n : 30;
+      }
+      function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+      function easeInCubic(x) { return x * x * x; }
+      function easeOutExpo(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+      function easeOutBack(x) {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      }
+      function hexAlpha(hex, alpha) {
+        const h = String(hex || "#FF5500").replace("#", "");
+        const r = parseInt(h.slice(0, 2) || "ff", 16) || 255;
+        const g = parseInt(h.slice(2, 4) || "55", 16) || 85;
+        const b = parseInt(h.slice(4, 6) || "00", 16) || 0;
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+      function splitGraphemes(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const seg = new Intl.Segmenter("en", { granularity: "grapheme" });
+          return Array.from(seg.segment(text), (s) => s.segment);
+        }
+        return Array.from(text);
+      }
+      function splitWords(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const seg = new Intl.Segmenter("en", { granularity: "word" });
+          const out = [];
+          for (const part of seg.segment(text)) {
+            if (part.isWordLike) out.push(part.segment);
+            else if (part.segment.trim() && out.length > 0) out[out.length - 1] += part.segment;
+          }
+          if (out.length > 0) return out;
+        }
+        return text.trim().split(/\s+/).filter(Boolean);
+      }
+      function readVariables() {
+        if (window.__hyperframes && typeof window.__hyperframes.getVariables === "function") {
+          const hv = window.__hyperframes.getVariables();
+          if (hv && typeof hv === "object" && Object.keys(hv).length > 0) return hv;
+        }
+        if (window.__HF_VARIABLES__ && typeof window.__HF_VARIABLES__ === "object") {
+          return window.__HF_VARIABLES__;
+        }
+        try {
+          const raw = document.body.getAttribute("data-composition-variables");
+          const arr = raw ? JSON.parse(raw) : [];
+          const map = {};
+          if (Array.isArray(arr)) {
+            for (const item of arr) {
+              if (item && item.id) map[item.id] = item.value !== undefined ? item.value : item.default;
+            }
+          }
+          return map;
+        } catch (_e) {
+          return {};
+        }
+      }
+      function renderAt(timeSec) {
+        const dur = resolveDurationSec();
+        const t = Math.max(0, Math.min(dur, Number(timeSec) || 0));
+        const vars = readVariables();
+
+      const v = vars;
+      const enter = easeOutBack(clamp01(t / 0.52));
+      const exit = 1 - easeInCubic(clamp01((t - (dur - 0.35)) / 0.35));
+      const vis = Math.min(enter, exit);
+      const tilt = Number(v.tiltDeg ?? 11) * Math.cos((t / Math.max(0.5, dur)) * Math.PI * 0.7);
+      const acc = v.accentColor || "#38BDF8";
+      const c = document.getElementById("card3d");
+      c.style.opacity = String(clamp01(vis));
+      c.style.transform = `rotateY(${tilt.toFixed(2)}deg) rotateX(${(tilt * 0.35).toFixed(2)}deg) translate3d(0, ${(1 - vis) * 42}px, 0)`;
+      c.style.borderColor = hexAlpha(acc, 0.5);
+      document.getElementById("eyebrow").textContent = String(v.eyebrow || "");
+      document.getElementById("eyebrow").style.color = acc;
+      document.getElementById("headline").textContent = String(v.headline || "");
+      const b = document.getElementById("badge");
+      b.textContent = String(v.metricBadge || "");
+      b.style.background = acc;
+      document.getElementById("mock-pill").style.background = hexAlpha(acc, 0.65);
+      }
+      let _curT = 0;
+      const _tl = {
+        duration: function () { return resolveDurationSec(); },
+        totalDuration: function () { return resolveDurationSec(); },
+        time: function (v) { if (v !== undefined) { _curT = Number(v) || 0; renderAt(_curT); return _tl; } return _curT; },
+        totalTime: function (v) { return _tl.time(v); },
+        seek: function (timeSec) { _curT = Number(timeSec) || 0; renderAt(_curT); return _tl; },
+        play: function () { return _tl; },
+        pause: function () { return _tl; },
+        paused: function () { return true; }
+      };
+      const _tlArr = [_tl]; _tlArr.main = _tl; window.__timelines = _tlArr;
+      window.addEventListener("hf-seek", function (ev) {
+        const detail = (ev && ev.detail) || {};
+        const fps = resolveFps();
+        const t = detail.time !== undefined ? detail.time : (detail.frame || 0) / fps;
+        renderAt(t);
+      });
+      renderAt(Math.min(1.1, resolveDurationSec() * 0.5));
+    })();
+  </script>
+</body>
+</html>

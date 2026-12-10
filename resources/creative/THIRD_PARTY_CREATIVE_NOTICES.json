@@ -1,0 +1,1106 @@
+{
+  "schema_version": 1,
+  "product": "Ugli Core",
+  "bundle": "Core Creative & Embedded Vision Asset Pack",
+  "compliance_policy": {
+    "commercial_redistribution_cleared": true,
+    "offline_deterministic": true,
+    "prohibited_sources_excluded": [
+      "GPL-2.0 / GPL-3.0 / AGPL-3.0 (e.g. aubio)",
+      "CC-BY-NC-4.0 (e.g. AudioCraft / MusicGen weights)",
+      "Pixabay Music / Uppbeat / Mixkit (anti-redistribution platform ToS)",
+      "Freesound API default non-commercial tier"
+    ]
+  },
+  "manifests": {
+    "sfx": {
+      "path": "sfx/sfx_manifest.json",
+      "sha256": "8e72c6c56bc36a664811dce9f5edb620e5fac1c2a5f9d4c12172031d18b4c669",
+      "asset_count": 350,
+      "audio_bytes": 11376045
+    },
+    "music": {
+      "path": "music/music_manifest.json",
+      "sha256": "362766e78faba71bfb552c97e87ce145371331d971a52fa2a68182b618d6654e",
+      "track_count": 16,
+      "audio_bytes": 16069070
+    },
+    "fonts": {
+      "path": "fonts/fonts_manifest.json",
+      "sha256": "6288b56232387e2c31d0381a427ab791e5f079ddd7c13e4bb243e220e752b048",
+      "creator_families": 16,
+      "fallback_families": 5,
+      "ttf_files": 45,
+      "ttf_bytes": 16229912
+    },
+    "icons": {
+      "path": "icons/lucide-icons.json",
+      "sha256": "6fbecd00a5c11ceadc89b4d0280976dd31f791319303769fdf5853e4e8d1314f",
+      "size_bytes": 744979,
+      "icon_count": 2181
+    }
+  },
+  "sound_effects_collections": [
+    {
+      "name": "Wyzowl SFX Kit v1.0.0",
+      "license": "CC0-1.0",
+      "license_file": "sfx/wyzowl-LICENSE.txt",
+      "license_sha256": "7179683e8000e6bdc9bbc60d85edf0a4ac8e76f951857f54fcb775d5886f1309",
+      "source_url": "https://github.com/wyzowl/sfx-kit",
+      "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412",
+      "asset_count": 320,
+      "format": "48 kHz 16-bit lossless FLAC",
+      "attribution_required": false,
+      "courtesy_credit": "Sound effects from Wyzowl SFX Kit (CC0 1.0 Public Domain)."
+    },
+    {
+      "name": "Kenney Interface Sounds (1.0)",
+      "license": "CC0-1.0",
+      "license_file": "sfx/kenney-interface-sounds-LICENSE.txt",
+      "license_sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "mirror_url": "https://github.com/Calinou/kenney-interface-sounds",
+      "commit": "4596a49eaf5a533948d49a47467f606bcdea70ff",
+      "asset_count": 19,
+      "format": "48 kHz 16-bit lossless FLAC",
+      "attribution_required": false,
+      "courtesy_credit": "Interface sound effects created by Kenney (www.kenney.nl, CC0 1.0)."
+    },
+    {
+      "name": "Kenney UI Audio",
+      "license": "CC0-1.0",
+      "license_file": "sfx/kenney-ui-audio-LICENSE.txt",
+      "license_sha256": "4f88ab3c885c87874834441a0d009cea8942f57461d7b870be65cf4e31362073",
+      "source_url": "https://kenney.nl/assets/ui-audio",
+      "mirror_url": "https://github.com/Calinou/kenney-ui-audio",
+      "commit": "8c3d81b9159d058c444f89d12d518276b0b09345",
+      "asset_count": 11,
+      "format": "48 kHz 16-bit lossless FLAC",
+      "attribution_required": false,
+      "courtesy_credit": "UI sound effects created by Kenney Vleugels (www.kenney.nl, CC0 1.0)."
+    }
+  ],
+  "music_stems": [
+    {
+      "id": "music.minimal_tech_pulse_01",
+      "title": "Arpent",
+      "composer": "Kevin MacLeod",
+      "genre": "minimal_tech_pulse",
+      "file": "music/minimal-tech-pulse-arpent.m4a",
+      "sha256": "826a28697c93b6bb93c04fbaac2ea1dd0a530323b0c0b3f6f2b5d9ae085f3eff",
+      "size_bytes": 1022946,
+      "duration_sec": 48.0,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/electronic/Arpent.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240822202700/https://freepd.com/electronic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "ef06d8b524c196a31954dfb1f3261e7d37459e43f4afd9df31ee2965c6094a56"
+    },
+    {
+      "id": "music.minimal_tech_pulse_02",
+      "title": "Beat One",
+      "composer": "Kevin MacLeod",
+      "genre": "minimal_tech_pulse",
+      "file": "music/minimal-tech-pulse-beat-one.m4a",
+      "sha256": "0983e84193135f7d3aaf09298c03dea67df741d5eb7fa45894620407b1d476b9",
+      "size_bytes": 1048561,
+      "duration_sec": 48.64,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/electronic/Beat%20One.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240822202700/https://freepd.com/electronic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "930dd4c6c88a2abb153f52e56a7c74bd041008f5afa4835602469dba3676aed8"
+    },
+    {
+      "id": "music.electronic_launch_01",
+      "title": "Goodnightmare",
+      "composer": "Kevin MacLeod",
+      "genre": "electronic_launch",
+      "file": "music/electronic-launch-goodnightmare.m4a",
+      "sha256": "1e0f6380185bb2edf47089acc3337cc3f9a0b952d0bca530456f9e321a7c5ff8",
+      "size_bytes": 1016697,
+      "duration_sec": 47.6,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/electronic/Goodnightmare.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240822202700/https://freepd.com/electronic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "b3793f15317a70bbbd857fa4a77872a42bcdc27445f25bce397bb7a442f91b9c"
+    },
+    {
+      "id": "music.electronic_launch_02",
+      "title": "Backbeat",
+      "composer": "Kevin MacLeod",
+      "genre": "electronic_launch",
+      "file": "music/electronic-launch-backbeat.m4a",
+      "sha256": "77abeb0fe8ebefe081be7b614d00255991e3b981586ed7bc0f17d4cd87f055b2",
+      "size_bytes": 1032225,
+      "duration_sec": 46.0,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/electronic/Backbeat.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240822202700/https://freepd.com/electronic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "576aa0268ab27ce486f9238df3845ce104c3e05bad015ea08048ba79e88ac79a"
+    },
+    {
+      "id": "music.upbeat_creator_groove_01",
+      "title": "City Sunshine",
+      "composer": "Kevin MacLeod",
+      "genre": "upbeat_creator_groove",
+      "file": "music/upbeat-creator-city-sunshine.m4a",
+      "sha256": "1f9b8bf5c06431cc1f8ddaa5c9691d69f782ebb8add3465cf93893e960664739",
+      "size_bytes": 1029539,
+      "duration_sec": 47.6,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/upbeat/City%20Sunshine.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240906001727/https://freepd.com/upbeat.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "e05c1bd683174cff77d492b7ac77262ff4617f99f69d82564b66831cf48352d6"
+    },
+    {
+      "id": "music.upbeat_creator_groove_02",
+      "title": "Funky Energy Loop",
+      "composer": "Kevin MacLeod",
+      "genre": "upbeat_creator_groove",
+      "file": "music/upbeat-creator-funky-energy.m4a",
+      "sha256": "637012beffbc3762b03fc887e3717992e7a444d8929c1ce937e34cd393d38046",
+      "size_bytes": 969137,
+      "duration_sec": 46.8,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/scoring/Funky%20Energy%20Loop.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240916000127/https://freepd.com/scoring.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "b7990b4287cc345b2f42af743c96e26e126b2b03adfad661961a28640fb94c55"
+    },
+    {
+      "id": "music.lofi_chill_coding_01",
+      "title": "3 am West End",
+      "composer": "statusq",
+      "genre": "lofi_chill_coding",
+      "file": "music/lofi-chill-3am-west-end.m4a",
+      "sha256": "a17e67bfd8c6d00bcf54aedf55a367fe6647dbc785b70d76159f85b08c6bb179",
+      "size_bytes": 1037850,
+      "duration_sec": 50.16,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/electronic/3%20am%20West%20End.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240822202700/https://freepd.com/electronic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by statusq on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "590bb9833cfb0d6610a6ac00093f9b3d062d604863d6e44bdac61d526d33cab8"
+    },
+    {
+      "id": "music.lofi_chill_coding_02",
+      "title": "Meditating Beat",
+      "composer": "Kevin MacLeod",
+      "genre": "lofi_chill_coding",
+      "file": "music/lofi-chill-meditating-beat.m4a",
+      "sha256": "ed4593508b7c568a31fba5bdb148d3e5d8f126807f3a2a50e5fae3e84b1082d2",
+      "size_bytes": 969896,
+      "duration_sec": 47.52,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/electronic/Meditating%20Beat.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240822202700/https://freepd.com/electronic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "e498c2015a413e6cba5ab8dbef2a60cdebf7c4d4a97f9edd84851752ff49d3b6"
+    },
+    {
+      "id": "music.hiphop_boombap_01",
+      "title": "Patron Saint of Heists",
+      "composer": "Bryan Teoh",
+      "genre": "hiphop_boombap",
+      "file": "music/hiphop-boombap-patron-saint.m4a",
+      "sha256": "02bc58d9cdd1ef649041b958e815610d4aea8cbc1935750660a78c085dcd962d",
+      "size_bytes": 933349,
+      "duration_sec": 45.76,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/scoring/Patron%20Saint%20of%20Heists.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240916000127/https://freepd.com/scoring.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Bryan Teoh on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "b82e8b44ce3dbd44c05d70d87130cef0eb323ee3a0d29ea3f92ad45f2c72fd9d"
+    },
+    {
+      "id": "music.hiphop_boombap_02",
+      "title": "Be Chillin",
+      "composer": "Alexander Nakarada",
+      "genre": "hiphop_boombap",
+      "file": "music/hiphop-boombap-be-chillin.m4a",
+      "sha256": "51c29375b558bd1a2dabb51f276d48c5d42f6576f1e3780bcf0ae8b6b80c4c26",
+      "size_bytes": 1000677,
+      "duration_sec": 48.96,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/upbeat/Be%20Chillin.mp3",
+      "provenance_license_proof_url": "https://archive.org/download/abook-music-freepd-cc0/ATTRIBUTION.txt",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Alexander Nakarada on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "1abaa9455ced505f10306b34d1fe569a43be28809ae39e62f422c69f312a74cb"
+    },
+    {
+      "id": "music.cinematic_strings_piano_01",
+      "title": "Motions",
+      "composer": "Rafael Krux",
+      "genre": "cinematic_strings_piano",
+      "file": "music/cinematic-piano-motions.m4a",
+      "sha256": "ea0723f49f4f5a658dda15db0e50f1be8583a8bd1ad103155bfcfc1f4aa3b90f",
+      "size_bytes": 1054077,
+      "duration_sec": 52.0,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/upbeat/Motions.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240906001727/https://freepd.com/upbeat.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Rafael Krux on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "af6380fde14f41dc4762a0a69c558bfd03a8a88c10cb5c8f578a6d0bcb4750be"
+    },
+    {
+      "id": "music.cinematic_strings_piano_02",
+      "title": "Night Vigil",
+      "composer": "Kevin MacLeod",
+      "genre": "cinematic_strings_piano",
+      "file": "music/cinematic-strings-night-vigil.m4a",
+      "sha256": "38fc5eb84206a8c4edb25b989ed1c2d208b7bfaddd9b6c9b18abdb93165ad1f1",
+      "size_bytes": 1043071,
+      "duration_sec": 51.52,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/epic/Night%20Vigil.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240919211636/https://freepd.com/epic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "315009fda5154a093570b9f49c1d98202ab5ba4906078713380d130710ada442"
+    },
+    {
+      "id": "music.ambient_focus_01",
+      "title": "Shining Stars",
+      "composer": "Rafael Krux",
+      "genre": "ambient_focus",
+      "file": "music/ambient-focus-shining-stars.m4a",
+      "sha256": "ac50f81d032116789980d84f02db1fbb4348a97585533e3a7edf602db3d74e46",
+      "size_bytes": 1006865,
+      "duration_sec": 49.6,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/romantic/Shining%20Stars.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240810031926/https://freepd.com/romantic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Rafael Krux on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "751697ea7b30ae698b9dfcf2540d777e2acd01cf4480a98fa3366f246da24d38"
+    },
+    {
+      "id": "music.ambient_focus_02",
+      "title": "Gothamlicious",
+      "composer": "Kevin MacLeod",
+      "genre": "ambient_focus",
+      "file": "music/ambient-focus-gothamlicious.m4a",
+      "sha256": "cec7ec790898b6df94c31b02b09acd6bf9d24b52d1564a3dc203bf5e9f5b1e85",
+      "size_bytes": 966072,
+      "duration_sec": 47.974,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/epic/Gothamlicious.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240919211636/https://freepd.com/epic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Kevin MacLeod on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "93a6849905d680e6c4dd5574b22cb5e28016a851426003f4fe8c497be2c45703"
+    },
+    {
+      "id": "music.indie_acoustic_01",
+      "title": "La Citadelle",
+      "composer": "Komiku",
+      "genre": "indie_acoustic",
+      "file": "music/indie-acoustic-la-citadelle.m4a",
+      "sha256": "2bc869b3e4e6868f4efb6a4693fc24cb2d3d92969d9b2c3cfee44cd7e6ec6edf",
+      "size_bytes": 967301,
+      "duration_sec": 47.84,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/romantic/La%20Citadelle.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240810031926/https://freepd.com/romantic.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Komiku on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "20e8c0245d5205af455d0b32c05e2a5402a35ab165c0d4ee3cd3b177d34446f6"
+    },
+    {
+      "id": "music.indie_acoustic_02",
+      "title": "River Meditation",
+      "composer": "Jason Shaw",
+      "genre": "indie_acoustic",
+      "file": "music/indie-acoustic-river-meditation.m4a",
+      "sha256": "6a9d9db40f9f733740461d89c16cf4d5313c604b2e4d0fd2ae57be9b981e038a",
+      "size_bytes": 970807,
+      "duration_sec": 47.52,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_archive_url": "https://archive.org/download/freepd/misc/River%20Meditation.mp3",
+      "provenance_license_proof_url": "https://web.archive.org/web/20240804230525/https://freepd.com/misc.php",
+      "license_proof_statement": "Dedicated to the Public Domain under CC0 1.0 Universal by Jason Shaw on FreePD.com ('100% Free Music - Free for Commercial Use, Free Of Royalties, Free Of Attribution, Creative Commons 0').",
+      "upstream_mp3_sha256": "de0dc7fc73e83312bc5d3ef13f197f0900cedd904ed46b50cc2ee74b4db3dc3f"
+    }
+  ],
+  "fonts": [
+    {
+      "id": "font.inter",
+      "family": "Inter",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/inter-OFL.txt",
+      "license_sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Inter-Variable.ttf",
+          "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+          "size_bytes": 876576
+        },
+        {
+          "file": "fonts/Inter-Italic-Variable.ttf",
+          "sha256": "acd98e64795781b2058f07b18475e0ecee2a0fe2b42a49e2f9e37d0d6bf66ce6",
+          "size_bytes": 906596
+        }
+      ]
+    },
+    {
+      "id": "font.montserrat",
+      "family": "Montserrat",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/montserrat-OFL.txt",
+      "license_sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Montserrat-Variable.ttf",
+          "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+          "size_bytes": 744936
+        },
+        {
+          "file": "fonts/Montserrat-Italic-Variable.ttf",
+          "sha256": "51607f316bc020e59f03cbf51543eecffbea501c0b31d73e5b82927c5cca442c",
+          "size_bytes": 762376
+        }
+      ]
+    },
+    {
+      "id": "font.poppins",
+      "family": "Poppins",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/poppins-OFL.txt",
+      "license_sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Poppins-Regular.ttf",
+          "sha256": "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+          "size_bytes": 160316
+        },
+        {
+          "file": "fonts/Poppins-Italic.ttf",
+          "sha256": "4fa76ae75b40f926420514044722cb97f32186cafd3b38263cc34dad7174d46d",
+          "size_bytes": 184544
+        },
+        {
+          "file": "fonts/Poppins-SemiBold.ttf",
+          "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+          "size_bytes": 157312
+        },
+        {
+          "file": "fonts/Poppins-SemiBoldItalic.ttf",
+          "sha256": "16bb118aa232c9a13fa238027d24d7854dd1a1d9cbaf99b17fec4388d56b432c",
+          "size_bytes": 181108
+        },
+        {
+          "file": "fonts/Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c",
+          "size_bytes": 155996
+        },
+        {
+          "file": "fonts/Poppins-BoldItalic.ttf",
+          "sha256": "3572ac8116a0ac7317d342262b29937bcbaf94d8f03f90df6fe666fa7e2fb43a",
+          "size_bytes": 179108
+        },
+        {
+          "file": "fonts/Poppins-ExtraBold.ttf",
+          "sha256": "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1",
+          "size_bytes": 154836
+        },
+        {
+          "file": "fonts/Poppins-ExtraBoldItalic.ttf",
+          "sha256": "dc00a2eb988373e9f4e99bf8ff76c6315ee21d36b341cbbff024e4c18cc7ac03",
+          "size_bytes": 176468
+        },
+        {
+          "file": "fonts/Poppins-Black.ttf",
+          "sha256": "d82aaaf98a9283f9a8edd24e51173337d8eaf09e25cd3d98831f8ec8461748a1",
+          "size_bytes": 153440
+        },
+        {
+          "file": "fonts/Poppins-BlackItalic.ttf",
+          "sha256": "f4852ca89c29f69d800e14f097ed4d1f0a0cc454e9f77d73bfd6db1f71c287a0",
+          "size_bytes": 174116
+        }
+      ]
+    },
+    {
+      "id": "font.anton",
+      "family": "Anton",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/anton-OFL.txt",
+      "license_sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Anton-Regular.ttf",
+          "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+          "size_bytes": 170812
+        }
+      ]
+    },
+    {
+      "id": "font.bebas_neue",
+      "family": "Bebas Neue",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/bebas-neue-OFL.txt",
+      "license_sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/BebasNeue-Regular.ttf",
+          "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+          "size_bytes": 61400
+        }
+      ]
+    },
+    {
+      "id": "font.barlow_condensed",
+      "family": "Barlow Condensed",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/barlow-condensed-OFL.txt",
+      "license_sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/BarlowCondensed-SemiBold.ttf",
+          "sha256": "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9",
+          "size_bytes": 109428
+        },
+        {
+          "file": "fonts/BarlowCondensed-SemiBoldItalic.ttf",
+          "sha256": "dc83cbbb7545a117ab9e4c10ed07d35eef6f563b77621a1d357f25a3194987d1",
+          "size_bytes": 112272
+        },
+        {
+          "file": "fonts/BarlowCondensed-Bold.ttf",
+          "sha256": "e476562ec9c1e16cf16475895b511f08c804f438cc9a9f80a44ea50a0eeb5b65",
+          "size_bytes": 109912
+        },
+        {
+          "file": "fonts/BarlowCondensed-BoldItalic.ttf",
+          "sha256": "d8694f65cd70c3e5e600ead37657aab0adb5f63b275d0c1f6f4a7046de222145",
+          "size_bytes": 112196
+        },
+        {
+          "file": "fonts/BarlowCondensed-ExtraBold.ttf",
+          "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260",
+          "size_bytes": 110296
+        },
+        {
+          "file": "fonts/BarlowCondensed-ExtraBoldItalic.ttf",
+          "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9",
+          "size_bytes": 113004
+        }
+      ]
+    },
+    {
+      "id": "font.oswald",
+      "family": "Oswald",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/oswald-OFL.txt",
+      "license_sha256": "0fd731a904b729a4e02eaf5e8ebd06783edd9abe400e8882760160230675b652",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Oswald-Variable.ttf",
+          "sha256": "5b38c246e255a12f5712d640d56bcced0472466fc68983d2d0410ec0457c2817",
+          "size_bytes": 172088
+        }
+      ]
+    },
+    {
+      "id": "font.archivo",
+      "family": "Archivo",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/archivo-OFL.txt",
+      "license_sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Archivo-Variable.ttf",
+          "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+          "size_bytes": 658596
+        },
+        {
+          "file": "fonts/Archivo-Italic-Variable.ttf",
+          "sha256": "305d13b4eb80e62f7d517f78d7c045250d977552a420f2dbed906f314e761305",
+          "size_bytes": 741368
+        }
+      ]
+    },
+    {
+      "id": "font.space_grotesk",
+      "family": "Space Grotesk",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/space-grotesk-OFL.txt",
+      "license_sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/SpaceGrotesk-Variable.ttf",
+          "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+          "size_bytes": 136676
+        }
+      ]
+    },
+    {
+      "id": "font.sora",
+      "family": "Sora",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/sora-OFL.txt",
+      "license_sha256": "ba0b9729c9428ba79a0459ab8ec575791b51509dbec213e383d0316d37fec299",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Sora-Variable.ttf",
+          "sha256": "84ff7096ae3ec6c8be47d906d1a0ba4de7f2ce78c615275c77301964a316e16c",
+          "size_bytes": 111400
+        }
+      ]
+    },
+    {
+      "id": "font.dm_sans",
+      "family": "DM Sans",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/dm-sans-OFL.txt",
+      "license_sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/DMSans-Variable.ttf",
+          "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+          "size_bytes": 240164
+        },
+        {
+          "file": "fonts/DMSans-Italic-Variable.ttf",
+          "sha256": "22259c0cc8237221b80f44c76ba8d36e6bce3cda72779f5b2773643d499720ae",
+          "size_bytes": 285040
+        }
+      ]
+    },
+    {
+      "id": "font.manrope",
+      "family": "Manrope",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/manrope-OFL.txt",
+      "license_sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Manrope-Variable.ttf",
+          "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+          "size_bytes": 164700
+        }
+      ]
+    },
+    {
+      "id": "font.playfair_display",
+      "family": "Playfair Display",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/playfair-display-OFL.txt",
+      "license_sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/PlayfairDisplay-Variable.ttf",
+          "sha256": "c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6",
+          "size_bytes": 300724
+        },
+        {
+          "file": "fonts/PlayfairDisplay-Italic-Variable.ttf",
+          "sha256": "a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b",
+          "size_bytes": 278688
+        }
+      ]
+    },
+    {
+      "id": "font.fraunces",
+      "family": "Fraunces",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/fraunces-OFL.txt",
+      "license_sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Fraunces-Variable.ttf",
+          "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+          "size_bytes": 360440
+        },
+        {
+          "file": "fonts/Fraunces-Italic-Variable.ttf",
+          "sha256": "b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01",
+          "size_bytes": 414904
+        }
+      ]
+    },
+    {
+      "id": "font.merriweather",
+      "family": "Merriweather",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/merriweather-OFL.txt",
+      "license_sha256": "a7ba785ad99b6eae0444ab89910e512d4af9865937fddbcb5c72c4f59f55d6ad",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "e9263a54d43d89ddcf351c5ae8ab2179f1aebc89",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/Merriweather-Regular.ttf",
+          "sha256": "bc38fe756b3e259248183fc0b75ad81b02774f3ca68e5e544e925827b0186d40",
+          "size_bytes": 156096
+        },
+        {
+          "file": "fonts/Merriweather-Italic.ttf",
+          "sha256": "fc80dbac0ca9da894ae1801df9abe58f6dcca179ec4f8f6f7ea80fd13a1d387d",
+          "size_bytes": 149340
+        },
+        {
+          "file": "fonts/Merriweather-Bold.ttf",
+          "sha256": "55139769a87085bff777f68e3ecf92450c21a04c5ddd1e9e9528960ba4088c9f",
+          "size_bytes": 149112
+        },
+        {
+          "file": "fonts/Merriweather-BoldItalic.ttf",
+          "sha256": "403b1bece3d70420e65c670315693e9bca255e9c95884d9cb2b334838e67b509",
+          "size_bytes": 150560
+        }
+      ]
+    },
+    {
+      "id": "font.jetbrains_mono",
+      "family": "JetBrains Mono",
+      "role": "creator",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/jetbrains-mono-OFL.txt",
+      "license_sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/JetBrainsMono-Variable.ttf",
+          "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+          "size_bytes": 187208
+        },
+        {
+          "file": "fonts/JetBrainsMono-Italic-Variable.ttf",
+          "sha256": "85ae2a5cd3f56baf1ce1c21a851322c58e3d8fbe8e8ad4a4d090a820dd7fe558",
+          "size_bytes": 191556
+        }
+      ]
+    },
+    {
+      "id": "font.noto_sans",
+      "family": "Noto Sans",
+      "role": "fallback_script",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/noto-sans-OFL.txt",
+      "license_sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/NotoSans-Variable.ttf",
+          "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+          "size_bytes": 2049096
+        }
+      ]
+    },
+    {
+      "id": "font.noto_sans_arabic",
+      "family": "Noto Sans Arabic",
+      "role": "fallback_script",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/noto-sans-arabic-OFL.txt",
+      "license_sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/NotoSansArabic-Variable.ttf",
+          "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+          "size_bytes": 844676
+        }
+      ]
+    },
+    {
+      "id": "font.noto_sans_devanagari",
+      "family": "Noto Sans Devanagari",
+      "role": "fallback_script",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/noto-sans-devanagari-OFL.txt",
+      "license_sha256": "a216f6f8d85c7228093e0ee5e258d9d377e6671f68acb4db1930b29583d0f331",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/NotoSansDevanagari-Variable.ttf",
+          "sha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+          "size_bytes": 641944
+        }
+      ]
+    },
+    {
+      "id": "font.noto_sans_malayalam",
+      "family": "Noto Sans Malayalam",
+      "role": "fallback_script",
+      "license": "OFL-1.1",
+      "license_file": "fonts/LICENSES/noto-sans-malayalam-OFL.txt",
+      "license_sha256": "1df18163a0bf60f02131401ba1609df90051f40c4047684dda1c8a2e9586f7f2",
+      "source_repo": "https://github.com/google/fonts",
+      "source_ref": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+      "attribution": null,
+      "files": [
+        {
+          "file": "fonts/NotoSansMalayalam-Variable.ttf",
+          "sha256": "312e0e7c3cc15fa09eb42a8f749eeb246b593ed420e3c81aafe8d910c3a6fb56",
+          "size_bytes": 504204
+        }
+      ]
+    },
+    {
+      "id": "font.twemoji_mozilla",
+      "family": "Twemoji Mozilla",
+      "role": "fallback_emoji",
+      "license": "CC-BY-4.0 AND Apache-2.0",
+      "license_file": "fonts/LICENSES/twemoji-mozilla-LICENSE.txt",
+      "license_sha256": "64419edc28e9163204c3be73f835a8dfc34cd6c9b8f7d067bb685f119f839a99",
+      "source_repo": "https://github.com/mozilla/twemoji-colr",
+      "source_ref": "v0.7.0",
+      "attribution": "Twemoji graphics Copyright Twitter, Inc and other contributors (CC-BY-4.0); COLR font packaging Copyright Mozilla Foundation (Apache-2.0).",
+      "files": [
+        {
+          "file": "fonts/TwemojiMozilla.ttf",
+          "sha256": "6d90152ee0d29e82fe2a87793af5aa4b7ad13e6538360889e141e81ed299ee8e",
+          "size_bytes": 1474284
+        }
+      ]
+    }
+  ],
+  "vector_icons": {
+    "name": "Lucide Icons",
+    "license": "ISC",
+    "license_file": "icons/LICENSE",
+    "license_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "pack_file": "icons/lucide-icons.json",
+    "pack_sha256": "6fbecd00a5c11ceadc89b4d0280976dd31f791319303769fdf5853e4e8d1314f",
+    "pack_size_bytes": 744979,
+    "source_url": "https://github.com/lucide-icons/lucide",
+    "commit": "2f44fd7ca3943a86f73de4416ab316c8261eb232",
+    "icon_count": 2181,
+    "copyright_notice": "Copyright (c) 2026 Lucide Icons and Contributors (ISC License); includes Portions Copyright (c) 2013-2023 Cole Bemis (Feather Icons, MIT License)."
+  },
+  "onnx_models": [
+    {
+      "id": "model.face_detection_yunet_2023mar",
+      "name": "YuNet Face Detection ONNX (2023-Mar)",
+      "file": null,
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "size_bytes": 232589,
+      "license": "MIT AND Apache-2.0",
+      "repository_license_file": null,
+      "repository_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "model_license_file": null,
+      "model_license_sha256": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958",
+      "source_url": "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet",
+      "download_url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "copyright_notice": "Copyright (c) 2020 Shiqi Yu (MIT License); distributed via OpenCV Zoo (Apache-2.0).",
+      "bundled_in_creative_dir": false,
+      "target_path": "core/assets/models/face_detection_yunet.onnx"
+    }
+  ],
+  "lottie_stickers": [
+    {
+      "id": "sticker.arrow_pulse",
+      "name": "Arrow Pulse",
+      "license": "CC0-1.0",
+      "provenance": "Ugli first-party authored Bodymovin vector sticker (CC0 1.0 Public Domain dedication).",
+      "repo_path": "resources/hyperframes-templates/lottie-player/stickers/arrow_pulse.json",
+      "sha256": "fbfa4762ff5f1ea80cef7a025c302b9aa05363946e85c03e30afc0b883c83d44",
+      "size_bytes": 2590
+    },
+    {
+      "id": "sticker.sparkle_burst",
+      "name": "Sparkle Burst",
+      "license": "CC0-1.0",
+      "provenance": "Ugli first-party authored Bodymovin vector sticker (CC0 1.0 Public Domain dedication).",
+      "repo_path": "resources/hyperframes-templates/lottie-player/stickers/sparkle_burst.json",
+      "sha256": "32b121a3ef742d2eacdc2f9b5dffaf2267210d6aa0f57171554808be4851c1ba",
+      "size_bytes": 2530
+    },
+    {
+      "id": "sticker.check_badge",
+      "name": "Check Badge",
+      "license": "CC0-1.0",
+      "provenance": "Ugli first-party authored Bodymovin vector sticker (CC0 1.0 Public Domain dedication).",
+      "repo_path": "resources/hyperframes-templates/lottie-player/stickers/check_badge.json",
+      "sha256": "7ec0bd3980b347c8d967e12023283aafe9e77fe2746c6f4a0ae70fe495448435",
+      "size_bytes": 3431
+    }
+  ],
+  "software_and_skill_notices": [
+    {
+      "component": "FFmpeg + libass + HarfBuzz + libvpx + zlib",
+      "license": "LGPL-2.1-or-later AND ISC AND MIT",
+      "compliance_note": "Invoked strictly as an unmodified external LGPLv2.1 subprocess compiled with --without-gpl --without-nonfree."
+    },
+    {
+      "component": "FreeType",
+      "license": "FTL OR GPL-2.0-or-later (elected FTL)",
+      "compliance_note": "Portions of this software are copyright (c) The FreeType Project (www.freetype.org). All rights reserved."
+    },
+    {
+      "component": "Rust Native Creative Engine (rusqlite, cosmic-text, tiny-skia, resvg >= 0.44, roxmltree, rustfft, blake3)",
+      "license": "MIT OR Apache-2.0",
+      "compliance_note": "100% permissive Rust crates; zero GPL or MPL copyleft."
+    },
+    {
+      "component": "DeepFilterNet3 (code & 48 kHz ONNX weights)",
+      "license": "MIT OR Apache-2.0",
+      "compliance_note": "Copyright (c) Hendrik Schroeter; commercial redistribution permitted under MIT / Apache-2.0."
+    },
+    {
+      "component": "HyperFrames CLI (@hyperframes/cli@0.10.18), Anime.js v4, SplitType, @lottiefiles/dotlottie-web",
+      "license": "Apache-2.0 AND MIT AND ISC",
+      "compliance_note": "Built-in inspector-editable templates use MIT Anime.js v4 and ISC SplitType wrapped with Intl.Segmenter."
+    },
+    {
+      "component": "Adapted Upstream Agent Skill Rules (wyzowl/sfx-kit, motionsmith, bang-motion, ai-motion-design-skills, video-use, plinkfx)",
+      "license": "MIT AND CC0-1.0",
+      "compliance_note": "Selectively distilled timing, easing, hierarchy, and frequency-separation rules with upstream copyright preserved."
+    }
+  ],
+  "hyperframes_motion_templates": [
+    {
+      "id": "hf.metric_counter_card",
+      "name": "SaaS Metric Counter Card",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/metric-counter-card/index.html",
+      "entry_sha256": "d87c9e88c4be5b9550a162b826c5e1dca27fd76000f39f42760be04217dce646",
+      "manifest_path": "resources/hyperframes-templates/metric-counter-card/manifest.json",
+      "manifest_sha256": "ae73bfc3a309cc182d0ada3eb7a74f0303919309613fb08f16ec0f747aed2dd2"
+    },
+    {
+      "id": "hf.bar_chart_race_9x16",
+      "name": "9:16 Benchmark Bar Chart",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/bar-chart-race-9x16/index.html",
+      "entry_sha256": "807c68e5401a3816c4176c2da815c0162910dc9653487e7d470dc7574a446ae1",
+      "manifest_path": "resources/hyperframes-templates/bar-chart-race-9x16/manifest.json",
+      "manifest_sha256": "370d3e7954874fddf33a52e5e6581d5bc36eae164c5fb24342c231b117a0aee9"
+    },
+    {
+      "id": "hf.comparison_vs_split",
+      "name": "Before vs After Split Card",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/comparison-vs-split/index.html",
+      "entry_sha256": "4a3d811e3dc09e682d4b0d29a2404cf17c0d205c7db2c8944843010f7a9ae292",
+      "manifest_path": "resources/hyperframes-templates/comparison-vs-split/manifest.json",
+      "manifest_sha256": "90be40e455b16b4faeb74b2efa47160da1e4b6815c6cce2714cf142319cecf1d"
+    },
+    {
+      "id": "hf.glass_quote_callout",
+      "name": "Frosted Glass Quote Callout",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/glass-quote-callout/index.html",
+      "entry_sha256": "7201df682a929f4795ed42c9b39b2185b4687efdc642b67fa743b589631313e5",
+      "manifest_path": "resources/hyperframes-templates/glass-quote-callout/manifest.json",
+      "manifest_sha256": "798d1ee6d8e0faf6aad2c49512348864f4aa3701da2194d70683b554eb98a767"
+    },
+    {
+      "id": "hf.chat_bubble_reveal",
+      "name": "Staggered Chat Bubble Reveal",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/chat-bubble-reveal/index.html",
+      "entry_sha256": "8bef612a7c35720671675506b49104d4e94d89565ba52d13bbf0ebe5ed62f4d2",
+      "manifest_path": "resources/hyperframes-templates/chat-bubble-reveal/manifest.json",
+      "manifest_sha256": "16b22490f076a8e3bd81f10e56e3864ae5cba8c863fc5c857b5efa9b2942fa73"
+    },
+    {
+      "id": "hf.lower_third_creator",
+      "name": "Creator Identity Lower Third",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/lower-third-creator/index.html",
+      "entry_sha256": "b8b2e8492a66bfa18feaacc261d6594659debd5be515abb667243879ac848917",
+      "manifest_path": "resources/hyperframes-templates/lower-third-creator/manifest.json",
+      "manifest_sha256": "2052601fd10ac67a10fbd76d5fe5cd65ad0ff4440a5aa467d5fc07f48198e32c"
+    },
+    {
+      "id": "hf.step_timeline_card",
+      "name": "3-Step Pipeline Roadmap Card",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/step-timeline-card/index.html",
+      "entry_sha256": "a0847007d5c049045d97a344de4c6c83c0f05debe1e3efc20d268f7adca89e6e",
+      "manifest_path": "resources/hyperframes-templates/step-timeline-card/manifest.json",
+      "manifest_sha256": "69c96ad1028cd2f76161021ed42f6cf6db15cebfce250dd8302266edf4c55272"
+    },
+    {
+      "id": "hf.app_screen_tilt_3d",
+      "name": "3D Perspective Product Frame",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/app-screen-tilt-3d/index.html",
+      "entry_sha256": "26c7238636a53761371faccd1387b62c86d2bc0a179a740dda14345ff237904f",
+      "manifest_path": "resources/hyperframes-templates/app-screen-tilt-3d/manifest.json",
+      "manifest_sha256": "20b3e4a44c157a7e41c5902fe0d0964349bc127bb5a8010741d3568a068765db"
+    },
+    {
+      "id": "hf.social_subscribe_cta",
+      "name": "Creator Follow & Subscribe CTA",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/social-subscribe-cta/index.html",
+      "entry_sha256": "2efcdfe327a3eb558a008c71a123ab2f1c94ef39fc198b7c6bb4cdad929aa47c",
+      "manifest_path": "resources/hyperframes-templates/social-subscribe-cta/manifest.json",
+      "manifest_sha256": "460f25bff34f4793dead796daf8eeb45ca3d750e08bf0a53baf1d79a0e384a4f"
+    },
+    {
+      "id": "hf.before_after_metric",
+      "name": "Before -> After Metric Delta Pill",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/before-after-metric/index.html",
+      "entry_sha256": "5ffe127b16d58b06c14cda0ebd58b8a6dcca6c5659ce91ae572163210cb3aa2f",
+      "manifest_path": "resources/hyperframes-templates/before-after-metric/manifest.json",
+      "manifest_sha256": "e51687b2c625bba378a7a58585ad0c033affd0c178be111c3025fde3272fac92"
+    },
+    {
+      "id": "hf.code_snippet_type",
+      "name": "JetBrains Mono Code Typewriter",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/code-snippet-type/index.html",
+      "entry_sha256": "7253a3652b2ea2b0f2d808e32b80c4ff382a266b4fcd2b0cb7981a55f9172401",
+      "manifest_path": "resources/hyperframes-templates/code-snippet-type/manifest.json",
+      "manifest_sha256": "7b084effeb94ac7eb140904effdfb4e1e8970d3ed96d62bcf01cb83144695cc3"
+    },
+    {
+      "id": "hf.kinetic_hook_stack",
+      "name": "3-Line Kinetic Hook Stack",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/kinetic-hook-stack/index.html",
+      "entry_sha256": "a7a11664e3a6cb5a970a79d9cf83e4413ebb7d000112626bdb0299a6e10b1b37",
+      "manifest_path": "resources/hyperframes-templates/kinetic-hook-stack/manifest.json",
+      "manifest_sha256": "9c9162aa2cefd0eaedaa07c2fe9c363faf6ec9f369d36c2719991f8c270702bf"
+    },
+    {
+      "id": "hf.word_stagger_reveal",
+      "name": "Word Stagger Mask Reveal",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/word-stagger-reveal/index.html",
+      "entry_sha256": "df4db3edc181c120e971c7db687077a67fad22f4b4f007fd0535736f5907ed3d",
+      "manifest_path": "resources/hyperframes-templates/word-stagger-reveal/manifest.json",
+      "manifest_sha256": "3a07e793ea4464935af8d308dfc11898d62ed042bc19b8f53d6a45f925e50b07"
+    },
+    {
+      "id": "hf.character_stagger_pop",
+      "name": "Grapheme Character Stagger Pop",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/character-stagger-pop/index.html",
+      "entry_sha256": "a690b6653c6c6dab938d38968bd16427f6b26016b5ddd111f0487a5fd91e1c7c",
+      "manifest_path": "resources/hyperframes-templates/character-stagger-pop/manifest.json",
+      "manifest_sha256": "054ad559ddfac82b4ec29a74a759ea93f12bb72ea693e55036afe34f6b1429dd"
+    },
+    {
+      "id": "hf.blur_mask_headline",
+      "name": "Optical Blur & Mask Wipe Headline",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/blur-mask-headline/index.html",
+      "entry_sha256": "f7d33425c222306ba2f5b306af152d61d729d4bf595671e5da7e69da217d4890",
+      "manifest_path": "resources/hyperframes-templates/blur-mask-headline/manifest.json",
+      "manifest_sha256": "58bb4f566bacaee0371d0fa771ad5da47a06cc9dcbff4bc80dcbd00597d30a6f"
+    },
+    {
+      "id": "hf.highlight_marker_sweep",
+      "name": "Highlighter Marker & Underline Sweep",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/highlight-marker-sweep/index.html",
+      "entry_sha256": "a758660dbce37f898b26a30d3015bba5d01ef3d43605d0fcd3330714f1c9319b",
+      "manifest_path": "resources/hyperframes-templates/highlight-marker-sweep/manifest.json",
+      "manifest_sha256": "88f4a0ba69f112beaf9c2094bf92f76382059773847b733d2c844bed238b7037"
+    },
+    {
+      "id": "hf.animated_number_ring",
+      "name": "Radial Progress Gauge & Counter",
+      "license": "Apache-2.0",
+      "provenance": "Ugli first-party authored vertical 9:16 (1080x1920) HyperFrames template (Apache-2.0; zero third-party trademarks or external URLs).",
+      "entry_path": "resources/hyperframes-templates/animated-number-ring/index.html",
+      "entry_sha256": "7fc649a501085cd8c5b06dec4a08b9b961d0a97e5affae523a4a1083a8b68900",
+      "manifest_path": "resources/hyperframes-templates/animated-number-ring/manifest.json",
+      "manifest_sha256": "56ded915b2f268bc04315eb33954b4ca220da0c2fc34468aeeea0254f955b0a0"
+    }
+  ]
+}
