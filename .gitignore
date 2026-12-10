@@ -3,3 +3,4 @@
 *.mov
 *.mp4
 .env*
+!core/tests/fixtures/reel_templates/media/*.mp4
