@@ -1326,13 +1326,7 @@ pub fn run_movie_export(
         )
     })?;
     let stage_dir = dest_parent.join(format!(".ugli-export-{}", Uuid::now_v7()));
-    let mut builder = fs::DirBuilder::new();
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::DirBuilderExt;
-        builder.mode(0o700);
-    }
-    builder.create(&stage_dir).map_err(|e| {
+    crate::lifecycle::create_job_dir(&stage_dir).map_err(|e| {
         (
             ExportError::WriteFailed,
             format!("Cannot create staging dir: {e}"),

@@ -296,13 +296,7 @@ fn launch(
 
     let id = Uuid::now_v7();
     let dir = job_root(doc, ctx)?.join(format!("movie-{id}"));
-    let mut builder = fs::DirBuilder::new();
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::DirBuilderExt;
-        builder.mode(0o700);
-    }
-    builder.create(&dir).map_err(job_io)?;
+    crate::lifecycle::create_job_dir(&dir).map_err(job_io)?;
     let result =
         (|| {
             let worker_lock = fs::File::create_new(dir.join("worker.lock")).map_err(job_io)?;

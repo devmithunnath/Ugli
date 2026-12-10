@@ -1957,14 +1957,7 @@ fn execute_start(
 
     // Background job lifecycle (`<project_cache>/speech-<job_id>/`)
     let job_dir = project_cache.root().join(format!("speech-{job_id}"));
-    let mut builder = fs::DirBuilder::new();
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::DirBuilderExt;
-        builder.mode(0o700);
-    }
-    builder
-        .create(&job_dir)
+    crate::lifecycle::create_job_dir(&job_dir)
         .map_err(|e| ToolError::internal(format!("Could not create speech job directory: {e}")))?;
 
     let worker_lock = File::create_new(job_dir.join("worker.lock"))
