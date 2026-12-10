@@ -17,7 +17,7 @@ jobs:
           - { runner: windows-2025, target: x86_64-pc-windows-msvc }
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y cmake clang libclang-dev
       - name: Set release version
@@ -44,7 +44,7 @@ jobs:
           subprocess.run([str((package / binary.name).resolve()), "--version"], check=True)
           Path("dist").mkdir()
           shutil.make_archive(str(Path("dist", name)), "zip" if suffix else "gztar", "stage", name)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target }}
           path: dist/*
@@ -55,7 +55,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true

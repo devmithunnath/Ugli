@@ -21,7 +21,7 @@ jobs:
   quality:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup show active-toolchain
       - run: cargo fmt --check
       - run: python3 scripts/verify-assets.py
@@ -35,8 +35,8 @@ jobs:
         os: [ubuntu-24.04, macos-15, windows-2025]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - if: runner.os == 'Linux'
@@ -60,6 +60,6 @@ jobs:
               raise SystemExit(f"Missing ONNX Runtime shared library in {root}")
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as dest:
               print(f"UGLI_ORT_DYLIB_PATH={candidates[0]}", file=dest)
-      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo clippy --locked --all-targets --keep-going -- -D warnings
       - run: cargo check --locked -p ugli-core --features ffi
-      - run: cargo test --locked -p ugli-core
+      - run: cargo test --locked -p ugli-core --no-fail-fast
