@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" frameDuration="1001/24000s" width="1920" height="1080"/>
+    <asset id="a1" name="A &amp; B #1.mov" start="0s" duration="10s" hasVideo="1" hasAudio="1" format="r1" audioSources="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file:///Volumes/Media/A%20%26%20B%20%231.mov"/>
+    </asset>
+    <format id="r2" frameDuration="1001/30000s" width="1920" height="1080"/>
+    <asset id="a2" name="മലയാളം.mov" start="8999991/2500s" duration="8s" hasVideo="1" hasAudio="1" format="r2" audioSources="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file:///Volumes/Media/%E0%B4%AE%E0%B4%B2%E0%B4%AF%E0%B4%BE%E0%B4%B3%E0%B4%82.mov"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="Ugli">
+      <project name="A &amp; B &lt;&quot;rough&quot;&gt;&#10; – rough cut">
+        <sequence format="r1" duration="14s" tcStart="0s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="a1" format="r1" offset="0s" start="1s" duration="1s" audioRole="dialogue">
+              <marker start="1s" duration="1001/24000s" value="removed: filler (1.000s)"/>
+            </asset-clip>
+            <asset-clip ref="a1" format="r1" offset="1s" start="4s" duration="5s" audioRole="dialogue">
+              <marker start="4s" duration="1001/24000s" value="removed: pause (1.000s); removed: retake (1.000s)"/>
+            </asset-clip>
+            <asset-clip ref="a2" format="r2" offset="6s" start="8999991/2500s" duration="8s" audioRole="dialogue">
+              <marker start="8999991/2500s" duration="1001/30000s" value="removed: repeated idea (1.000s)"/>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

@@ -1,0 +1,1374 @@
+{
+  "presetCount": 8,
+  "projects": [
+    {
+      "animationCount": 1,
+      "appliedTemplate": {
+        "appliedAt": "2026-12-04T20:43:14.869314+00:00",
+        "generatedAnimationScopes": [
+          {
+            "end": 2116800000,
+            "source": "01a242cb-fd2a-71d7-b9ea-0ee88b9c2049",
+            "start": 0
+          }
+        ],
+        "generatedAudioClipIds": [
+          "01a242cb-fe2d-7227-b4a1-2b3cc1474d28",
+          "01a242cb-fe30-71f9-be67-432f2edbd691",
+          "01a242cb-fe34-733b-81db-49b2d8bd9ae3"
+        ],
+        "generatedTextIds": [
+          "01a242cb-fe35-76b9-9855-2feac7f97d36"
+        ],
+        "generatedZoomIds": [
+          "01a242cb-fe35-76b9-9855-2feb7f1c9405",
+          "01a242cb-fe35-76b9-9855-2fec20cf78e6"
+        ],
+        "templateId": "orion_viral_hook",
+        "templateName": "Orion Viral Hook"
+      },
+      "audioClipCount": 3,
+      "audioClips": [
+        {
+          "duckingDb": -12.0,
+          "endFlicks": 7761600000,
+          "gainDb": -15.0,
+          "id": "01a242cb-fe2d-7227-b4a1-2b3cc1474d28",
+          "kind": "music",
+          "libraryId": "upbeat_creator",
+          "loopToFit": true,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Upbeat Creator"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 197568000,
+          "gainDb": -7.5,
+          "id": "01a242cb-fe30-71f9-be67-432f2edbd691",
+          "kind": "sfx",
+          "libraryId": "sfx_pop",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Hook Pop"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 4537008000,
+          "gainDb": -7.5,
+          "id": "01a242cb-fe34-733b-81db-49b2d8bd9ae3",
+          "kind": "sfx",
+          "libraryId": "sfx_whoosh",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 4148928000,
+          "title": "Transition Whoosh"
+        }
+      ],
+      "canvas": "Vertical9x16",
+      "captionAppearance": {
+        "avoidBubble": true,
+        "background": "outline",
+        "color": "#FFFFFF",
+        "font": "Inter",
+        "highlight": true,
+        "highlightColor": "#FF5500",
+        "position": {
+          "x": 0.5,
+          "y": 0.7
+        },
+        "preset": "bold",
+        "size": 76,
+        "weight": 800
+      },
+      "captionRules": {
+        "maxCharsPerLine": 16,
+        "maxCps": 22.0,
+        "maxLines": 2,
+        "maxSec": 2.8,
+        "minSec": 0.55
+      },
+      "captionStyle": {
+        "avoidBubble": true,
+        "background": "shadow",
+        "color": "white",
+        "position": "bottom",
+        "preset": "bold",
+        "size": "large"
+      },
+      "captionsEnabled": true,
+      "category": "viral_reel9x16",
+      "colorGradeCount": 2,
+      "colorGradePresetIds": [
+        "vibrant_pop",
+        "vibrant_pop"
+      ],
+      "cutCount": 0,
+      "keptCount": 2,
+      "keptTotalFlicks": 7761600000,
+      "package": "orion_viral_hook.ugli",
+      "receipt": {
+        "agentFollowUpPrompt": "I just applied the 'Orion Viral Hook' (Viral Reels 9:16) template. Please inspect the transcript and timeline, verify the opening hook text matches the strongest opening line, confirm pacing & cut seams are seamless, and keep the exact template styling (Inter captions, vibrant_pop filter, Zoom In transitions, and music/SFX mix) intact. Creative note: Tighten the opening 3 seconds for an immediate hook and refine hook title phrasing if a punchier 3-5 word phrase appears in the first sentence.",
+        "canvas": "Vertical9x16",
+        "captionsEnabled": true,
+        "filterPresetId": "vibrant_pop",
+        "gradedSources": 2,
+        "hookText": "STOP SCROLLING HERE IS THE",
+        "hookTextId": "01a242cb-fe35-76b9-9855-2feac7f97d36",
+        "motionAnimationAdded": true,
+        "musicClipAdded": true,
+        "pacingCutsAdded": 0,
+        "sfxClipsAdded": 2,
+        "templateId": "orion_viral_hook",
+        "templateName": "Orion Viral Hook",
+        "transitionKind": "zoom_in",
+        "transitionsApplied": 1,
+        "voicePolishEnabled": true,
+        "zoomsAdded": 2
+      },
+      "sourceFramings": [
+        {
+          "mode": "Fill",
+          "offsetX": 0.12,
+          "offsetY": -0.05,
+          "order": 0
+        },
+        {
+          "mode": "Fill",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 1
+        }
+      ],
+      "templateId": "orion_viral_hook",
+      "templateName": "Orion Viral Hook",
+      "timedTextCount": 1,
+      "timedTexts": [
+        {
+          "endFlicks": 1975680000,
+          "id": "01a242cb-fe35-76b9-9855-2feac7f97d36",
+          "startFlicks": 0,
+          "text": "HAND EDITED HOOK"
+        }
+      ],
+      "transitionCount": 1,
+      "transitionKinds": [
+        "zoom_in"
+      ],
+      "voicePolish": {
+        "enabled": true,
+        "noiseReduction": 0.42,
+        "targetLufs": -14.0,
+        "truePeakDbtp": -1.0,
+        "voiceIsolation": true
+      },
+      "zoomCount": 2
+    },
+    {
+      "animationCount": 1,
+      "appliedTemplate": {
+        "appliedAt": "2026-12-04T20:43:15.188671+00:00",
+        "generatedAnimationScopes": [
+          {
+            "end": 2257920000,
+            "source": "01a242cb-fe67-7107-8258-115923e28745",
+            "start": 0
+          }
+        ],
+        "generatedAudioClipIds": [
+          "01a242cb-ff6a-76db-bbac-67c5d5307771",
+          "01a242cb-ff74-75e5-8000-657da69548f6",
+          "01a242cb-ff74-75e5-8000-657e585d4d1c"
+        ],
+        "generatedTextIds": [
+          "01a242cb-ff74-75e5-8000-657f99ba3dbe"
+        ],
+        "generatedZoomIds": [
+          "01a242cb-ff74-75e5-8000-6580764ac0f2",
+          "01a242cb-ff74-75e5-8000-658191d43a0c"
+        ],
+        "templateId": "kinetic_creator_reel",
+        "templateName": "Kinetic Creator"
+      },
+      "audioClipCount": 3,
+      "audioClips": [
+        {
+          "duckingDb": -11.0,
+          "endFlicks": 7761600000,
+          "gainDb": -16.0,
+          "id": "01a242cb-ff6a-76db-bbac-67c5d5307771",
+          "kind": "music",
+          "libraryId": "lofi_drift",
+          "loopToFit": true,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Lo-Fi Drift"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 776160000,
+          "gainDb": -8.0,
+          "id": "01a242cb-ff74-75e5-8000-657da69548f6",
+          "kind": "sfx",
+          "libraryId": "sfx_riser",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Tension Riser"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 4537008000,
+          "gainDb": -8.0,
+          "id": "01a242cb-ff74-75e5-8000-657e585d4d1c",
+          "kind": "sfx",
+          "libraryId": "sfx_whoosh",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 4148928000,
+          "title": "Transition Whoosh"
+        }
+      ],
+      "canvas": "Vertical9x16",
+      "captionAppearance": {
+        "avoidBubble": true,
+        "background": "outline",
+        "color": "#FFFFFF",
+        "font": "Inter",
+        "highlight": true,
+        "highlightColor": "#FACC15",
+        "position": {
+          "x": 0.5,
+          "y": 0.66
+        },
+        "preset": "bold",
+        "size": 74,
+        "weight": 800
+      },
+      "captionRules": {
+        "maxCharsPerLine": 14,
+        "maxCps": 24.0,
+        "maxLines": 2,
+        "maxSec": 2.6,
+        "minSec": 0.5
+      },
+      "captionStyle": {
+        "avoidBubble": true,
+        "background": "shadow",
+        "color": "yellow",
+        "position": "bottom",
+        "preset": "bold",
+        "size": "large"
+      },
+      "captionsEnabled": true,
+      "category": "viral_reel9x16",
+      "colorGradeCount": 2,
+      "colorGradePresetIds": [
+        "warm_film",
+        "warm_film"
+      ],
+      "cutCount": 0,
+      "keptCount": 2,
+      "keptTotalFlicks": 7761600000,
+      "package": "kinetic_creator_reel.ugli",
+      "receipt": {
+        "agentFollowUpPrompt": "I just applied the 'Kinetic Creator' (Viral Reels 9:16) template. Please inspect the transcript and timeline, verify the opening hook text matches the strongest opening line, confirm pacing & cut seams are seamless, and keep the exact template styling (Inter captions, warm_film filter, Slide Left transitions, and music/SFX mix) intact. Creative note: Keep momentum snappy with strong emphasis on storytelling turns and punchline moments.",
+        "canvas": "Vertical9x16",
+        "captionsEnabled": true,
+        "filterPresetId": "warm_film",
+        "gradedSources": 2,
+        "hookText": "STOP SCROLLING HERE IS THE",
+        "hookTextId": "01a242cb-ff74-75e5-8000-657f99ba3dbe",
+        "motionAnimationAdded": true,
+        "musicClipAdded": true,
+        "pacingCutsAdded": 0,
+        "sfxClipsAdded": 2,
+        "templateId": "kinetic_creator_reel",
+        "templateName": "Kinetic Creator",
+        "transitionKind": "slide_left",
+        "transitionsApplied": 1,
+        "voicePolishEnabled": true,
+        "zoomsAdded": 2
+      },
+      "sourceFramings": [
+        {
+          "mode": "Fill",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 0
+        },
+        {
+          "mode": "Fill",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 1
+        }
+      ],
+      "templateId": "kinetic_creator_reel",
+      "templateName": "Kinetic Creator",
+      "timedTextCount": 1,
+      "timedTexts": [
+        {
+          "endFlicks": 1834560000,
+          "id": "01a242cb-ff74-75e5-8000-657f99ba3dbe",
+          "startFlicks": 0,
+          "text": "STOP SCROLLING HERE IS THE"
+        }
+      ],
+      "transitionCount": 1,
+      "transitionKinds": [
+        "slide_left"
+      ],
+      "voicePolish": {
+        "enabled": true,
+        "noiseReduction": 0.38,
+        "targetLufs": -14.0,
+        "truePeakDbtp": -1.0,
+        "voiceIsolation": true
+      },
+      "zoomCount": 2
+    },
+    {
+      "animationCount": 1,
+      "appliedTemplate": {
+        "appliedAt": "2026-12-04T20:43:15.506558+00:00",
+        "generatedAnimationScopes": [
+          {
+            "end": 2399040000,
+            "source": "01a242cb-ff9e-71bb-afd5-b2658fc08a9e",
+            "start": 0
+          }
+        ],
+        "generatedAudioClipIds": [
+          "01a242cc-00a5-70ea-87ab-943528fc20dd",
+          "01a242cc-00b2-70b6-97ea-0aefb750af34"
+        ],
+        "generatedTextIds": [
+          "01a242cc-00b2-70b6-97ea-0af05155446d"
+        ],
+        "generatedZoomIds": [
+          "01a242cc-00b2-70b6-97ea-0af1c38e961d",
+          "01a242cc-00b2-70b6-97ea-0af218ba77d0"
+        ],
+        "templateId": "clean_talking_head_shorts",
+        "templateName": "Clean Shorts Pro"
+      },
+      "audioClipCount": 2,
+      "audioClips": [
+        {
+          "duckingDb": -12.0,
+          "endFlicks": 7761600000,
+          "gainDb": -19.0,
+          "id": "01a242cc-00a5-70ea-87ab-943528fc20dd",
+          "kind": "music",
+          "libraryId": "ambient_pulse",
+          "loopToFit": true,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Ambient Pulse"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 635040000,
+          "gainDb": -9.0,
+          "id": "01a242cc-00b2-70b6-97ea-0aefb750af34",
+          "kind": "sfx",
+          "libraryId": "sfx_chime",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "CTA Chime"
+        }
+      ],
+      "canvas": "Vertical9x16",
+      "captionAppearance": {
+        "avoidBubble": true,
+        "background": "box",
+        "color": "#FFFFFF",
+        "font": "Inter",
+        "highlight": true,
+        "highlightColor": "#38BDF8",
+        "position": {
+          "x": 0.5,
+          "y": 0.76
+        },
+        "preset": "boxed",
+        "size": 62,
+        "weight": 600
+      },
+      "captionRules": {
+        "maxCharsPerLine": 20,
+        "maxCps": 19.0,
+        "maxLines": 2,
+        "maxSec": 3.4,
+        "minSec": 0.7
+      },
+      "captionStyle": {
+        "avoidBubble": true,
+        "background": "box",
+        "color": "sky",
+        "position": "bottom",
+        "preset": "boxed",
+        "size": "medium"
+      },
+      "captionsEnabled": true,
+      "category": "viral_reel9x16",
+      "colorGradeCount": 2,
+      "colorGradePresetIds": [
+        "clean_studio",
+        "clean_studio"
+      ],
+      "cutCount": 0,
+      "keptCount": 2,
+      "keptTotalFlicks": 7761600000,
+      "package": "clean_talking_head_shorts.ugli",
+      "receipt": {
+        "agentFollowUpPrompt": "I just applied the 'Clean Shorts Pro' (Viral Reels 9:16) template. Please inspect the transcript and timeline, verify the opening hook text matches the strongest opening line, confirm pacing & cut seams are seamless, and keep the exact template styling (Inter captions, clean_studio filter, Cross Dissolve transitions, and music/SFX mix) intact. Creative note: Preserve natural speaker cadence while ensuring crisp readability and clean visual spacing.",
+        "canvas": "Vertical9x16",
+        "captionsEnabled": true,
+        "filterPresetId": "clean_studio",
+        "gradedSources": 2,
+        "hookText": "Stop scrolling here is the",
+        "hookTextId": "01a242cc-00b2-70b6-97ea-0af05155446d",
+        "motionAnimationAdded": true,
+        "musicClipAdded": true,
+        "pacingCutsAdded": 0,
+        "sfxClipsAdded": 1,
+        "templateId": "clean_talking_head_shorts",
+        "templateName": "Clean Shorts Pro",
+        "transitionKind": "cross_dissolve",
+        "transitionsApplied": 1,
+        "voicePolishEnabled": true,
+        "zoomsAdded": 2
+      },
+      "sourceFramings": [
+        {
+          "mode": "Fill",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 0
+        },
+        {
+          "mode": "Fill",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 1
+        }
+      ],
+      "templateId": "clean_talking_head_shorts",
+      "templateName": "Clean Shorts Pro",
+      "timedTextCount": 1,
+      "timedTexts": [
+        {
+          "endFlicks": 2116800000,
+          "id": "01a242cc-00b2-70b6-97ea-0af05155446d",
+          "startFlicks": 0,
+          "text": "Stop scrolling here is the"
+        }
+      ],
+      "transitionCount": 1,
+      "transitionKinds": [
+        "cross_dissolve"
+      ],
+      "voicePolish": {
+        "enabled": true,
+        "noiseReduction": 0.35,
+        "targetLufs": -14.0,
+        "truePeakDbtp": -1.0,
+        "voiceIsolation": true
+      },
+      "zoomCount": 2
+    },
+    {
+      "animationCount": 1,
+      "appliedTemplate": {
+        "appliedAt": "2026-12-04T20:43:15.811845+00:00",
+        "generatedAnimationScopes": [
+          {
+            "end": 2116800000,
+            "source": "01a242cc-00db-7581-8af4-aef751c6c24a",
+            "start": 0
+          }
+        ],
+        "generatedAudioClipIds": [
+          "01a242cc-01e3-759a-8f73-2c53d21feafe",
+          "01a242cc-01e3-759a-8f73-2c54063ea311",
+          "01a242cc-01e3-759a-8f73-2c55bbdf8a85",
+          "01a242cc-01e3-759a-8f73-2c56d91b01a8"
+        ],
+        "generatedTextIds": [
+          "01a242cc-01e3-759a-8f73-2c57affe5202"
+        ],
+        "generatedZoomIds": [
+          "01a242cc-01e3-759a-8f73-2c58137b9635",
+          "01a242cc-01e3-759a-8f73-2c5972c6c140"
+        ],
+        "templateId": "product_drop_reel",
+        "templateName": "Product Drop 9:16"
+      },
+      "audioClipCount": 4,
+      "audioClips": [
+        {
+          "duckingDb": -13.0,
+          "endFlicks": 7761600000,
+          "gainDb": -15.0,
+          "id": "01a242cc-01e3-759a-8f73-2c53d21feafe",
+          "kind": "music",
+          "libraryId": "studio_groove",
+          "loopToFit": true,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Studio Groove"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 776160000,
+          "gainDb": -7.0,
+          "id": "01a242cc-01e3-759a-8f73-2c54063ea311",
+          "kind": "sfx",
+          "libraryId": "sfx_riser",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Tension Riser"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 4537008000,
+          "gainDb": -7.0,
+          "id": "01a242cc-01e3-759a-8f73-2c55bbdf8a85",
+          "kind": "sfx",
+          "libraryId": "sfx_whoosh",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 4148928000,
+          "title": "Transition Whoosh"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 7761600000,
+          "gainDb": -7.0,
+          "id": "01a242cc-01e3-759a-8f73-2c56d91b01a8",
+          "kind": "sfx",
+          "libraryId": "sfx_chime",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 7126560000,
+          "title": "CTA Chime"
+        }
+      ],
+      "canvas": "Vertical9x16",
+      "captionAppearance": {
+        "avoidBubble": true,
+        "background": "box",
+        "color": "#FBE8C2",
+        "font": "JetBrains Mono",
+        "highlight": true,
+        "highlightColor": "#FF5500",
+        "position": {
+          "x": 0.5,
+          "y": 0.74
+        },
+        "preset": "boxed",
+        "size": 58,
+        "weight": 800
+      },
+      "captionRules": {
+        "maxCharsPerLine": 18,
+        "maxCps": 21.0,
+        "maxLines": 2,
+        "maxSec": 3.0,
+        "minSec": 0.6
+      },
+      "captionStyle": {
+        "avoidBubble": true,
+        "background": "box",
+        "color": "white",
+        "position": "bottom",
+        "preset": "boxed",
+        "size": "medium"
+      },
+      "captionsEnabled": true,
+      "category": "viral_reel9x16",
+      "colorGradeCount": 2,
+      "colorGradePresetIds": [
+        "crisp_daylight",
+        "crisp_daylight"
+      ],
+      "cutCount": 0,
+      "keptCount": 2,
+      "keptTotalFlicks": 7761600000,
+      "package": "product_drop_reel.ugli",
+      "receipt": {
+        "agentFollowUpPrompt": "I just applied the 'Product Drop 9:16' (Viral Reels 9:16) template. Please inspect the transcript and timeline, verify the opening hook text matches the strongest opening line, confirm pacing & cut seams are seamless, and keep the exact template styling (JetBrains Mono captions, crisp_daylight filter, Wipe Left transitions, and music/SFX mix) intact. Creative note: Highlight key product features and numeric milestones cleanly without obstructing UI elements.",
+        "canvas": "Vertical9x16",
+        "captionsEnabled": true,
+        "filterPresetId": "crisp_daylight",
+        "gradedSources": 2,
+        "hookText": "STOP SCROLLING HERE IS THE",
+        "hookTextId": "01a242cc-01e3-759a-8f73-2c57affe5202",
+        "motionAnimationAdded": true,
+        "musicClipAdded": true,
+        "pacingCutsAdded": 0,
+        "sfxClipsAdded": 3,
+        "templateId": "product_drop_reel",
+        "templateName": "Product Drop 9:16",
+        "transitionKind": "wipe_left",
+        "transitionsApplied": 1,
+        "voicePolishEnabled": true,
+        "zoomsAdded": 2
+      },
+      "sourceFramings": [
+        {
+          "mode": "Fill",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 0
+        },
+        {
+          "mode": "Fill",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 1
+        }
+      ],
+      "templateId": "product_drop_reel",
+      "templateName": "Product Drop 9:16",
+      "timedTextCount": 1,
+      "timedTexts": [
+        {
+          "endFlicks": 1975680000,
+          "id": "01a242cc-01e3-759a-8f73-2c57affe5202",
+          "startFlicks": 0,
+          "text": "STOP SCROLLING HERE IS THE"
+        }
+      ],
+      "transitionCount": 1,
+      "transitionKinds": [
+        "wipe_left"
+      ],
+      "voicePolish": {
+        "enabled": true,
+        "noiseReduction": 0.4,
+        "targetLufs": -14.0,
+        "truePeakDbtp": -1.0,
+        "voiceIsolation": true
+      },
+      "zoomCount": 2
+    },
+    {
+      "animationCount": 1,
+      "appliedTemplate": {
+        "appliedAt": "2026-12-04T20:43:15.852751+00:00",
+        "generatedAnimationScopes": [
+          {
+            "end": 2822400000,
+            "source": "01a242cc-020c-7029-b76c-0ca09a99d0cf",
+            "start": 0
+          }
+        ],
+        "generatedAudioClipIds": [
+          "01a242cc-020c-7029-b76c-0ca36ecd47be",
+          "01a242cc-020c-7029-b76c-0ca4ac6af0dc"
+        ],
+        "generatedTextIds": [
+          "01a242cc-020c-7029-b76c-0ca527aea0bf"
+        ],
+        "generatedZoomIds": [
+          "01a242cc-020c-7029-b76c-0ca6f07c6e71",
+          "01a242cc-020c-7029-b76c-0ca7dc522ea0"
+        ],
+        "templateId": "youtube_studio_pro",
+        "templateName": "YouTube Studio Pro"
+      },
+      "audioClipCount": 3,
+      "audioClips": [
+        {
+          "duckingDb": -12.0,
+          "endFlicks": 7761600000,
+          "gainDb": -12.5,
+          "id": "01a242cc-020c-7029-b76c-0ca36ecd47be",
+          "kind": "music",
+          "libraryId": "studio_groove",
+          "loopToFit": true,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Studio Groove"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 635040000,
+          "gainDb": -9.5,
+          "id": "01a242cc-020c-7029-b76c-0ca4ac6af0dc",
+          "kind": "sfx",
+          "libraryId": "sfx_chime",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "CTA Chime"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 2822400000,
+          "gainDb": -6.0,
+          "id": "manual-creator-sfx",
+          "kind": "sfx",
+          "libraryId": "sfx_chime",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 2116800000,
+          "title": "Creator Manual Chime"
+        }
+      ],
+      "canvas": "Landscape16x9",
+      "captionAppearance": {
+        "avoidBubble": true,
+        "background": "shadow",
+        "color": "#FFFFFF",
+        "font": "Inter",
+        "highlight": true,
+        "highlightColor": "#FF5500",
+        "position": {
+          "x": 0.5,
+          "y": 0.86
+        },
+        "preset": "clean",
+        "size": 54,
+        "weight": 600
+      },
+      "captionRules": {
+        "maxCharsPerLine": 38,
+        "maxCps": 18.0,
+        "maxLines": 2,
+        "maxSec": 5.0,
+        "minSec": 0.9
+      },
+      "captionStyle": {
+        "avoidBubble": true,
+        "background": "shadow",
+        "color": "white",
+        "position": "bottom",
+        "preset": "clean",
+        "size": "medium"
+      },
+      "captionsEnabled": true,
+      "category": "landscape16x9",
+      "colorGradeCount": 2,
+      "colorGradePresetIds": [
+        "clean_studio",
+        "clean_studio"
+      ],
+      "cutCount": 0,
+      "keptCount": 2,
+      "keptTotalFlicks": 7761600000,
+      "package": "youtube_studio_pro.ugli",
+      "receipt": {
+        "agentFollowUpPrompt": "I just applied the 'YouTube Studio Pro' (Landscape 16:9) template. Please inspect the transcript and timeline, verify the opening hook text matches the strongest opening line, confirm pacing & cut seams are seamless, and keep the exact template styling (Inter captions, clean_studio filter, Cross Dissolve transitions, and music/SFX mix) intact. Creative note: Keep pacing conversational and authoritative with clean lower-third framing.",
+        "canvas": "Landscape16x9",
+        "captionsEnabled": true,
+        "filterPresetId": "clean_studio",
+        "gradedSources": 2,
+        "hookText": "STOP SCROLLING HERE IS THE",
+        "hookTextId": "01a242cc-020c-7029-b76c-0ca527aea0bf",
+        "motionAnimationAdded": true,
+        "musicClipAdded": true,
+        "pacingCutsAdded": 0,
+        "sfxClipsAdded": 1,
+        "templateId": "youtube_studio_pro",
+        "templateName": "YouTube Studio Pro",
+        "transitionKind": "cross_dissolve",
+        "transitionsApplied": 1,
+        "voicePolishEnabled": true,
+        "zoomsAdded": 2
+      },
+      "sourceFramings": [
+        {
+          "mode": "Fit",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 0
+        },
+        {
+          "mode": "Fit",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 1
+        }
+      ],
+      "templateId": "youtube_studio_pro",
+      "templateName": "YouTube Studio Pro",
+      "timedTextCount": 1,
+      "timedTexts": [
+        {
+          "endFlicks": 2540160000,
+          "id": "01a242cc-020c-7029-b76c-0ca527aea0bf",
+          "startFlicks": 0,
+          "text": "STOP SCROLLING HERE IS THE"
+        }
+      ],
+      "transitionCount": 1,
+      "transitionKinds": [
+        "cross_dissolve"
+      ],
+      "voicePolish": {
+        "enabled": true,
+        "noiseReduction": 0.35,
+        "targetLufs": -14.0,
+        "truePeakDbtp": -1.0,
+        "voiceIsolation": true
+      },
+      "zoomCount": 2
+    },
+    {
+      "animationCount": 1,
+      "appliedTemplate": {
+        "appliedAt": "2026-12-04T20:43:15.891889+00:00",
+        "generatedAnimationScopes": [
+          {
+            "end": 2469600000,
+            "source": "01a242cc-0233-7313-8b9a-9aea6d5b4793",
+            "start": 0
+          }
+        ],
+        "generatedAudioClipIds": [
+          "01a242cc-0233-7313-8b9a-9aed32d1db71",
+          "01a242cc-0233-7313-8b9a-9aee13ccf409",
+          "01a242cc-0233-7313-8b9a-9aef76f66638"
+        ],
+        "generatedTextIds": [
+          "01a242cc-0233-7313-8b9a-9af0d0211ba7"
+        ],
+        "generatedZoomIds": [
+          "01a242cc-0233-7313-8b9a-9af17f6586e8",
+          "01a242cc-0233-7313-8b9a-9af22cfa2f2c"
+        ],
+        "templateId": "saas_launch_demo",
+        "templateName": "SaaS Launch Demo"
+      },
+      "audioClipCount": 3,
+      "audioClips": [
+        {
+          "duckingDb": -12.5,
+          "endFlicks": 7761600000,
+          "gainDb": -18.5,
+          "id": "01a242cc-0233-7313-8b9a-9aed32d1db71",
+          "kind": "music",
+          "libraryId": "ambient_pulse",
+          "loopToFit": true,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Ambient Pulse"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 197568000,
+          "gainDb": -8.5,
+          "id": "01a242cc-0233-7313-8b9a-9aee13ccf409",
+          "kind": "sfx",
+          "libraryId": "sfx_pop",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Hook Pop"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 4537008000,
+          "gainDb": -8.5,
+          "id": "01a242cc-0233-7313-8b9a-9aef76f66638",
+          "kind": "sfx",
+          "libraryId": "sfx_whoosh",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 4148928000,
+          "title": "Transition Whoosh"
+        }
+      ],
+      "canvas": "Landscape16x9",
+      "captionAppearance": {
+        "avoidBubble": true,
+        "background": "box",
+        "color": "#F8FAFC",
+        "font": "JetBrains Mono",
+        "highlight": true,
+        "highlightColor": "#38BDF8",
+        "position": {
+          "x": 0.5,
+          "y": 0.88
+        },
+        "preset": "boxed",
+        "size": 48,
+        "weight": 600
+      },
+      "captionRules": {
+        "maxCharsPerLine": 36,
+        "maxCps": 19.0,
+        "maxLines": 2,
+        "maxSec": 4.5,
+        "minSec": 0.8
+      },
+      "captionStyle": {
+        "avoidBubble": true,
+        "background": "box",
+        "color": "sky",
+        "position": "bottom",
+        "preset": "boxed",
+        "size": "medium"
+      },
+      "captionsEnabled": true,
+      "category": "landscape16x9",
+      "colorGradeCount": 2,
+      "colorGradePresetIds": [
+        "crisp_daylight",
+        "crisp_daylight"
+      ],
+      "cutCount": 0,
+      "keptCount": 2,
+      "keptTotalFlicks": 7761600000,
+      "package": "saas_launch_demo.ugli",
+      "receipt": {
+        "agentFollowUpPrompt": "I just applied the 'SaaS Launch Demo' (Landscape 16:9) template. Please inspect the transcript and timeline, verify the opening hook text matches the strongest opening line, confirm pacing & cut seams are seamless, and keep the exact template styling (JetBrains Mono captions, crisp_daylight filter, Smooth Blur transitions, and music/SFX mix) intact. Creative note: Keep on-screen product UI legible and align callouts with feature demonstrations.",
+        "canvas": "Landscape16x9",
+        "captionsEnabled": true,
+        "filterPresetId": "crisp_daylight",
+        "gradedSources": 2,
+        "hookText": "Stop scrolling here is the",
+        "hookTextId": "01a242cc-0233-7313-8b9a-9af0d0211ba7",
+        "motionAnimationAdded": true,
+        "musicClipAdded": true,
+        "pacingCutsAdded": 0,
+        "sfxClipsAdded": 2,
+        "templateId": "saas_launch_demo",
+        "templateName": "SaaS Launch Demo",
+        "transitionKind": "smooth_blur",
+        "transitionsApplied": 1,
+        "voicePolishEnabled": true,
+        "zoomsAdded": 2
+      },
+      "sourceFramings": [
+        {
+          "mode": "Fit",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 0
+        },
+        {
+          "mode": "Fit",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 1
+        }
+      ],
+      "templateId": "saas_launch_demo",
+      "templateName": "SaaS Launch Demo",
+      "timedTextCount": 1,
+      "timedTexts": [
+        {
+          "endFlicks": 2399040000,
+          "id": "01a242cc-0233-7313-8b9a-9af0d0211ba7",
+          "startFlicks": 0,
+          "text": "Stop scrolling here is the"
+        }
+      ],
+      "transitionCount": 1,
+      "transitionKinds": [
+        "smooth_blur"
+      ],
+      "voicePolish": {
+        "enabled": true,
+        "noiseReduction": 0.38,
+        "targetLufs": -14.0,
+        "truePeakDbtp": -1.0,
+        "voiceIsolation": true
+      },
+      "zoomCount": 2
+    },
+    {
+      "animationCount": 1,
+      "appliedTemplate": {
+        "appliedAt": "2026-12-04T20:43:16.176168+00:00",
+        "generatedAnimationScopes": [
+          {
+            "end": 2257920000,
+            "source": "01a242cc-0258-7204-8c02-52c0d90108fe",
+            "start": 0
+          }
+        ],
+        "generatedAudioClipIds": [
+          "01a242cc-034f-74f2-b005-872686fd6b3d",
+          "01a242cc-0350-7493-ab8a-1729790b7c6c",
+          "01a242cc-0350-7493-ab8a-172ab41201e6"
+        ],
+        "generatedTextIds": [
+          "01a242cc-0350-7493-ab8a-172bcaa3cdb7"
+        ],
+        "generatedZoomIds": [
+          "01a242cc-0350-7493-ab8a-172c0b572a82",
+          "01a242cc-0350-7493-ab8a-172dd6ca1836"
+        ],
+        "templateId": "cinematic_storyteller",
+        "templateName": "Cinematic Storyteller"
+      },
+      "audioClipCount": 3,
+      "audioClips": [
+        {
+          "duckingDb": -10.5,
+          "endFlicks": 7761600000,
+          "gainDb": -17.0,
+          "id": "01a242cc-034f-74f2-b005-872686fd6b3d",
+          "kind": "music",
+          "libraryId": "cinematic_swell",
+          "loopToFit": true,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Cinematic Swell"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 776160000,
+          "gainDb": -9.0,
+          "id": "01a242cc-0350-7493-ab8a-1729790b7c6c",
+          "kind": "sfx",
+          "libraryId": "sfx_riser",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Tension Riser"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 7761600000,
+          "gainDb": -9.0,
+          "id": "01a242cc-0350-7493-ab8a-172ab41201e6",
+          "kind": "sfx",
+          "libraryId": "sfx_chime",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 7126560000,
+          "title": "CTA Chime"
+        }
+      ],
+      "canvas": "Landscape16x9",
+      "captionAppearance": {
+        "avoidBubble": true,
+        "background": "shadow",
+        "color": "#FBE8C2",
+        "font": "Inter",
+        "highlight": false,
+        "highlightColor": "#FF5500",
+        "position": {
+          "x": 0.5,
+          "y": 0.85
+        },
+        "preset": "clean",
+        "size": 50,
+        "weight": 600
+      },
+      "captionRules": {
+        "maxCharsPerLine": 42,
+        "maxCps": 16.0,
+        "maxLines": 2,
+        "maxSec": 6.0,
+        "minSec": 1.0
+      },
+      "captionStyle": {
+        "avoidBubble": true,
+        "background": "shadow",
+        "color": "white",
+        "position": "bottom",
+        "preset": "clean",
+        "size": "medium"
+      },
+      "captionsEnabled": true,
+      "category": "landscape16x9",
+      "colorGradeCount": 2,
+      "colorGradePresetIds": [
+        "cinema_teal",
+        "cinema_teal"
+      ],
+      "cutCount": 0,
+      "keptCount": 2,
+      "keptTotalFlicks": 7761600000,
+      "package": "cinematic_storyteller.ugli",
+      "receipt": {
+        "agentFollowUpPrompt": "I just applied the 'Cinematic Storyteller' (Landscape 16:9) template. Please inspect the transcript and timeline, verify the opening hook text matches the strongest opening line, confirm pacing & cut seams are seamless, and keep the exact template styling (Inter captions, cinema_teal filter, Dip to Black transitions, and music/SFX mix) intact. Creative note: Preserve emotional pauses and cinematic breathing room between narrative beats.",
+        "canvas": "Landscape16x9",
+        "captionsEnabled": true,
+        "filterPresetId": "cinema_teal",
+        "gradedSources": 2,
+        "hookText": "Stop scrolling here is the",
+        "hookTextId": "01a242cc-0350-7493-ab8a-172bcaa3cdb7",
+        "motionAnimationAdded": true,
+        "musicClipAdded": true,
+        "pacingCutsAdded": 0,
+        "sfxClipsAdded": 2,
+        "templateId": "cinematic_storyteller",
+        "templateName": "Cinematic Storyteller",
+        "transitionKind": "dip_to_black",
+        "transitionsApplied": 1,
+        "voicePolishEnabled": true,
+        "zoomsAdded": 2
+      },
+      "sourceFramings": [
+        {
+          "mode": "Fit",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 0
+        },
+        {
+          "mode": "Fit",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 1
+        }
+      ],
+      "templateId": "cinematic_storyteller",
+      "templateName": "Cinematic Storyteller",
+      "timedTextCount": 1,
+      "timedTexts": [
+        {
+          "endFlicks": 2822400000,
+          "id": "01a242cc-0350-7493-ab8a-172bcaa3cdb7",
+          "startFlicks": 0,
+          "text": "Stop scrolling here is the"
+        }
+      ],
+      "transitionCount": 1,
+      "transitionKinds": [
+        "dip_to_black"
+      ],
+      "voicePolish": {
+        "enabled": true,
+        "noiseReduction": 0.3,
+        "targetLufs": -16.0,
+        "truePeakDbtp": -1.0,
+        "voiceIsolation": true
+      },
+      "zoomCount": 2
+    },
+    {
+      "animationCount": 1,
+      "appliedTemplate": {
+        "appliedAt": "2026-12-04T20:43:16.468987+00:00",
+        "generatedAnimationScopes": [
+          {
+            "end": 2963520000,
+            "source": "01a242cc-0374-70a9-a9f1-6505d9ef6ec6",
+            "start": 0
+          }
+        ],
+        "generatedAudioClipIds": [
+          "01a242cc-0474-744e-bbd6-b55604176246",
+          "01a242cc-0474-744e-bbd6-b557d5bad8f3"
+        ],
+        "generatedTextIds": [
+          "01a242cc-0474-744e-bbd6-b5589ba8cda2"
+        ],
+        "generatedZoomIds": [
+          "01a242cc-0474-744e-bbd6-b559d50cea3d",
+          "01a242cc-0474-744e-bbd6-b55a76696647"
+        ],
+        "templateId": "podcast_highlight",
+        "templateName": "Podcast Highlight"
+      },
+      "audioClipCount": 2,
+      "audioClips": [
+        {
+          "duckingDb": -11.0,
+          "endFlicks": 7761600000,
+          "gainDb": -22.0,
+          "id": "01a242cc-0474-744e-bbd6-b55604176246",
+          "kind": "music",
+          "libraryId": "minimal_piano",
+          "loopToFit": true,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "Minimal Piano"
+        },
+        {
+          "duckingDb": 0.0,
+          "endFlicks": 635040000,
+          "gainDb": -10.0,
+          "id": "01a242cc-0474-744e-bbd6-b557d5bad8f3",
+          "kind": "sfx",
+          "libraryId": "sfx_chime",
+          "loopToFit": false,
+          "muted": false,
+          "startFlicks": 0,
+          "title": "CTA Chime"
+        }
+      ],
+      "canvas": "Landscape16x9",
+      "captionAppearance": {
+        "avoidBubble": true,
+        "background": "outline",
+        "color": "#FFFFFF",
+        "font": "Inter",
+        "highlight": true,
+        "highlightColor": "#FACC15",
+        "position": {
+          "x": 0.5,
+          "y": 0.82
+        },
+        "preset": "bold",
+        "size": 58,
+        "weight": 800
+      },
+      "captionRules": {
+        "maxCharsPerLine": 34,
+        "maxCps": 18.0,
+        "maxLines": 2,
+        "maxSec": 4.8,
+        "minSec": 0.85
+      },
+      "captionStyle": {
+        "avoidBubble": true,
+        "background": "shadow",
+        "color": "yellow",
+        "position": "bottom",
+        "preset": "bold",
+        "size": "medium"
+      },
+      "captionsEnabled": true,
+      "category": "landscape16x9",
+      "colorGradeCount": 2,
+      "colorGradePresetIds": [
+        "soft_matte",
+        "soft_matte"
+      ],
+      "cutCount": 0,
+      "keptCount": 2,
+      "keptTotalFlicks": 7761600000,
+      "package": "podcast_highlight.ugli",
+      "receipt": {
+        "agentFollowUpPrompt": "I just applied the 'Podcast Highlight' (Landscape 16:9) template. Please inspect the transcript and timeline, verify the opening hook text matches the strongest opening line, confirm pacing & cut seams are seamless, and keep the exact template styling (Inter captions, soft_matte filter, Cross Dissolve transitions, and music/SFX mix) intact. Creative note: Keep dialogue rhythm natural while emphasizing strong quotes and insights.",
+        "canvas": "Landscape16x9",
+        "captionsEnabled": true,
+        "filterPresetId": "soft_matte",
+        "gradedSources": 2,
+        "hookText": "Stop scrolling here is the",
+        "hookTextId": "01a242cc-0474-744e-bbd6-b5589ba8cda2",
+        "motionAnimationAdded": true,
+        "musicClipAdded": true,
+        "pacingCutsAdded": 0,
+        "sfxClipsAdded": 1,
+        "templateId": "podcast_highlight",
+        "templateName": "Podcast Highlight",
+        "transitionKind": "cross_dissolve",
+        "transitionsApplied": 1,
+        "voicePolishEnabled": true,
+        "zoomsAdded": 2
+      },
+      "sourceFramings": [
+        {
+          "mode": "Fit",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 0
+        },
+        {
+          "mode": "Fit",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "order": 1
+        }
+      ],
+      "templateId": "podcast_highlight",
+      "templateName": "Podcast Highlight",
+      "timedTextCount": 1,
+      "timedTexts": [
+        {
+          "endFlicks": 2681280000,
+          "id": "01a242cc-0474-744e-bbd6-b5589ba8cda2",
+          "startFlicks": 0,
+          "text": "Stop scrolling here is the"
+        }
+      ],
+      "transitionCount": 1,
+      "transitionKinds": [
+        "cross_dissolve"
+      ],
+      "voicePolish": {
+        "enabled": true,
+        "noiseReduction": 0.45,
+        "targetLufs": -16.0,
+        "truePeakDbtp": -1.0,
+        "voiceIsolation": true
+      },
+      "zoomCount": 2
+    }
+  ],
+  "sharedMedia": [
+    "fixtures/reel_templates/media/legacy-clip-1.mp4",
+    "fixtures/reel_templates/media/legacy-clip-2.mp4"
+  ],
+  "mediaObservations": {
+    "legacy-clip-1.mp4": {
+      "atSec": 1.0,
+      "meanRgb": [
+        27.0,
+        52.0,
+        84.0
+      ],
+      "audioRms": 0.0883
+    },
+    "legacy-clip-2.mp4": {
+      "atSec": 1.0,
+      "meanRgb": [
+        41.0,
+        74.0,
+        56.0
+      ],
+      "audioRms": 0.0883
+    },
+    "golden-demo-26s.mp4": {
+      "failure_2_5s": {
+        "atSec": 2.5,
+        "meanRgb": [
+          157.0,
+          25.0,
+          25.8
+        ],
+        "audioRms": 0.0
+      },
+      "action1_6_5s": {
+        "atSec": 6.5,
+        "meanRgb": [
+          184.0,
+          105.4,
+          16.0
+        ],
+        "audioRms": 0.1604
+      },
+      "action2_14_0s": {
+        "atSec": 14.0,
+        "meanRgb": [
+          15.6,
+          127.6,
+          155.2
+        ],
+        "audioRms": 0.1383
+      },
+      "event_20_5s": {
+        "atSec": 20.5,
+        "meanRgb": [
+          44.7,
+          117.8,
+          48.8
+        ],
+        "audioRms": 0.3182
+      },
+      "result_22_0s": {
+        "atSec": 22.0,
+        "meanRgb": [
+          19.1,
+          109.1,
+          53.2
+        ],
+        "audioRms": 0.3179
+      }
+    }
+  }
+}

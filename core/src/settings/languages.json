@@ -1,0 +1,244 @@
+[
+  {
+    "code": "en",
+    "name": "English",
+    "native": "English",
+    "locale": "en-US",
+    "localQualified": true,
+    "sonioxHint": "en",
+    "fillers": [
+      "um",
+      "uh",
+      "like",
+      "you know",
+      "so",
+      "basically"
+    ],
+    "ambiguousFillers": [
+      "like",
+      "you know",
+      "so",
+      "basically"
+    ],
+    "regions": [
+      "Africa",
+      "Americas",
+      "Asia",
+      "Europe",
+      "Oceania"
+    ]
+  },
+  {
+    "code": "es",
+    "name": "Spanish",
+    "native": "Español",
+    "locale": "es-ES",
+    "localQualified": false,
+    "sonioxHint": "es",
+    "fillers": [
+      "eh",
+      "este",
+      "o sea",
+      "pues",
+      "bueno"
+    ],
+    "ambiguousFillers": [
+      "este",
+      "pues",
+      "bueno"
+    ],
+    "regions": [
+      "Africa",
+      "Americas",
+      "Europe"
+    ]
+  },
+  {
+    "code": "fr",
+    "name": "French",
+    "native": "Français",
+    "locale": "fr-FR",
+    "localQualified": false,
+    "sonioxHint": "fr",
+    "fillers": [
+      "euh",
+      "ben",
+      "genre",
+      "bah"
+    ],
+    "ambiguousFillers": [
+      "ben",
+      "genre"
+    ],
+    "regions": [
+      "Africa",
+      "Americas",
+      "Europe",
+      "Oceania"
+    ]
+  },
+  {
+    "code": "de",
+    "name": "German",
+    "native": "Deutsch",
+    "locale": "de-DE",
+    "localQualified": false,
+    "sonioxHint": "de",
+    "fillers": [
+      "äh",
+      "ähm",
+      "also",
+      "halt",
+      "quasi"
+    ],
+    "ambiguousFillers": [
+      "also",
+      "halt",
+      "quasi"
+    ],
+    "regions": [
+      "Europe"
+    ]
+  },
+  {
+    "code": "pt",
+    "name": "Portuguese",
+    "native": "Português",
+    "locale": "pt-BR",
+    "localQualified": false,
+    "sonioxHint": "pt",
+    "fillers": [
+      "é",
+      "tipo",
+      "né",
+      "assim"
+    ],
+    "ambiguousFillers": [
+      "é",
+      "tipo",
+      "assim"
+    ],
+    "regions": [
+      "Africa",
+      "Americas",
+      "Asia",
+      "Europe"
+    ]
+  },
+  {
+    "code": "ja",
+    "name": "Japanese",
+    "native": "日本語",
+    "locale": "ja-JP",
+    "localQualified": false,
+    "sonioxHint": "ja",
+    "fillers": [
+      "えーと",
+      "あの",
+      "まあ"
+    ],
+    "ambiguousFillers": [
+      "あの",
+      "まあ"
+    ],
+    "regions": [
+      "Asia"
+    ]
+  },
+  {
+    "code": "zh",
+    "name": "Mandarin",
+    "native": "中文",
+    "locale": "zh-CN",
+    "localQualified": false,
+    "sonioxHint": "zh",
+    "fillers": [
+      "嗯",
+      "那个",
+      "就是",
+      "然后"
+    ],
+    "ambiguousFillers": [
+      "那个",
+      "就是",
+      "然后"
+    ],
+    "regions": [
+      "Asia"
+    ]
+  },
+  {
+    "code": "hi",
+    "name": "Hindi",
+    "native": "हिन्दी",
+    "locale": "hi-IN",
+    "localQualified": false,
+    "sonioxHint": "hi",
+    "fillers": [
+      "मतलब",
+      "हाँ",
+      "अच्छा"
+    ],
+    "ambiguousFillers": [
+      "मतलब",
+      "हाँ",
+      "अच्छा"
+    ],
+    "regions": [
+      "Asia"
+    ]
+  },
+  {
+    "code": "ar",
+    "name": "Arabic",
+    "native": "العربية",
+    "locale": "ar-SA",
+    "localQualified": false,
+    "sonioxHint": "ar",
+    "fillers": [
+      "يعني",
+      "آه",
+      "طيب"
+    ],
+    "ambiguousFillers": [
+      "يعني",
+      "طيب"
+    ],
+    "regions": [
+      "Africa",
+      "Asia"
+    ]
+  },
+  {
+    "code": "id",
+    "name": "Indonesian",
+    "native": "Bahasa Indonesia",
+    "locale": "id-ID",
+    "localQualified": false,
+    "sonioxHint": "id",
+    "fillers": [
+      "eh",
+      "anu",
+      "jadi",
+      "gitu"
+    ],
+    "ambiguousFillers": [
+      "jadi",
+      "gitu"
+    ],
+    "regions": [
+      "Asia"
+    ]
+  },
+  {
+    "code": "auto",
+    "name": "More than one",
+    "native": "Detect automatically",
+    "locale": null,
+    "localQualified": false,
+    "sonioxHint": null,
+    "fillers": [],
+    "ambiguousFillers": [],
+    "regions": []
+  }
+]
