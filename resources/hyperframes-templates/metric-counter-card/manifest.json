@@ -1,0 +1,118 @@
+{
+  "id": "hf.metric_counter_card",
+  "name": "SaaS Metric Counter Card",
+  "engine": "hyperframes",
+  "category": "data",
+  "description": "Animated 9:16 glass KPI counter card with rolling number, delta badge, and Pulp accent glow.",
+  "tags": [
+    "metric",
+    "counter",
+    "kpi",
+    "revenue",
+    "growth",
+    "saas",
+    "stat",
+    "number"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3200,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "type": "string",
+      "value": "ANNUAL RECURRING GROWTH",
+      "default": "ANNUAL RECURRING GROWTH",
+      "maxLength": 48,
+      "group": "Content"
+    },
+    {
+      "id": "fromValue",
+      "label": "Start Value",
+      "type": "number",
+      "value": 0,
+      "default": 0,
+      "min": -1000000,
+      "max": 10000000,
+      "step": 1,
+      "group": "Metric"
+    },
+    {
+      "id": "toValue",
+      "label": "Target Value",
+      "type": "number",
+      "value": 300,
+      "default": 300,
+      "min": -1000000,
+      "max": 10000000,
+      "step": 1,
+      "group": "Metric"
+    },
+    {
+      "id": "prefix",
+      "label": "Prefix",
+      "type": "string",
+      "value": "+",
+      "default": "+",
+      "maxLength": 8,
+      "group": "Metric"
+    },
+    {
+      "id": "suffix",
+      "label": "Suffix",
+      "type": "string",
+      "value": "%",
+      "default": "%",
+      "maxLength": 12,
+      "group": "Metric"
+    },
+    {
+      "id": "caption",
+      "label": "Caption",
+      "type": "string",
+      "value": "Verified across 14,200 active creator teams",
+      "default": "Verified across 14,200 active creator teams",
+      "maxLength": 90,
+      "group": "Content"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    },
+    {
+      "id": "fontFamily",
+      "label": "Font Family",
+      "type": "font",
+      "value": "Space Grotesk",
+      "default": "Space Grotesk",
+      "allowedFonts": [
+        "Inter",
+        "Montserrat",
+        "Poppins",
+        "Anton",
+        "Bebas Neue",
+        "Barlow Condensed",
+        "Oswald",
+        "Archivo",
+        "Space Grotesk",
+        "Sora",
+        "DM Sans",
+        "Manrope",
+        "Playfair Display",
+        "Fraunces",
+        "Merriweather",
+        "JetBrains Mono"
+      ],
+      "group": "Style"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "hf.animated_number_ring",
+  "name": "Radial Progress Gauge & Counter",
+  "engine": "hyperframes",
+  "category": "data",
+  "description": "Animated SVG circular arc gauge with synchronized percentage counter (`CRE-08c` number_counter).",
+  "tags": [
+    "number_counter",
+    "radial",
+    "gauge",
+    "ring",
+    "percentage",
+    "progress",
+    "kpi"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3400,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "label",
+      "label": "Metric Title",
+      "type": "string",
+      "value": "Sandbox Attack Block Rate",
+      "default": "Sandbox Attack Block Rate",
+      "maxLength": 48,
+      "group": "Content"
+    },
+    {
+      "id": "percentage",
+      "label": "Percentage",
+      "type": "number",
+      "value": 100,
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "group": "Metric"
+    },
+    {
+      "id": "sublabel",
+      "label": "Sublabel",
+      "type": "string",
+      "value": "6 / 6 Adversarial Payloads Blocked",
+      "default": "6 / 6 Adversarial Payloads Blocked",
+      "maxLength": 56,
+      "group": "Content"
+    },
+    {
+      "id": "accentColor",
+      "label": "Ring Color",
+      "type": "color",
+      "value": "#22C55E",
+      "default": "#22C55E",
+      "group": "Style"
+    }
+  ]
+}

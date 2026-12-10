@@ -1,0 +1,60 @@
+{
+  "id": "hf.social_subscribe_cta",
+  "name": "Creator Follow & Subscribe CTA",
+  "engine": "hyperframes",
+  "category": "cta",
+  "description": "Trademark-free creator end-card CTA pill with animated click pulse and handle badge.",
+  "tags": [
+    "cta",
+    "subscribe",
+    "follow",
+    "outro",
+    "endcard",
+    "social",
+    "button"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3000,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "headline",
+      "label": "Prompt",
+      "type": "string",
+      "value": "Want weekly local-AI video breakdowns?",
+      "default": "Want weekly local-AI video breakdowns?",
+      "maxLength": 70,
+      "group": "Content"
+    },
+    {
+      "id": "handle",
+      "label": "Creator Handle",
+      "type": "string",
+      "value": "@uglicreator",
+      "default": "@uglicreator",
+      "maxLength": 36,
+      "group": "Content"
+    },
+    {
+      "id": "ctaText",
+      "label": "Button Label",
+      "type": "string",
+      "value": "FOLLOW + SAVE",
+      "default": "FOLLOW + SAVE",
+      "maxLength": 24,
+      "group": "Content"
+    },
+    {
+      "id": "accentColor",
+      "label": "Button Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    }
+  ]
+}

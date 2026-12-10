@@ -1,0 +1,86 @@
+{
+  "id": "hf.kinetic_hook_stack",
+  "name": "3-Line Kinetic Hook Stack",
+  "engine": "hyperframes",
+  "category": "kinetic_typography",
+  "description": "High-impact 3-line stacked 9:16 hook slam with highlighted accent banner (`CRE-08c` kinetic_typography).",
+  "tags": [
+    "kinetic",
+    "hook",
+    "stack",
+    "title",
+    "headline",
+    "viral",
+    "typography"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 2800,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "line1",
+      "label": "Line 1",
+      "type": "string",
+      "value": "STOP EDITING",
+      "default": "STOP EDITING",
+      "maxLength": 28,
+      "group": "Typography"
+    },
+    {
+      "id": "line2",
+      "label": "Line 2 (Accent)",
+      "type": "string",
+      "value": "BY HAND",
+      "default": "BY HAND",
+      "maxLength": 28,
+      "group": "Typography"
+    },
+    {
+      "id": "line3",
+      "label": "Line 3",
+      "type": "string",
+      "value": "SHIP IN 4 MIN",
+      "default": "SHIP IN 4 MIN",
+      "maxLength": 28,
+      "group": "Typography"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Banner",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    },
+    {
+      "id": "fontFamily",
+      "label": "Display Font",
+      "type": "font",
+      "value": "Anton",
+      "default": "Anton",
+      "allowedFonts": [
+        "Inter",
+        "Montserrat",
+        "Poppins",
+        "Anton",
+        "Bebas Neue",
+        "Barlow Condensed",
+        "Oswald",
+        "Archivo",
+        "Space Grotesk",
+        "Sora",
+        "DM Sans",
+        "Manrope",
+        "Playfair Display",
+        "Fraunces",
+        "Merriweather",
+        "JetBrains Mono"
+      ],
+      "group": "Style"
+    }
+  ]
+}

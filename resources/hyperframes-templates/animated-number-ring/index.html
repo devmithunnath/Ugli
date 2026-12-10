@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Radial Progress Gauge &amp; Counter</title>
+  <link rel="stylesheet" href="ugli-fonts.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+    }
+    /* Strictly inside Universal 9:16 Safe Zone (x: 76..920, y: 230..1360) */
+    .safe-card {
+      position: absolute;
+      left: 76px;
+      width: 848px;
+      border-radius: 28px;
+      background: rgba(14, 16, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+    .eyebrow {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+    .hero-num {
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #FFFFFF;
+      margin: 14px 0 20px 0;
+      letter-spacing: -0.02em;
+    }
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 7px;
+    }
+    .sub-copy {
+      font-size: 25px;
+      font-weight: 600;
+      color: #D4D4D8;
+      line-height: 1.35;
+    }
+    .chat-msg {
+      max-width: 78%;
+      padding: 22px 28px;
+      border-radius: 24px;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.35;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+    }
+    .kin-line {
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 1.04;
+      color: #FFFFFF;
+      letter-spacing: 0.01em;
+      text-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body
+  data-width="1080"
+  data-height="1920"
+  data-fps="30"
+  data-duration="3.4"
+  data-composition-variables='[{"id":"label","label":"Metric Title","type":"string","value":"Sandbox Attack Block Rate","default":"Sandbox Attack Block Rate","maxLength":48,"group":"Content"},{"id":"percentage","label":"Percentage","type":"number","value":100,"default":100,"min":0,"max":100,"step":1,"unit":"%","group":"Metric"},{"id":"sublabel","label":"Sublabel","type":"string","value":"6 / 6 Adversarial Payloads Blocked","default":"6 / 6 Adversarial Payloads Blocked","maxLength":56,"group":"Content"},{"id":"accentColor","label":"Ring Color","type":"color","value":"#22C55E","default":"#22C55E","group":"Style"}]'
+>
+  <div id="stage" data-composition-id="main" data-width="1080" data-height="1920" data-fps="30">
+    <div id="card" class="safe-card" style="top:320px; padding:44px; display:flex; align-items:center; gap:36px;">
+      <div style="position:relative; width:210px; height:210px; flex-shrink:0;">
+        <svg viewBox="0 0 210 210" width="210" height="210" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="105" cy="105" r="86" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="18" />
+          <circle id="arc" cx="105" cy="105" r="86" fill="none" stroke="#22C55E" stroke-width="18" stroke-linecap="round" transform="rotate(-90 105 105)" stroke-dasharray="540.35" stroke-dashoffset="540.35" />
+        </svg>
+        <div id="pct" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:48px; font-weight:900; color:#FFFFFF;"></div>
+      </div>
+      <div>
+        <div id="lbl" style="font-size:36px; font-weight:800; color:#FFFFFF; line-height:1.2;"></div>
+        <div id="sub" style="font-size:24px; font-weight:600; color:#A1A1AA; margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      function resolveDurationSec() {
+        const attr = document.body && document.body.getAttribute("data-duration");
+        const n = Number(attr);
+        return Number.isFinite(n) && n >= 0.2 ? n : 3.4;
+      }
+      function resolveFps() {
+        const attr = document.body && document.body.getAttribute("data-fps");
+        const n = Number(attr);
+        return Number.isFinite(n) && n >= 1 ? n : 30;
+      }
+      function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+      function easeInCubic(x) { return x * x * x; }
+      function easeOutExpo(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+      function easeOutBack(x) {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      }
+      function hexAlpha(hex, alpha) {
+        const h = String(hex || "#FF5500").replace("#", "");
+        const r = parseInt(h.slice(0, 2) || "ff", 16) || 255;
+        const g = parseInt(h.slice(2, 4) || "55", 16) || 85;
+        const b = parseInt(h.slice(4, 6) || "00", 16) || 0;
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+      function splitGraphemes(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const seg = new Intl.Segmenter("en", { granularity: "grapheme" });
+          return Array.from(seg.segment(text), (s) => s.segment);
+        }
+        return Array.from(text);
+      }
+      function splitWords(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const seg = new Intl.Segmenter("en", { granularity: "word" });
+          const out = [];
+          for (const part of seg.segment(text)) {
+            if (part.isWordLike) out.push(part.segment);
+            else if (part.segment.trim() && out.length > 0) out[out.length - 1] += part.segment;
+          }
+          if (out.length > 0) return out;
+        }
+        return text.trim().split(/\s+/).filter(Boolean);
+      }
+      function readVariables() {
+        if (window.__hyperframes && typeof window.__hyperframes.getVariables === "function") {
+          const hv = window.__hyperframes.getVariables();
+          if (hv && typeof hv === "object" && Object.keys(hv).length > 0) return hv;
+        }
+        if (window.__HF_VARIABLES__ && typeof window.__HF_VARIABLES__ === "object") {
+          return window.__HF_VARIABLES__;
+        }
+        try {
+          const raw = document.body.getAttribute("data-composition-variables");
+          const arr = raw ? JSON.parse(raw) : [];
+          const map = {};
+          if (Array.isArray(arr)) {
+            for (const item of arr) {
+              if (item && item.id) map[item.id] = item.value !== undefined ? item.value : item.default;
+            }
+          }
+          return map;
+        } catch (_e) {
+          return {};
+        }
+      }
+      function renderAt(timeSec) {
+        const dur = resolveDurationSec();
+        const t = Math.max(0, Math.min(dur, Number(timeSec) || 0));
+        const vars = readVariables();
+
+      const v = vars;
+      const enter = easeOutBack(clamp01(t / 0.44));
+      const prog = easeOutExpo(clamp01((t - 0.14) / 1.15));
+      const exit = 1 - easeInCubic(clamp01((t - (dur - 0.34)) / 0.34));
+      const vis = Math.min(enter, exit);
+      const card = document.getElementById("card");
+      card.style.opacity = String(clamp01(vis));
+      card.style.transform = `translate3d(0, ${(1 - vis) * 34}px, 0)`;
+      const target = Math.max(0, Math.min(100, Number(v.percentage ?? 100)));
+      const cur = Math.round(target * prog);
+      const circ = 540.35;
+      const arc = document.getElementById("arc");
+      arc.setAttribute("stroke", v.accentColor || "#22C55E");
+      arc.setAttribute("stroke-dashoffset", (circ * (1 - (target / 100) * prog)).toFixed(2));
+      document.getElementById("pct").textContent = `${cur}%`;
+      document.getElementById("lbl").textContent = String(v.label || "");
+      document.getElementById("sub").textContent = String(v.sublabel || "");
+      }
+      let _curT = 0;
+      const _tl = {
+        duration: function () { return resolveDurationSec(); },
+        totalDuration: function () { return resolveDurationSec(); },
+        time: function (v) { if (v !== undefined) { _curT = Number(v) || 0; renderAt(_curT); return _tl; } return _curT; },
+        totalTime: function (v) { return _tl.time(v); },
+        seek: function (timeSec) { _curT = Number(timeSec) || 0; renderAt(_curT); return _tl; },
+        play: function () { return _tl; },
+        pause: function () { return _tl; },
+        paused: function () { return true; }
+      };
+      const _tlArr = [_tl]; _tlArr.main = _tl; window.__timelines = _tlArr;
+      window.addEventListener("hf-seek", function (ev) {
+        const detail = (ev && ev.detail) || {};
+        const fps = resolveFps();
+        const t = detail.time !== undefined ? detail.time : (detail.frame || 0) / fps;
+        renderAt(t);
+      });
+      renderAt(Math.min(1.1, resolveDurationSec() * 0.5));
+    })();
+  </script>
+</body>
+</html>

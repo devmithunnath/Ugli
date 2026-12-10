@@ -1,0 +1,85 @@
+{
+  "id": "hf.highlight_marker_sweep",
+  "name": "Highlighter Marker & Underline Sweep",
+  "engine": "hyperframes",
+  "category": "kinetic_typography",
+  "description": "Editorial callout sweeping a vibrant marker highlight and animated underline across a key phrase (`CRE-08c` highlight_reveal & animated_underline).",
+  "tags": [
+    "highlight_reveal",
+    "animated_underline",
+    "marker",
+    "emphasis",
+    "callout",
+    "kinetic"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3200,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "prefixText",
+      "label": "Lead-in Text",
+      "type": "string",
+      "value": "Zero cloud uploads —",
+      "default": "Zero cloud uploads —",
+      "maxLength": 48,
+      "group": "Typography"
+    },
+    {
+      "id": "highlightedPhrase",
+      "label": "Highlighted Phrase",
+      "type": "string",
+      "value": "100% private on your Mac or PC",
+      "default": "100% private on your Mac or PC",
+      "maxLength": 56,
+      "group": "Typography"
+    },
+    {
+      "id": "suffixText",
+      "label": "Trailing Text",
+      "type": "string",
+      "value": "with hardware H.264.",
+      "default": "with hardware H.264.",
+      "maxLength": 48,
+      "group": "Typography"
+    },
+    {
+      "id": "markerColor",
+      "label": "Marker Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    },
+    {
+      "id": "fontFamily",
+      "label": "Font Family",
+      "type": "font",
+      "value": "Poppins",
+      "default": "Poppins",
+      "allowedFonts": [
+        "Inter",
+        "Montserrat",
+        "Poppins",
+        "Anton",
+        "Bebas Neue",
+        "Barlow Condensed",
+        "Oswald",
+        "Archivo",
+        "Space Grotesk",
+        "Sora",
+        "DM Sans",
+        "Manrope",
+        "Playfair Display",
+        "Fraunces",
+        "Merriweather",
+        "JetBrains Mono"
+      ],
+      "group": "Style"
+    }
+  ]
+}

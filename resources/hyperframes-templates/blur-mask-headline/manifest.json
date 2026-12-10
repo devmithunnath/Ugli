@@ -1,0 +1,88 @@
+{
+  "id": "hf.blur_mask_headline",
+  "name": "Optical Blur & Mask Wipe Headline",
+  "engine": "hyperframes",
+  "category": "kinetic_typography",
+  "description": "Cinematic optical blur-to-crisp reveal paired with a horizontal clip-path mask (`CRE-08c` blur_reveal & mask_reveal).",
+  "tags": [
+    "blur_reveal",
+    "mask_reveal",
+    "cinematic",
+    "headline",
+    "wipe",
+    "kinetic"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3200,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "string",
+      "value": "Studio-Grade Sound & Typography.",
+      "default": "Studio-Grade Sound & Typography.",
+      "maxLength": 72,
+      "group": "Typography"
+    },
+    {
+      "id": "caption",
+      "label": "Subline",
+      "type": "string",
+      "value": "48 kHz DeepFilterNet3 · 16 SIL OFL Families",
+      "default": "48 kHz DeepFilterNet3 · 16 SIL OFL Families",
+      "maxLength": 72,
+      "group": "Typography"
+    },
+    {
+      "id": "blurPx",
+      "label": "Initial Blur",
+      "type": "number",
+      "value": 18,
+      "default": 18,
+      "min": 2,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "group": "Motion"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Line",
+      "type": "color",
+      "value": "#FBE8C2",
+      "default": "#FBE8C2",
+      "group": "Style"
+    },
+    {
+      "id": "fontFamily",
+      "label": "Font Family",
+      "type": "font",
+      "value": "Playfair Display",
+      "default": "Playfair Display",
+      "allowedFonts": [
+        "Inter",
+        "Montserrat",
+        "Poppins",
+        "Anton",
+        "Bebas Neue",
+        "Barlow Condensed",
+        "Oswald",
+        "Archivo",
+        "Space Grotesk",
+        "Sora",
+        "DM Sans",
+        "Manrope",
+        "Playfair Display",
+        "Fraunces",
+        "Merriweather",
+        "JetBrains Mono"
+      ],
+      "group": "Style"
+    }
+  ]
+}

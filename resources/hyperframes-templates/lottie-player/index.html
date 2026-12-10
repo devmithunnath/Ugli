@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ugli Transparent Lottie Sticker Player</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+    #stage {
+      width: 512px;
+      height: 512px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body
+  data-width="512"
+  data-height="512"
+  data-fps="30"
+  data-duration="1.5"
+  data-composition-variables='[
+    {"id":"stickerId","label":"Sticker","type":"enum","value":"sticker.arrow_pulse","default":"sticker.arrow_pulse","options":[{"value":"sticker.arrow_pulse","label":"Arrow Pulse"},{"value":"sticker.sparkle_burst","label":"Sparkle Burst"},{"value":"sticker.check_badge","label":"Check Badge"}]},
+    {"id":"speed","label":"Playback Speed","type":"number","value":1.0,"default":1.0,"min":0.25,"max":3.0,"step":0.05}
+  ]'
+>
+  <div id="stage" data-composition-id="main" data-width="512" data-height="512" data-fps="30">
+    <canvas id="lottie-canvas" width="512" height="512"></canvas>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      const canvas = document.getElementById("lottie-canvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+
+      // Read runtime composition variables injected by HyperFrames `--variables-file` or body defaults.
+      function readVariables() {
+        if (window.__hyperframes && typeof window.__hyperframes.getVariables === "function") {
+          const hv = window.__hyperframes.getVariables();
+          if (hv && typeof hv === "object" && Object.keys(hv).length > 0) return hv;
+        }
+        if (window.__HF_VARIABLES__ && typeof window.__HF_VARIABLES__ === "object") {
+          return window.__HF_VARIABLES__;
+        }
+        try {
+          const raw = document.body.getAttribute("data-composition-variables");
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(parsed)) {
+            const out = {};
+            for (const item of parsed) {
+              if (item && item.id) out[item.id] = item.value !== undefined ? item.value : item.default;
+            }
+            return out;
+          }
+          return parsed || {};
+        } catch (_err) {
+          return { stickerId: "sticker.arrow_pulse", speed: 1.0 };
+        }
+      }
+
+      const STICKER_FILE_BY_ID = {
+        "sticker.arrow_pulse": "./stickers/arrow_pulse.json",
+        "sticker.sparkle_burst": "./stickers/sparkle_burst.json",
+        "sticker.check_badge": "./stickers/check_badge.json"
+      };
+
+      let activeSpec = null;
+      let dotLottieInstance = null;
+
+      function solveCubicBezier(x1, y1, x2, y2, u) {
+        if (u <= 0) return 0;
+        if (u >= 1) return 1;
+        if (Math.abs(x1 - y1) < 1e-4 && Math.abs(x2 - y2) < 1e-4) return u;
+        let t = u;
+        for (let iter = 0; iter < 8; iter++) {
+          const inv = 1 - t;
+          const bx = 3 * inv * inv * t * x1 + 3 * inv * t * t * x2 + t * t * t;
+          const dx = 3 * inv * inv * x1 + 6 * inv * t * (x2 - x1) + 3 * t * t * (1 - x2);
+          if (Math.abs(dx) < 1e-6) break;
+          t = Math.min(1, Math.max(0, t - (bx - u) / dx));
+        }
+        const inv = 1 - t;
+        return 3 * inv * inv * t * y1 + 3 * inv * t * t * y2 + t * t * t;
+      }
+
+      function asNumArr(val, fallback) {
+        if (typeof val === "number") return [val];
+        if (Array.isArray(val)) return val.map((n) => Number(n) || 0);
+        return fallback.slice();
+      }
+
+      function evalAnimProp(prop, frame, fallback) {
+        if (!prop || typeof prop !== "object") return fallback.slice();
+        if (!prop.a || !Array.isArray(prop.k)) {
+          return asNumArr(prop.k, fallback);
+        }
+        const kfs = prop.k;
+        if (kfs.length === 0 || typeof kfs[0] !== "object" || kfs[0].t === undefined) {
+          return asNumArr(prop.k, fallback);
+        }
+        if (frame <= kfs[0].t) return asNumArr(kfs[0].s, fallback);
+        for (let i = 0; i < kfs.length - 1; i++) {
+          const k0 = kfs[i];
+          const k1 = kfs[i + 1];
+          if (frame >= k0.t && frame <= k1.t) {
+            const sVal = asNumArr(k0.s, fallback);
+            const eVal = asNumArr(k0.e !== undefined ? k0.e : k1.s, sVal);
+            if (k0.h === 1 || k1.t <= k0.t) return sVal;
+            let u = (frame - k0.t) / (k1.t - k0.t);
+            if (k0.o && k0.i) {
+              const ox = Array.isArray(k0.o.x) ? k0.o.x[0] : Number(k0.o.x ?? 0.33);
+              const oy = Array.isArray(k0.o.y) ? k0.o.y[0] : Number(k0.o.y ?? 0.33);
+              const ix = Array.isArray(k0.i.x) ? k0.i.x[0] : Number(k0.i.x ?? 0.67);
+              const iy = Array.isArray(k0.i.y) ? k0.i.y[0] : Number(k0.i.y ?? 0.67);
+              u = solveCubicBezier(ox, oy, ix, iy, u);
+            }
+            const len = Math.max(sVal.length, eVal.length);
+            const out = new Array(len);
+            for (let c = 0; c < len; c++) {
+              const a = sVal[c] !== undefined ? sVal[c] : 0;
+              const b = eVal[c] !== undefined ? eVal[c] : a;
+              out[c] = a + (b - a) * u;
+            }
+            return out;
+          }
+        }
+        const last = kfs[kfs.length - 1];
+        return asNumArr(last.s !== undefined ? last.s : last.e, fallback);
+      }
+
+      function applyTransform(ks, frame) {
+        if (!ks) return 1;
+        const p = evalAnimProp(ks.p, frame, [0, 0]);
+        const a = evalAnimProp(ks.a, frame, [0, 0]);
+        const s = evalAnimProp(ks.s, frame, [100, 100]);
+        const r = evalAnimProp(ks.r, frame, [0])[0] || 0;
+        const o = Math.min(100, Math.max(0, evalAnimProp(ks.o, frame, [100])[0] ?? 100)) / 100;
+        ctx.translate(p[0] || 0, p[1] || 0);
+        if (Math.abs(r) > 1e-4) ctx.rotate((r * Math.PI) / 180);
+        ctx.scale((s[0] ?? 100) / 100, (s[1] ?? 100) / 100);
+        ctx.translate(-(a[0] || 0), -(a[1] || 0));
+        return o;
+      }
+
+      function rgbaCss(rgbArr, alpha) {
+        const r = Math.round(Math.min(1, Math.max(0, rgbArr[0] ?? 1)) * 255);
+        const g = Math.round(Math.min(1, Math.max(0, rgbArr[1] ?? 1)) * 255);
+        const b = Math.round(Math.min(1, Math.max(0, rgbArr[2] ?? 1)) * 255);
+        const a = Math.min(1, Math.max(0, alpha * (rgbArr[3] !== undefined ? rgbArr[3] : 1)));
+        return "rgba(" + r + "," + g + "," + b + "," + a.toFixed(4) + ")";
+      }
+
+      function traceShapeItem(item, frame) {
+        if (item.ty === "rc") {
+          const sz = evalAnimProp(item.s, frame, [100, 100]);
+          const pos = evalAnimProp(item.p, frame, [0, 0]);
+          const rad = Math.max(0, evalAnimProp(item.r, frame, [0])[0] || 0);
+          const w = sz[0] || 0;
+          const h = sz[1] || 0;
+          const x = (pos[0] || 0) - w / 2;
+          const y = (pos[1] || 0) - h / 2;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function" && rad > 0) {
+            ctx.roundRect(x, y, w, h, Math.min(rad, w / 2, h / 2));
+          } else {
+            ctx.rect(x, y, w, h);
+          }
+          return true;
+        }
+        if (item.ty === "el") {
+          const sz = evalAnimProp(item.s, frame, [100, 100]);
+          const pos = evalAnimProp(item.p, frame, [0, 0]);
+          ctx.beginPath();
+          ctx.ellipse(pos[0] || 0, pos[1] || 0, Math.abs(sz[0] || 0) / 2, Math.abs(sz[1] || 0) / 2, 0, 0, Math.PI * 2);
+          return true;
+        }
+        if (item.ty === "sh" && item.ks) {
+          const shapeObj = item.ks.a && Array.isArray(item.ks.k) ? (item.ks.k[0].s ? item.ks.k[0].s[0] : item.ks.k[0]) : item.ks.k;
+          if (!shapeObj || !Array.isArray(shapeObj.v) || shapeObj.v.length === 0) return false;
+          const v = shapeObj.v;
+          const inT = shapeObj.i || [];
+          const outT = shapeObj.o || [];
+          ctx.beginPath();
+          ctx.moveTo(v[0][0], v[0][1]);
+          for (let idx = 0; idx < v.length - 1; idx++) {
+            const p0 = v[idx];
+            const p1 = v[idx + 1];
+            const o0 = outT[idx] || [0, 0];
+            const i1 = inT[idx + 1] || [0, 0];
+            ctx.bezierCurveTo(p0[0] + o0[0], p0[1] + o0[1], p1[0] + i1[0], p1[1] + i1[1], p1[0], p1[1]);
+          }
+          if (shapeObj.c && v.length > 1) {
+            const lastIdx = v.length - 1;
+            const p0 = v[lastIdx];
+            const p1 = v[0];
+            const o0 = outT[lastIdx] || [0, 0];
+            const i1 = inT[0] || [0, 0];
+            ctx.bezierCurveTo(p0[0] + o0[0], p0[1] + o0[1], p1[0] + i1[0], p1[1] + i1[1], p1[0], p1[1]);
+            ctx.closePath();
+          }
+          return true;
+        }
+        return false;
+      }
+
+      function renderShapeItems(items, frame, inheritedAlpha) {
+        if (!Array.isArray(items)) return;
+        const geomItems = [];
+        let fillItem = null;
+        let strokeItem = null;
+        let trimItem = null;
+        let trItem = null;
+
+        for (const it of items) {
+          if (!it || it.hd) continue;
+          if (it.ty === "gr") {
+            ctx.save();
+            const grpTr = (it.it || []).find((sub) => sub && sub.ty === "tr");
+            const subAlpha = inheritedAlpha * (grpTr ? applyTransform(grpTr, frame) : 1);
+            renderShapeItems((it.it || []).filter((sub) => sub && sub.ty !== "tr"), frame, subAlpha);
+            ctx.restore();
+          } else if (it.ty === "rc" || it.ty === "el" || it.ty === "sh") {
+            geomItems.push(it);
+          } else if (it.ty === "fl") {
+            fillItem = it;
+          } else if (it.ty === "st") {
+            strokeItem = it;
+          } else if (it.ty === "tm") {
+            trimItem = it;
+          } else if (it.ty === "tr") {
+            trItem = it;
+          }
+        }
+
+        ctx.save();
+        const alpha = inheritedAlpha * (trItem ? applyTransform(trItem, frame) : 1);
+        for (const geom of geomItems) {
+          if (!traceShapeItem(geom, frame)) continue;
+          if (fillItem) {
+            const c = evalAnimProp(fillItem.c, frame, [1, 1, 1, 1]);
+            const o = Math.min(100, Math.max(0, evalAnimProp(fillItem.o, frame, [100])[0] ?? 100)) / 100;
+            ctx.fillStyle = rgbaCss(c, alpha * o);
+            ctx.fill();
+          }
+          if (strokeItem) {
+            const c = evalAnimProp(strokeItem.c, frame, [1, 1, 1, 1]);
+            const o = Math.min(100, Math.max(0, evalAnimProp(strokeItem.o, frame, [100])[0] ?? 100)) / 100;
+            const w = Math.max(0, evalAnimProp(strokeItem.w, frame, [2])[0] || 0);
+            if (w > 0 && alpha * o > 1e-4) {
+              ctx.strokeStyle = rgbaCss(c, alpha * o);
+              ctx.lineWidth = w;
+              ctx.lineCap = strokeItem.lc === 2 ? "round" : strokeItem.lc === 3 ? "square" : "butt";
+              ctx.lineJoin = strokeItem.lj === 2 ? "round" : strokeItem.lj === 3 ? "bevel" : "miter";
+              if (trimItem) {
+                const startPct = Math.min(100, Math.max(0, evalAnimProp(trimItem.s, frame, [0])[0] || 0)) / 100;
+                const endPct = Math.min(100, Math.max(0, evalAnimProp(trimItem.e, frame, [100])[0] ?? 100)) / 100;
+                const span = Math.max(0, endPct - startPct);
+                if (span <= 1e-4) {
+                  ctx.setLineDash([0, 10000]);
+                } else if (span < 0.999) {
+                  ctx.setLineDash([span * 1200, 10000]);
+                  ctx.lineDashOffset = -startPct * 1200;
+                } else {
+                  ctx.setLineDash([]);
+                }
+              } else {
+                ctx.setLineDash([]);
+              }
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      function renderFrameAtTime(timeSec) {
+        const vars = readVariables();
+        const speed = Math.max(0.1, Number(vars.speed) || 1.0);
+        const effectiveTime = Math.max(0, (Number(timeSec) || 0) * speed);
+
+        if (dotLottieInstance && typeof dotLottieInstance.setFrame === "function" && activeSpec) {
+          const fr = Number(activeSpec.fr) || 30;
+          const ip = Number(activeSpec.ip) || 0;
+          const op = Math.max(ip + 1, Number(activeSpec.op) || 45);
+          const frame = ip + ((effectiveTime * fr) % (op - ip));
+          dotLottieInstance.setFrame(frame);
+          return;
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (!activeSpec || !Array.isArray(activeSpec.layers)) return;
+
+        const compW = Math.max(1, Number(activeSpec.w) || 512);
+        const compH = Math.max(1, Number(activeSpec.h) || 512);
+        const fr = Math.max(1, Number(activeSpec.fr) || 30);
+        const ip = Number(activeSpec.ip) || 0;
+        const op = Math.max(ip + 1, Number(activeSpec.op) || 45);
+        const totalFrames = op - ip;
+        const frame = ip + Math.min(totalFrames - 0.001, Math.max(0, effectiveTime * fr));
+
+        ctx.save();
+        ctx.scale(canvas.width / compW, canvas.height / compH);
+
+        const layersByInd = new Map();
+        for (const layer of activeSpec.layers) {
+          if (layer && layer.ind !== undefined) layersByInd.set(layer.ind, layer);
+        }
+
+        function applyParentChain(layer) {
+          const chain = [];
+          let cur = layer;
+          const seen = new Set();
+          while (cur && cur.parent !== undefined && !seen.has(cur.parent)) {
+            seen.add(cur.parent);
+            const parentLayer = layersByInd.get(cur.parent);
+            if (!parentLayer) break;
+            chain.unshift(parentLayer);
+            cur = parentLayer;
+          }
+          for (const anc of chain) {
+            applyTransform(anc.ks, frame);
+          }
+        }
+
+        // Bodymovin renders layers back-to-front (last entry in `layers` array first).
+        for (let i = activeSpec.layers.length - 1; i >= 0; i--) {
+          const layer = activeSpec.layers[i];
+          if (!layer || layer.hd) continue;
+          const lIp = layer.ip !== undefined ? Number(layer.ip) : ip;
+          const lOp = layer.op !== undefined ? Number(layer.op) : op;
+          if (frame < lIp || frame > lOp) continue;
+          if (layer.ty === 4 && Array.isArray(layer.shapes)) {
+            ctx.save();
+            applyParentChain(layer);
+            const layerAlpha = applyTransform(layer.ks, frame);
+            if (layerAlpha > 1e-4) {
+              renderShapeItems(layer.shapes, frame, layerAlpha);
+            }
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+      }
+
+      window.__ugliSetLottieJson = function (specObj) {
+        activeSpec = typeof specObj === "string" ? JSON.parse(specObj) : specObj;
+        if (window.DotLottie && activeSpec) {
+          dotLottieInstance = new window.DotLottie({
+            canvas: canvas,
+            data: activeSpec,
+            autoplay: false,
+            loop: false
+          });
+        }
+        renderFrameAtTime(window.__currentTimeSec || 0);
+      };
+
+      window.__currentTimeSec = 0;
+      window.__ugliSeek = function (timeSec) {
+        window.__currentTimeSec = Math.max(0, Number(timeSec) || 0);
+        window.dispatchEvent(new CustomEvent("hf-seek", { detail: { time: window.__currentTimeSec } }));
+      };
+
+      window.addEventListener("hf-seek", function (ev) {
+        const t = ev && ev.detail && typeof ev.detail.time === "number" ? ev.detail.time : (window.__currentTimeSec || 0);
+        renderFrameAtTime(t);
+      });
+
+      // Expose HyperFrames timeline contract (`window.__timelines`) with 0 wall-clock timers.
+      const totalDurationSec = Number(document.body.getAttribute("data-duration")) || 1.5;
+      const _tl = {
+        duration: function () { return totalDurationSec; },
+        totalDuration: function () { return totalDurationSec; },
+        time: function (v) { if (v !== undefined) { window.__ugliSeek(v); return _tl; } return window.__currentTimeSec || 0; },
+        totalTime: function (v) { return _tl.time(v); },
+        seek: function (t) { window.__ugliSeek(t); return _tl; },
+        play: function () { return _tl; },
+        pause: function () { return _tl; },
+        paused: function () { return true; }
+      };
+      const _tlArr = [_tl]; _tlArr.main = _tl; window.__timelines = _tlArr;
+
+      // Load the selected local sticker JSON relative to the sandboxed template directory.
+      (function bootstrapSticker() {
+        const vars = readVariables();
+        const stickerPath = STICKER_FILE_BY_ID[vars.stickerId] || STICKER_FILE_BY_ID["sticker.arrow_pulse"];
+        if (typeof fetch === "function") {
+          fetch(stickerPath)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              if (data) window.__ugliSetLottieJson(data);
+            })
+            .catch(() => {});
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

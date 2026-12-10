@@ -1,0 +1,78 @@
+{
+  "id": "hf.comparison_vs_split",
+  "name": "Before vs After Split Card",
+  "engine": "hyperframes",
+  "category": "comparison",
+  "description": "High-contrast 9:16 split comparison card with animated VS emblem and winner highlight.",
+  "tags": [
+    "comparison",
+    "vs",
+    "split",
+    "before",
+    "after",
+    "versus",
+    "contrast"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3600,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "string",
+      "value": "Manual Timeline vs Agentic Flow",
+      "default": "Manual Timeline vs Agentic Flow",
+      "maxLength": 64,
+      "group": "Content"
+    },
+    {
+      "id": "leftLabel",
+      "label": "Left Label",
+      "type": "string",
+      "value": "OLD WAY",
+      "default": "OLD WAY",
+      "maxLength": 24,
+      "group": "Comparison"
+    },
+    {
+      "id": "leftMetric",
+      "label": "Left Value",
+      "type": "string",
+      "value": "3.5 Hours",
+      "default": "3.5 Hours",
+      "maxLength": 28,
+      "group": "Comparison"
+    },
+    {
+      "id": "rightLabel",
+      "label": "Right Label",
+      "type": "string",
+      "value": "Ugli Core",
+      "default": "Ugli Core",
+      "maxLength": 24,
+      "group": "Comparison"
+    },
+    {
+      "id": "rightMetric",
+      "label": "Right Value",
+      "type": "string",
+      "value": "4 Minutes",
+      "default": "4 Minutes",
+      "maxLength": 28,
+      "group": "Comparison"
+    },
+    {
+      "id": "accentColor",
+      "label": "Winner Accent",
+      "type": "color",
+      "value": "#22C55E",
+      "default": "#22C55E",
+      "group": "Style"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "hf.lottie_sticker_player",
+  "name": "Transparent Lottie Sticker Player",
+  "engine": "hyperframes",
+  "license": "CC0-1.0",
+  "sourceOrigin": "Ugli First-Party CC0 Vector Stickers",
+  "width": 512,
+  "height": 512,
+  "fps": 30,
+  "defaultDurationMs": 1500,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "stickerId",
+      "label": "Sticker",
+      "type": "enum",
+      "value": "sticker.arrow_pulse",
+      "default": "sticker.arrow_pulse",
+      "options": [
+        { "value": "sticker.arrow_pulse", "label": "Arrow Pulse" },
+        { "value": "sticker.sparkle_burst", "label": "Sparkle Burst" },
+        { "value": "sticker.check_badge", "label": "Verified Check Badge" }
+      ],
+      "group": "Content"
+    },
+    {
+      "id": "speed",
+      "label": "Playback Speed",
+      "type": "number",
+      "value": 1.0,
+      "default": 1.0,
+      "min": 0.25,
+      "max": 3.0,
+      "step": 0.05,
+      "unit": "x",
+      "group": "Timing"
+    }
+  ]
+}

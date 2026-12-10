@@ -1,0 +1,73 @@
+{
+  "id": "hf.app_screen_tilt_3d",
+  "name": "3D Perspective Product Frame",
+  "engine": "hyperframes",
+  "category": "product",
+  "description": "3D perspective tilted UI showcase card with floating KPI badge and specular glass rim.",
+  "tags": [
+    "3d",
+    "tilt",
+    "product",
+    "app",
+    "screen",
+    "ui",
+    "demo",
+    "showcase"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3600,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "type": "string",
+      "value": "LIVE PRODUCT DEMO",
+      "default": "LIVE PRODUCT DEMO",
+      "maxLength": 36,
+      "group": "Content"
+    },
+    {
+      "id": "headline",
+      "label": "Feature Headline",
+      "type": "string",
+      "value": "Zero-Regen Canvas Transforms",
+      "default": "Zero-Regen Canvas Transforms",
+      "maxLength": 64,
+      "group": "Content"
+    },
+    {
+      "id": "metricBadge",
+      "label": "Floating Badge",
+      "type": "string",
+      "value": "0 ms Cache Hit",
+      "default": "0 ms Cache Hit",
+      "maxLength": 28,
+      "group": "Content"
+    },
+    {
+      "id": "tiltDeg",
+      "label": "3D Tilt Angle",
+      "type": "number",
+      "value": 11,
+      "default": 11,
+      "min": -22,
+      "max": 22,
+      "step": 1,
+      "unit": "deg",
+      "group": "3D"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Color",
+      "type": "color",
+      "value": "#38BDF8",
+      "default": "#38BDF8",
+      "group": "Style"
+    }
+  ]
+}

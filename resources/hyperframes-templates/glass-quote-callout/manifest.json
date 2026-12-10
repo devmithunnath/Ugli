@@ -1,0 +1,85 @@
+{
+  "id": "hf.glass_quote_callout",
+  "name": "Frosted Glass Quote Callout",
+  "engine": "hyperframes",
+  "category": "callout",
+  "description": "Editorial frosted-glass testimonial & pull-quote card with accent quote mark and attribution.",
+  "tags": [
+    "quote",
+    "callout",
+    "testimonial",
+    "glass",
+    "review",
+    "editorial"
+  ],
+  "license": "Apache-2.0",
+  "sourceOrigin": "Ugli First-Party Apache-2.0 Vertical 9:16 Motion Template",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "defaultDurationMs": 3800,
+  "schemaVersion": 1,
+  "parameters": [
+    {
+      "id": "quote",
+      "label": "Quote Text",
+      "type": "string",
+      "value": "Editing a 60-second launch Reel now feels like chatting with a senior creative director.",
+      "default": "Editing a 60-second launch Reel now feels like chatting with a senior creative director.",
+      "maxLength": 160,
+      "group": "Content"
+    },
+    {
+      "id": "author",
+      "label": "Author",
+      "type": "string",
+      "value": "Maya Lin",
+      "default": "Maya Lin",
+      "maxLength": 48,
+      "group": "Attribution"
+    },
+    {
+      "id": "role",
+      "label": "Role / Company",
+      "type": "string",
+      "value": "Founder · Studio North",
+      "default": "Founder · Studio North",
+      "maxLength": 56,
+      "group": "Attribution"
+    },
+    {
+      "id": "accentColor",
+      "label": "Accent Color",
+      "type": "color",
+      "value": "#FF5500",
+      "default": "#FF5500",
+      "group": "Style"
+    },
+    {
+      "id": "fontFamily",
+      "label": "Quote Font",
+      "type": "font",
+      "value": "Fraunces",
+      "default": "Fraunces",
+      "allowedFonts": [
+        "Inter",
+        "Montserrat",
+        "Poppins",
+        "Anton",
+        "Bebas Neue",
+        "Barlow Condensed",
+        "Oswald",
+        "Archivo",
+        "Space Grotesk",
+        "Sora",
+        "DM Sans",
+        "Manrope",
+        "Playfair Display",
+        "Fraunces",
+        "Merriweather",
+        "JetBrains Mono"
+      ],
+      "group": "Style"
+    }
+  ]
+}
