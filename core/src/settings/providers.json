@@ -1,0 +1,93 @@
+{
+  "soniox": {
+    "name": "Soniox",
+    "keyPage": "https://console.soniox.com",
+    "regions": {
+      "us": "https://api.soniox.com/v1",
+      "eu": "https://api.eu.soniox.com/v1",
+      "jp": "https://api.jp.soniox.com/v1"
+    },
+    "header": "authorization",
+    "recommended": [
+      "stt-async-v6"
+    ],
+    "hide": []
+  },
+  "gemini": {
+    "name": "Gemini",
+    "keyPage": "https://aistudio.google.com/apikey",
+    "base": "https://generativelanguage.googleapis.com/v1beta",
+    "header": "x-goog-api-key",
+    "recommended": [
+      "gemini-4-neon",
+      "gemini-3.1-pro",
+      "gemini-2.5-pro"
+    ],
+    "hide": [
+      "embedding",
+      "imagen",
+      "veo",
+      "tts",
+      "aqa",
+      "image",
+      "audio",
+      "robotics"
+    ],
+    "notice": "freeTierTraining"
+  },
+  "claude": {
+    "name": "Claude",
+    "keyPage": "https://platform.claude.com/settings/keys",
+    "base": "https://api.anthropic.com/v1",
+    "header": "x-api-key",
+    "extra": {
+      "anthropic-version": "2023-06-01"
+    },
+    "recommended": [
+      "claude-opus-6",
+      "claude-opus-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "hide": []
+  },
+  "openai": {
+    "name": "OpenAI",
+    "keyPage": "https://platform.openai.com/api-keys",
+    "base": "https://api.openai.com/v1",
+    "header": "authorization",
+    "recommended": [
+      "gpt-6.2-astra",
+      "gpt-6.1-terra",
+      "o3"
+    ],
+    "hide": [
+      "embedding",
+      "whisper",
+      "tts",
+      "dall-e",
+      "moderation",
+      "transcribe",
+      "realtime",
+      "image",
+      "audio",
+      "sora",
+      "search",
+      "codex",
+      "deep-research",
+      "computer-use"
+    ]
+  },
+  "compatible": {
+    "name": "Other",
+    "header": "authorization",
+    "recommended": [],
+    "hide": [
+      "embedding",
+      "rerank"
+    ],
+    "presets": {
+      "Ollama": "http://localhost:11434/v1",
+      "LM Studio": "http://localhost:1234/v1"
+    }
+  }
+}

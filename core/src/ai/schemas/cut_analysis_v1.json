@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ugli:schema:cut_analysis_v1",
+  "title": "Ugli cut analysis v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decisions"],
+  "properties": {
+    "decisions": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "action", "reason", "confidence"],
+        "properties": {
+          "n": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+          "action": {"type": "string", "enum": ["cut"]},
+          "reason": {"type": "string", "enum": ["retake", "repeated", "off_topic"]},
+          "confidence": {"type": "string", "enum": ["sure", "unsure"]},
+          "note": {"type": "string", "maxLength": 120, "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]*$"},
+          "kept_sentence": {"type": "integer", "minimum": 1, "maximum": 4294967295}
+        }
+      }
+    }
+  }
+}
