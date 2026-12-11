@@ -180,7 +180,7 @@ fn rgb_distance(a: [f64; 3], b: [f64; 3]) -> f64 {
 /// Probe a source file at 0.5-second resolution (32x18 RGB + 8kHz mono PCM) in a single
 /// fast FFmpeg invocation per stream, cached by `(path, size_bytes, duration)`.
 fn probe_source_samples(source: &Source, ctx: &ToolContext<'_>) -> Vec<MediaSliceSample> {
-    if !source.path.is_file() {
+    if !source.local_path().is_some_and(std::path::Path::is_file) {
         return Vec::new();
     }
     let cache_key = format!(
@@ -2813,7 +2813,7 @@ pub fn render_plan_preview_mp4(
     for slot in &plan.slots {
         let src = find_source(doc, &slot.source_id)
             .ok_or_else(|| format!("Source `{}` not found.", slot.source_id))?;
-        if !src.path.is_file() {
+        if !src.local_path().is_some_and(std::path::Path::is_file) {
             return Err(format!(
                 "Source media missing on disk: {}",
                 src.path.display()
@@ -2856,6 +2856,7 @@ pub fn render_plan_preview_mp4(
     vf_parts.push(format!("{v_concat_inputs}concat=n={n}:v=1:a=0[vout]"));
     vf_parts.push(format!("{a_concat_inputs}concat=n={n}:v=0:a=1[aout]"));
     let filter_complex = vf_parts.join(";");
+    let encoder = crate::export::runner::probe_best_h264_encoder(&ffmpeg);
 
     cmd.args([
         "-filter_complex",
@@ -2865,7 +2866,10 @@ pub fn render_plan_preview_mp4(
         "-map",
         "[aout]",
         "-c:v",
-        "h264_videotoolbox",
+        &encoder.codec,
+    ])
+    .args(&encoder.extra_args)
+    .args([
         "-b:v",
         "450k",
         "-pix_fmt",

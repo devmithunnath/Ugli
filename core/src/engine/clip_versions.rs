@@ -472,7 +472,7 @@ mod tests {
         let mut second = first.clone();
         second.id = SourceId::new();
         second.order = 1;
-        second.path = "/Second.mov".into();
+        second.path = std::env::temp_dir().join("Second.mov");
         state.cuts.add_source(&second).unwrap();
         state.project.add_source(second.clone()).unwrap();
         let a = word(&first, "hola", 1);

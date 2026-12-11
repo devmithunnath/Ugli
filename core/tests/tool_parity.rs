@@ -54,7 +54,7 @@ fn two_source_fixture() -> (Document, SourceId, SourceId) {
             .add_source(Source {
                 id,
                 order,
-                path: PathBuf::from(format!("/tmp/ugli-parity-{name}")),
+                path: std::env::temp_dir().join(format!("ugli-parity-{name}")),
                 file_fingerprint: Fingerprint {
                     size_bytes: 4096,
                     modified_at: Utc::now(),

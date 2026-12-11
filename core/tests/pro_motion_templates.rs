@@ -1,6 +1,5 @@
 use chrono::Utc;
 use serde_json::json;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -75,7 +74,7 @@ fn cubic_bezier_and_spring_easing_and_motion_templates_validate_and_apply() {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-pro07.mp4"),
+            path: std::env::temp_dir().join("ugli-pro07.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 4096,
                 modified_at: Utc::now(),

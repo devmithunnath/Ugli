@@ -47,7 +47,7 @@ fn make_doc(duration_ms: i64) -> (Document, SourceId) {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-autolayout.mp4"),
+            path: std::env::temp_dir().join("ugli-autolayout.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 4096,
                 modified_at: Utc::now(),

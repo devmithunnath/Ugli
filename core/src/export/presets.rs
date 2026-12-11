@@ -39,15 +39,23 @@ pub struct ExportPresetSpec {
 
 impl ExportPresetSpec {
     pub fn builtin_presets() -> Vec<Self> {
+        let apple = cfg!(target_os = "macos");
+        let h264 = if apple {
+            "h264_videotoolbox".to_owned()
+        } else {
+            crate::media::locate::MediaTools::locate(std::path::Path::new(""), None)
+                .map(|tools| crate::export::runner::probe_best_h264_encoder(&tools.ffmpeg).codec)
+                .unwrap_or_else(|_| "libx264".to_owned())
+        };
         vec![
             Self {
                 id: ExportPresetId::Youtube4k60,
                 name: "YouTube 4K 60fps".into(),
-                description: "Crisp 3840×2160 60fps hardware-encoded H.264 MP4 for YouTube & demos.".into(),
+                description: "Crisp 3840×2160 60fps H.264 MP4 for YouTube & demos.".into(),
                 width: 3840,
                 height: 2160,
                 fps: 60,
-                video_codec: "h264_videotoolbox".into(),
+                video_codec: h264.clone(),
                 pixel_format: "yuv420p".into(),
                 video_bitrate_kbps: 35_000,
                 audio_bitrate_kbps: 256,
@@ -61,7 +69,7 @@ impl ExportPresetSpec {
                 width: 1920,
                 height: 1080,
                 fps: 30,
-                video_codec: "h264_videotoolbox".into(),
+                video_codec: h264.clone(),
                 pixel_format: "yuv420p".into(),
                 video_bitrate_kbps: 10_000,
                 audio_bitrate_kbps: 192,
@@ -75,7 +83,7 @@ impl ExportPresetSpec {
                 width: 1080,
                 height: 1920,
                 fps: 60,
-                video_codec: "h264_videotoolbox".into(),
+                video_codec: h264.clone(),
                 pixel_format: "yuv420p".into(),
                 video_bitrate_kbps: 14_000,
                 audio_bitrate_kbps: 192,
@@ -85,12 +93,12 @@ impl ExportPresetSpec {
             Self {
                 id: ExportPresetId::Hdr10Bit4k60,
                 name: "4K 60fps 10-bit HDR".into(),
-                description: "Hardware 10-bit HEVC (hvc1) preserving Rec.2020 HDR color from iPhone & Mac HDR captures.".into(),
+                description: "10-bit HEVC (hvc1) preserving Rec.2020 HDR color from iPhone & Mac HDR captures.".into(),
                 width: 3840,
                 height: 2160,
                 fps: 60,
-                video_codec: "hevc_videotoolbox".into(),
-                pixel_format: "p010le".into(),
+                video_codec: if apple { "hevc_videotoolbox" } else { "libx265" }.into(),
+                pixel_format: if apple { "p010le" } else { "yuv420p10le" }.into(),
                 video_bitrate_kbps: 40_000,
                 audio_bitrate_kbps: 256,
                 color_space: ExportColorSpace::Hdr10Pq,

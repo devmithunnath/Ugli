@@ -632,7 +632,8 @@ fn run(command: &mut Command) -> Result<(), String> {
         Ok(())
     } else {
         Err(format!(
-            "Style renderer failed: {}",
+            "Style renderer failed ({}): {}",
+            result.status,
             String::from_utf8_lossy(&result.stderr)
                 .chars()
                 .take(600)
@@ -726,6 +727,9 @@ pub fn render_shot(
         .iter()
         .find(|s| s.id.as_uuid().to_string() == slot.source_id)
         .ok_or("Missing style source")?;
+    let media_path = source
+        .local_path()
+        .ok_or("Relink this source on the current machine before rendering.")?;
     let mut spoken: Vec<_> = doc
         .words
         .iter()
@@ -751,7 +755,7 @@ pub fn render_shot(
     }
     let width = if delivery { 1080 } else { 540 };
     let mut request = json!({
-        "source": source.path,
+        "source": media_path,
         "fingerprint": source.file_fingerprint,
         "style": style,
         "index": index,

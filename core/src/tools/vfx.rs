@@ -478,8 +478,11 @@ fn execute_auto_grade_clips(
     let mut reports = Vec::with_capacity(target_sources.len());
 
     for src in &target_sources {
+        let path = src
+            .local_path()
+            .ok_or_else(|| ToolError::not_found("Relink the source before grading."))?;
         let _ = sandbox
-            .validate_read_path(&src.path.to_string_lossy())
+            .validate_read_path(&path.to_string_lossy())
             .map_err(ToolError::from)?;
         let sid_str = src.id.as_uuid().to_string();
         let dur_sec = (src.duration.0 as f64 / FLICKS_PER_SECOND as f64).max(0.2);

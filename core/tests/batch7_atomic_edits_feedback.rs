@@ -6,7 +6,6 @@
 //! - Live Studio-to-MCP `get_editor_context` playhead/selection/`visibleElementsAtPlayhead`
 //! - Structured creator preference memory surfaced in `get_project_summary`
 use serde_json::json;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -27,7 +26,7 @@ fn build_doc() -> (Document, SourceId) {
     let src = Source {
         id: sid,
         order: 0,
-        path: PathBuf::from("/tmp/batch7-source.mov"),
+        path: std::env::temp_dir().join("batch7-source.mov"),
         file_fingerprint: Fingerprint {
             size_bytes: 2048,
             modified_at: chrono::Utc::now(),

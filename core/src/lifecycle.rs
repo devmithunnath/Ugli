@@ -19,8 +19,21 @@ use std::{
         Mutex,
         atomic::{AtomicUsize, Ordering},
     },
-    time::{Duration, Instant},
+    time::Duration,
 };
+
+/// Create the work directory for a single background job.
+pub(crate) fn create_job_dir(path: &std::path::Path) -> std::io::Result<()> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        std::fs::DirBuilder::new().mode(0o700).create(path)
+    }
+    #[cfg(not(unix))]
+    {
+        std::fs::create_dir(path)
+    }
+}
 
 static BUSY_JOBS: AtomicUsize = AtomicUsize::new(0);
 
@@ -160,8 +173,8 @@ pub fn terminate_tracked_children(grace: Duration) -> Vec<u32> {
             return Vec::new();
         }
         signal_all(Signal::SIGTERM);
-        let deadline = Instant::now() + grace;
-        while Instant::now() < deadline && children.iter().any(|c| pid_is_alive(c.pid)) {
+        let deadline = std::time::Instant::now() + grace;
+        while std::time::Instant::now() < deadline && children.iter().any(|c| pid_is_alive(c.pid)) {
             std::thread::sleep(Duration::from_millis(50));
         }
         signal_all(Signal::SIGKILL);
@@ -350,6 +363,13 @@ pub fn pid_is_alive(pid: u32) -> bool {
             return false;
         };
         if raw <= 0 {
+            return false;
+        }
+        #[cfg(target_os = "linux")]
+        if fs::read_to_string(format!("/proc/{raw}/stat")).is_ok_and(|stat| {
+            stat.rsplit_once(") ")
+                .is_some_and(|(_, fields)| matches!(fields.as_bytes().first(), Some(b'Z' | b'X')))
+        }) {
             return false;
         }
         matches!(kill(Pid::from_raw(raw), None), Ok(()) | Err(Errno::EPERM))

@@ -1,6 +1,6 @@
 use chrono::Utc;
 use serde_json::json;
-use std::{collections::BTreeMap, path::PathBuf, sync::Arc};
+use std::{collections::BTreeMap, sync::Arc};
 use ugli_core::{
     audio::silence::{SilenceMap, WINDOWS_PER_SECOND},
     model::{
@@ -25,7 +25,7 @@ fn make_source(duration_ms: i64) -> Source {
     Source {
         id: SourceId::new(),
         order: 0,
-        path: PathBuf::from("/tmp/ugli-ver02.mp4"),
+        path: std::env::temp_dir().join("ugli-ver02.mp4"),
         file_fingerprint: Fingerprint {
             size_bytes: 4096,
             modified_at: Utc::now(),

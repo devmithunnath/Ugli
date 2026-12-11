@@ -11,22 +11,24 @@
 mod common;
 
 use serde_json::{Value, json};
+#[cfg(target_os = "macos")]
+use std::collections::BTreeMap;
 use std::{
-    collections::BTreeMap,
     fs,
     path::{Path, PathBuf},
     process::Command,
     sync::atomic::AtomicBool,
 };
+#[cfg(target_os = "macos")]
+use ugli_core::graphics::{
+    EphemeralGraphicsJail, HyperFramesCliAdapter,
+    adapter::{EngineStatus, GraphicsRendererAdapter},
+    build_sandboxed_command,
+};
 use ugli_core::{
     captions,
     cutlist::kept::RenderedTimelineClock,
     export::runner::{ExportRunOutcome, MovieExportRequest, run_movie_export},
-    graphics::{
-        EphemeralGraphicsJail, HyperFramesCliAdapter,
-        adapter::{EngineStatus, GraphicsRendererAdapter},
-        build_sandboxed_command,
-    },
     media::locate::MediaTools,
     model::{
         SourceId,
@@ -42,6 +44,7 @@ use ugli_core::{
 };
 use uuid::Uuid;
 
+#[cfg(target_os = "macos")]
 fn repo_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .parent()

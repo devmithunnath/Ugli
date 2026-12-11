@@ -1,6 +1,5 @@
 use chrono::Utc;
 use serde_json::json;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -26,7 +25,7 @@ fn timed_blur_pixelate_and_spotlight_masks_crud_and_active_bounds() {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-pro02.mp4"),
+            path: std::env::temp_dir().join("ugli-pro02.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 4096,
                 modified_at: Utc::now(),

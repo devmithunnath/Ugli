@@ -72,15 +72,20 @@ fn three_overlapping_mock_pieces_equal_whole_transcription_including_exact_join_
     host.register(Arc::new(ReferenceTranscriber(reference.clone())))
         .unwrap();
     let transcribe = |start, end| {
-        block_on(host.transcribe(
-            TranscribeRequest {
-                audio_path: "/generated.wav".into(),
-                start_flicks: start,
-                end_flicks: end,
-                locale: "en-US".into(),
-            },
-            &TranscriptionCancellation::new(),
-        ))
+        block_on(
+            host.transcribe(
+                TranscribeRequest {
+                    audio_path: std::env::temp_dir()
+                        .join("generated.wav")
+                        .to_string_lossy()
+                        .into_owned(),
+                    start_flicks: start,
+                    end_flicks: end,
+                    locale: "en-US".into(),
+                },
+                &TranscriptionCancellation::new(),
+            ),
+        )
         .unwrap()
     };
     let whole = transcribe(0, 300);

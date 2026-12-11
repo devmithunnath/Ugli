@@ -63,7 +63,7 @@ fn create_saved_reel(dir: &Path, name: &str) -> PathBuf {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/m3-reel.mov"),
+            path: std::env::temp_dir().join("m3-reel.mov"),
             file_fingerprint: Fingerprint {
                 size_bytes: 2048,
                 modified_at: Utc::now(),

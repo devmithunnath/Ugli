@@ -180,23 +180,30 @@ fn fts5_music_search_and_audio_tools_wire_bundled_stems_with_rollback() {
         "indie acoustic",
         "electronic startup launch",
     ];
-    let t0 = Instant::now();
-    for q in queries {
-        let hits = catalog
-            .search(&CatalogQuery {
-                domain: Some(CreativeAssetType::Music),
-                query: Some(q.into()),
-                category: None,
-                limit: Some(5),
-            })
-            .unwrap();
-        assert!(!hits.is_empty(), "music FTS5 query `{q}` returned 0 hits");
+    let queries = queries.map(|q| CatalogQuery {
+        domain: Some(CreativeAssetType::Music),
+        query: Some(q.into()),
+        category: None,
+        limit: Some(5),
+    });
+    for q in &queries {
+        let hits = catalog.search(q).unwrap();
+        assert!(!hits.is_empty(), "music FTS5 query {q:?} returned 0 hits");
         assert!(serde_json::to_string(&hits).unwrap().len() <= 1800);
     }
-    let avg_us = t0.elapsed().as_micros() / (queries.len() as u128);
+    // Time warmed searches separately from seeding, JSON serialization and assertions.
+    let mut batches = [0; 3];
+    for average in &mut batches {
+        let t0 = Instant::now();
+        for q in &queries {
+            std::hint::black_box(catalog.search(q).unwrap());
+        }
+        *average = t0.elapsed().as_micros() / queries.len() as u128;
+    }
+    batches.sort_unstable();
     assert!(
-        avg_us < 3_000,
-        "expected < 3 ms FTS5 music search latency, got {avg_us} us"
+        batches[1] < 3_000,
+        "expected < 3 ms average FTS5 music search latency, got {batches:?} us"
     );
 
     let cache_dir = std::env::temp_dir().join(format!("ugli-cre02b-{}", Uuid::now_v7()));

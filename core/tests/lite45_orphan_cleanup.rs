@@ -39,7 +39,16 @@ fn stdio_server_exits_when_its_host_process_dies_even_if_stdin_stays_open() {
         .args([
             "-c",
             // Wait until the server is inside its serve loop (heartbeat written), then exit.
-            r#""$1" --product lite <&0 & pid=$!; echo $pid; while [ ! -f "$2/worker-$pid.json" ]; do sleep 0.05; done; exit 0"#,
+            r#"exec 3<&0
+"$1" --product lite <&3 3<&- & pid=$!
+echo "$pid"
+tries=0
+while [ ! -f "$2/worker-$pid.json" ]; do
+    kill -0 "$pid" 2>/dev/null || exit 1
+    tries=$((tries + 1))
+    if [ "$tries" -ge 200 ]; then kill "$pid"; exit 1; fi
+    sleep 0.05
+done"#,
             "sh",
             env!("CARGO_BIN_EXE_ugli-mcp"),
         ])
@@ -56,7 +65,10 @@ fn stdio_server_exits_when_its_host_process_dies_even_if_stdin_stays_open() {
     let mut line = String::new();
     out.read_line(&mut line).unwrap();
     let server_pid: u32 = line.trim().parse().expect("server pid");
-    host.wait().unwrap();
+    assert!(
+        host.wait().unwrap().success(),
+        "server never registered its heartbeat"
+    );
 
     wait_until("orphaned server to exit", Duration::from_secs(15), || {
         !lifecycle::pid_is_alive(server_pid)

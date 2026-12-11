@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep upstream asset bytes and checksum manifests identical on all hosts.
+resources/** -text
+core/assets/** -text

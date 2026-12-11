@@ -57,7 +57,7 @@ fn fixture_doc() -> (Document, SourceId) {
     let source = Source {
         id: source_id,
         order: 0,
-        path: PathBuf::from("/tmp/ugli-screen-fixture.mp4"),
+        path: std::env::temp_dir().join("ugli-screen-fixture.mp4"),
         file_fingerprint: Fingerprint {
             size_bytes: 16384,
             modified_at: Utc::now(),

@@ -49,3 +49,22 @@ fn persisted_source_rejects_relative_path() {
     value["path"] = "relative.mov".into();
     assert!(serde_json::from_value::<Source>(value).is_err());
 }
+
+#[test]
+fn a_project_keeps_foreign_source_references_offline_until_relinked() {
+    let mut clip = source(0, 100);
+    let foreign = if cfg!(windows) {
+        "/Volumes/Media/recording.mov"
+    } else {
+        r"C:\Media\recording.mov"
+    };
+    clip.path = foreign.into();
+    let mut project = Project::new("Portable edit".into(), "balanced".into());
+    project.add_source(clip).unwrap();
+    let encoded = serde_json::to_vec(&project).unwrap();
+    let decoded: Project = serde_json::from_slice(&encoded).unwrap();
+    let saved = &decoded.sources()[0];
+    assert_eq!(saved.path, std::path::Path::new(foreign));
+    assert!(saved.local_path().is_none());
+    assert!(!ugli_core::project::relink::available(saved));
+}

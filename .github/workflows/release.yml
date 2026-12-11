@@ -1,0 +1,70 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, target: x86_64-unknown-linux-gnu }
+          - { runner: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
+          - { runner: macos-15, target: aarch64-apple-darwin }
+          - { runner: macos-15-intel, target: x86_64-apple-darwin }
+          - { runner: windows-2025, target: x86_64-pc-windows-msvc }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y cmake clang libclang-dev
+      - name: Set release version
+        shell: bash
+        run: echo "UGLI_RELEASE_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - run: cargo build --locked -p ugli-core --release --bin ugli-mcp --target ${{ matrix.target }}
+      - name: Package executable, assets and notices
+        shell: python
+        env:
+          RELEASE_TARGET: ${{ matrix.target }}
+        run: |
+          import os, shutil, subprocess
+          from pathlib import Path
+          target = os.environ["RELEASE_TARGET"]
+          suffix = ".exe" if os.name == "nt" else ""
+          binary = Path("target", target, "release", f"ugli-mcp{suffix}")
+          name = f"ugli-mcp-{os.environ['GITHUB_REF_NAME']}-{target}"
+          package = Path("stage", name)
+          package.mkdir(parents=True)
+          shutil.copy2(binary, package / binary.name)
+          for file in ["LICENSE", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.md"]:
+              shutil.copy2(file, package)
+          if Path("README.md").is_file():
+              shutil.copy2("README.md", package)
+          shutil.copytree("resources", package / "resources")
+          subprocess.run([str((package / binary.name).resolve()), "--version"], check=True)
+          Path("dist").mkdir()
+          shutil.make_archive(str(Path("dist", name)), "zip" if suffix else "gztar", "stage", name)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish archives and checksums
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum ugli-mcp-* > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ugli-mcp-* SHA256SUMS

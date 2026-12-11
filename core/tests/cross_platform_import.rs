@@ -31,7 +31,7 @@ fn import_media_primary_appends_multi_clip_sources_and_normalizes_sequence_insta
     let clip1 = dir.join("take_01.mp4");
     let clip2 = dir.join("take_02.mkv");
     let sfx_flac = dir.join("pop_hit.flac");
-    let img_pam = dir.join(format!("untrusted_<tag>_{}.pam", "x".repeat(140)));
+    let img_pam = dir.join(format!("untrusted_&tag_{}.pam", "x".repeat(140)));
     let bad_clip = dir.join("corrupt.mp4");
     let bad_txt = dir.join("notes.txt");
 

@@ -725,11 +725,13 @@ pub fn check_local_cli_provider(provider: String) -> Result<SetupConnection> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(unix)]
+    use std::fs;
     use std::{
-        fs,
         io::{Read, Write},
         net::TcpListener,
     };
+    #[cfg(unix)]
     use uuid::Uuid;
 
     #[test]

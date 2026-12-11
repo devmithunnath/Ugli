@@ -1,5 +1,4 @@
 use serde_json::json;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -17,7 +16,7 @@ fn make_source(order: u32, width: u32, height: u32, secs: i64) -> Source {
     Source {
         id: SourceId::new(),
         order,
-        path: PathBuf::from("/tmp/batch5-motion-fixture.mp4"),
+        path: std::env::temp_dir().join("batch5-motion-fixture.mp4"),
         file_fingerprint: Fingerprint {
             size_bytes: 1024,
             modified_at: chrono::Utc::now(),

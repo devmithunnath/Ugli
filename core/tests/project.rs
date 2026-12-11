@@ -140,10 +140,7 @@ fn rejects_cross_source_corruption_links_and_unrelated_targets() {
 
 #[test]
 fn conversation_envelope_roundtrips_and_open_project_repairs_truncated_tail_unless_read_only() {
-    use std::sync::Arc;
     use ugli_core::{
-        engine::Engine,
-        events::{EngineEventBatch, EngineListener},
         model::{
             SourceId,
             piece::{Piece, PieceStatus},
@@ -152,10 +149,6 @@ fn conversation_envelope_roundtrips_and_open_project_repairs_truncated_tail_unle
         project::Checkpoint,
         time::{FrameRate, Time, TimeRange},
     };
-    struct NoopListener;
-    impl EngineListener for NoopListener {
-        fn on_event(&self, _: EngineEventBatch) {}
-    }
 
     let p = package();
     let root = p.parent().unwrap().to_path_buf();
@@ -247,6 +240,15 @@ fn conversation_envelope_roundtrips_and_open_project_repairs_truncated_tail_unle
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
+        use std::sync::Arc;
+        use ugli_core::{
+            engine::Engine,
+            events::{EngineEventBatch, EngineListener},
+        };
+        struct NoopListener;
+        impl EngineListener for NoopListener {
+            fn on_event(&self, _: EngineEventBatch) {}
+        }
         let res_dir = root.join("Resources");
         let bin_dir = res_dir.join("bin");
         fs::create_dir_all(&bin_dir).unwrap();
@@ -483,7 +485,7 @@ fn d44_canvas_resolution_framing_persistence_relink_reorder_and_legacy_reopen() 
     assert_eq!(proj.canvas, ProjectCanvas::Vertical9x16);
 
     let mut s2 = source(1, 10 * FLICKS_PER_SECOND);
-    s2.path = "/tmp/landscape-2.mov".into();
+    s2.path = std::env::temp_dir().join("landscape-2.mov");
     proj.add_source(s2.clone()).unwrap();
     proj.reorder_sources(&[s2.id, s1.id]).unwrap();
     assert_eq!(proj.canvas, ProjectCanvas::Vertical9x16);
@@ -519,7 +521,7 @@ fn d44_canvas_resolution_framing_persistence_relink_reorder_and_legacy_reopen() 
         .unwrap()
         .clone();
     let mut replacement = expected.clone();
-    replacement.path = "/tmp/relinked-phone.mov".into();
+    replacement.path = std::env::temp_dir().join("relinked-phone.mov");
     replacement.framing = SourceFraming::default();
     relinked_proj.relink_source(&expected, replacement).unwrap();
     let after_relink = relinked_proj
@@ -596,7 +598,7 @@ fn d44_engine_canvas_and_framing_undo_redo_preserve_cuts_and_excluded_first_sour
     );
     let s1 = source(0, 8 * FLICKS_PER_SECOND);
     let mut s2 = source(1, 8 * FLICKS_PER_SECOND);
-    s2.path = "/tmp/second-clip.mov".into();
+    s2.path = std::env::temp_dir().join("second-clip.mov");
     proj.add_source(s1.clone()).unwrap();
     proj.add_source(s2.clone()).unwrap();
     let doc = Document::empty(proj);

@@ -4810,7 +4810,7 @@ mod review_tests {
         let source = Source {
             id: SourceId::new(),
             order: 0,
-            path: "/test.mov".into(),
+            path: std::env::temp_dir().join("test.mov"),
             file_fingerprint: Fingerprint {
                 size_bytes: 100,
                 modified_at: chrono::Utc::now(),
@@ -4995,7 +4995,7 @@ mod review_tests {
         let source = Source {
             id: SourceId::new(),
             order: 0,
-            path: "/test.mov".into(),
+            path: std::env::temp_dir().join("test.mov"),
             file_fingerprint: Fingerprint {
                 size_bytes: 100,
                 modified_at: chrono::Utc::now(),
@@ -5031,7 +5031,7 @@ mod review_tests {
         let mut second = first.clone();
         second.id = SourceId::new();
         second.order = 1;
-        second.path = "/take2.mov".into();
+        second.path = std::env::temp_dir().join("take2.mov");
         state.cuts.add_source(&second).unwrap();
         state.project.add_source(second.clone()).unwrap();
         let span = |s: &Source, a, b| KeptRecord {

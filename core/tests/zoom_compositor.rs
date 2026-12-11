@@ -1,5 +1,4 @@
 use chrono::Utc;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -109,7 +108,7 @@ fn project_validates_and_roundtrips_zoom_sections_and_cursor_style() {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-zoom-model.mp4"),
+            path: std::env::temp_dir().join("ugli-zoom-model.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 1024,
                 modified_at: Utc::now(),

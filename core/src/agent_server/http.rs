@@ -217,7 +217,9 @@ fn write_json_error(stream: &mut TcpStream, status: &str, body: &str) -> io::Res
         body
     );
     stream.write_all(resp.as_bytes())?;
-    stream.flush()
+    stream.flush()?;
+    // Signal a complete response before closing a request with unread body bytes.
+    stream.shutdown(std::net::Shutdown::Write)
 }
 
 pub fn handle_http_connection_with_profile(

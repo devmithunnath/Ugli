@@ -212,11 +212,13 @@ pub fn load_source_telemetry(
             .ok()
             .filter(|track| track.source_id == source.id.as_uuid().to_string())
     };
-    let directory = if source.path.is_dir() {
-        Some(source.path.as_path())
-    } else {
-        source.path.parent()
-    };
+    let directory = source.local_path().and_then(|path| {
+        if path.is_dir() {
+            Some(path)
+        } else {
+            path.parent()
+        }
+    });
     if let Some(track) = directory.and_then(|dir| read(&dir.join("events.json"))) {
         return Some(track);
     }

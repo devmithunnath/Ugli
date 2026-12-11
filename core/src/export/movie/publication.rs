@@ -1,6 +1,7 @@
 //! Publish sidecars before the movie. A new export cannot overwrite another file without explicit replacement.
 use super::MovieRenderPlan;
 use crate::export::ExportError;
+use same_file::Handle;
 use std::{
     fs, io,
     path::{Path, PathBuf},
@@ -17,23 +18,13 @@ fn filename(value: &str) -> Result<&str, ExportError> {
     }
     Ok(value)
 }
-fn identical(a: &fs::Metadata, b: &fs::Metadata) -> bool {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::MetadataExt;
-        a.dev() == b.dev() && a.ino() == b.ino()
-    }
-    #[cfg(not(unix))]
-    {
-        let _ = (a, b);
-        false
-    }
-}
-struct Installed(Vec<(PathBuf, fs::Metadata)>);
+struct Installed(Vec<(PathBuf, Handle)>);
 impl Drop for Installed {
     fn drop(&mut self) {
         for (path, created) in &self.0 {
-            if fs::symlink_metadata(path).is_ok_and(|m| identical(&m, created)) {
+            if fs::symlink_metadata(path).is_ok_and(|m| m.is_file())
+                && Handle::from_path(path).is_ok_and(|current| current == *created)
+            {
                 let _ = fs::remove_file(path);
             }
         }
@@ -46,7 +37,14 @@ fn move_exclusive(from: &Path, to: &Path) -> io::Result<()> {
 }
 #[cfg(not(target_os = "macos"))]
 fn move_exclusive(from: &Path, to: &Path) -> io::Result<()> {
-    fs::hard_link(from, to)
+    fs::hard_link(from, to)?;
+    if let Err(err) = fs::remove_file(from) {
+        if same_file::is_same_file(from, to).unwrap_or(false) {
+            let _ = fs::remove_file(to);
+        }
+        return Err(err);
+    }
+    Ok(())
 }
 fn install_new(from: &Path, to: &Path, alternatives: bool) -> Result<PathBuf, ExportError> {
     for index in 1..=10000 {
@@ -98,7 +96,9 @@ impl MovieRenderPlan {
             .map_err(|_| ExportError::WriteFailed)?;
         let target = parent.join(path.file_name().ok_or(ExportError::UnsafeDestination)?);
         let dest = match fs::symlink_metadata(&target) {
-            Ok(m) if m.is_file() => Some(m),
+            Ok(m) if m.is_file() => {
+                Some(Handle::from_path(&target).map_err(|_| ExportError::WriteFailed)?)
+            }
             Ok(_) => return Err(ExportError::UnsafeDestination),
             Err(e) if e.kind() == io::ErrorKind::NotFound => None,
             Err(_) => return Err(ExportError::WriteFailed),
@@ -128,11 +128,15 @@ impl MovieRenderPlan {
                     .map(|m| Path::new(&m.asset_path)),
             );
         for input in paths {
+            if !input.is_absolute() {
+                return Err(ExportError::MediaUnavailable);
+            }
             let resolved = input
                 .canonicalize()
                 .map_err(|_| ExportError::MediaUnavailable)?;
-            let original = fs::metadata(&resolved).map_err(|_| ExportError::MediaUnavailable)?;
-            if resolved == target || dest.as_ref().is_some_and(|m| identical(m, &original)) {
+            let original =
+                Handle::from_path(&resolved).map_err(|_| ExportError::MediaUnavailable)?;
+            if resolved == target || dest.as_ref() == Some(&original) {
                 return Err(ExportError::UnsafeDestination);
             }
         }
@@ -168,21 +172,28 @@ impl MovieRenderPlan {
             if !fs::symlink_metadata(&from).is_ok_and(|m| m.is_file()) {
                 return Err(ExportError::WriteFailed);
             }
-            let fd = fs::File::open(&from).map_err(|_| ExportError::WriteFailed)?;
-            let metadata = fd.metadata().map_err(|_| ExportError::WriteFailed)?;
+            let fd = fs::OpenOptions::new()
+                .read(true)
+                .write(cfg!(windows))
+                .open(&from)
+                .map_err(|_| ExportError::WriteFailed)?;
             fd.sync_all().map_err(|_| ExportError::WriteFailed)?;
+            let identity = Handle::from_file(fd).map_err(|_| ExportError::WriteFailed)?;
             let name = folder.join(filename(&item.output_name)?);
             if name == target {
                 return Err(ExportError::UnsafeDestination);
             }
             let link = install_new(&from, &name, true)?;
-            installed.0.push((link, metadata));
+            installed.0.push((link, identity));
         }
         let rendered = stage.join("result.mp4");
         if !fs::symlink_metadata(&rendered).is_ok_and(|m| m.is_file()) {
             return Err(ExportError::WriteFailed);
         }
-        fs::File::open(&rendered)
+        fs::OpenOptions::new()
+            .read(true)
+            .write(cfg!(windows))
+            .open(&rendered)
             .and_then(|f| f.sync_all())
             .map_err(|_| ExportError::WriteFailed)?;
         let output = if replace {

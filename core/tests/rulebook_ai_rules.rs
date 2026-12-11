@@ -50,7 +50,7 @@ fn fixture_doc() -> Document {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-rulebook-fixture.mp4"),
+            path: std::env::temp_dir().join("ugli-rulebook-fixture.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 1024,
                 modified_at: Utc::now(),

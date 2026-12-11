@@ -16,7 +16,7 @@ pub fn source(order: u32, duration: i64) -> Source {
     Source {
         id: SourceId::new(),
         order,
-        path: format!("/tmp/clip-{order}.mov").into(),
+        path: std::env::temp_dir().join(format!("clip-{order}.mov")),
         file_fingerprint: Fingerprint {
             size_bytes: 1024,
             modified_at: Utc::now(),

@@ -32,7 +32,7 @@ impl Fixture {
         let source = Source {
             id: SourceId::new(),
             order: 0,
-            path: "/private/generated-only.mov".into(),
+            path: std::env::temp_dir().join("generated-only.mov"),
             file_fingerprint: Fingerprint {
                 size_bytes: 100,
                 modified_at: chrono::Utc::now(),
@@ -183,7 +183,7 @@ fn semantic_allowlist_discards_unknown_context_protected_and_duplicate_decisions
     assert!(
         !diagnostics.contains("Private")
             && !diagnostics.contains("synthetic-secret")
-            && !diagnostics.contains("/private/")
+            && !diagnostics.contains("generated-only.mov")
     );
 }
 

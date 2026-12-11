@@ -281,7 +281,10 @@ fn is_stale_heuristic_framing(
         || (report.sampled_frames == 0 && !report.face_detected && report.face_box.is_none());
     // If this cache entry was already computed with ONNX Runtime available (e.g. an audio-only
     // clip or undecodable file), keep the cached result instead of retrying on every call.
-    if !heuristic_or_unsampled || report.ort_available == Some(true) || !source.path.is_file() {
+    if !heuristic_or_unsampled
+        || report.ort_available == Some(true)
+        || !source.local_path().is_some_and(Path::is_file)
+    {
         return false;
     }
     let owned_dirs = extra_ort_dirs_from_ctx(ctx);
@@ -327,7 +330,7 @@ pub(crate) fn ensure_subject_framing_for_source(
     if let Some(cached) = cached_subject_framing_for_source(doc, source, ctx) {
         return Some(cached);
     }
-    if !source.path.is_file() {
+    if !source.local_path().is_some_and(Path::is_file) {
         return None;
     }
     let owned_dirs = extra_ort_dirs_from_ctx(ctx);
@@ -539,7 +542,7 @@ fn compute_source_subject_framing(
     let yunet_err: Option<String>;
 
     // 1. Primary: Cross-platform YuNet ONNX (`core/src/media/face_onnx.rs`) + bundled FFmpeg.
-    if source.path.is_file() {
+    if source.local_path().is_some_and(Path::is_file) {
         if let Some(ffmpeg) = find_ffmpeg(ctx) {
             match analyze_video_faces(
                 &ffmpeg,
@@ -586,7 +589,7 @@ fn compute_source_subject_framing(
     }
 
     // 2. Legacy macOS Vision helper fallback if ONNX Runtime dylib is unavailable.
-    if source.path.exists()
+    if source.local_path().is_some_and(Path::is_file)
         && let Some(helper) = find_helper_binary(ctx, "ugli-reel-direct")
         && let Ok(out) = Command::new(helper)
             .arg("--subject-framing")
@@ -1036,7 +1039,7 @@ fn execute_auto_reframe_clips(
 /// Decode mono 16 kHz f32 PCM samples from any audio/video file via bundled FFmpeg,
 /// or parse a local 16-bit PCM WAV directly in pure Rust if FFmpeg is unavailable.
 pub(crate) fn decode_mono_16khz_pcm(path: &Path, ctx: &ToolContext<'_>) -> Option<Vec<f32>> {
-    if !path.exists() {
+    if !path.is_absolute() || !path.exists() {
         return None;
     }
     if path
@@ -1914,7 +1917,7 @@ fn analyze_mix(doc: &Document, ctx: &ToolContext<'_>) -> AudioMixMetrics {
         if !src.has_audio || doc.cuts.excluded_sources().contains(&src.id) {
             continue;
         }
-        if src.path.exists()
+        if src.local_path().is_some_and(Path::is_file)
             && let Some(pcm) = decode_mono_16khz_pcm(&src.path, ctx)
         {
             let (rms, peak, _) = rms_and_zcr(&pcm);

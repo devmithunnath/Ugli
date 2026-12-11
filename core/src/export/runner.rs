@@ -217,6 +217,29 @@ pub fn ffmpeg_supports_decoder(ffmpeg: &Path, decoder_name: &str) -> bool {
     has
 }
 
+/// FFmpeg 6 uses a named option to read a graph from a file. Newer builds
+/// also accept the file-indirection syntax and may omit the legacy option.
+fn filtergraph_file_option(ffmpeg: &Path) -> &'static str {
+    static CACHE: OnceLock<Mutex<HashMap<PathBuf, &'static str>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(Default::default);
+    let mut options = cache.lock().unwrap_or_else(|e| e.into_inner());
+    options.entry(ffmpeg.to_owned()).or_insert_with(|| {
+        let legacy = Command::new(ffmpeg)
+            .args(["-hide_banner", "-h", "full"])
+            .output()
+            .is_ok_and(|out| {
+                String::from_utf8_lossy(&out.stdout)
+                    .lines()
+                    .any(|line| line.split_whitespace().next() == Some("-filter_complex_script"))
+            });
+        if legacy {
+            "-filter_complex_script"
+        } else {
+            "-/filter_complex"
+        }
+    })
+}
+
 /// Probes whether `ffmpeg` supports a specific encoder (e.g. `"libvpx-vp9"`, `"libopus"`).
 pub fn ffmpeg_supports_encoder(ffmpeg: &Path, encoder_name: &str) -> bool {
     static ENCODER_LIST: OnceLock<Mutex<HashMap<PathBuf, BTreeSet<String>>>> = OnceLock::new();
@@ -528,7 +551,7 @@ fn iso639_code(lang: &str) -> &'static str {
 }
 
 fn probe_source_audio_stems(ffprobe: &Path, source: &Source) -> (Option<u32>, Option<u32>) {
-    if !source.has_audio {
+    if !source.has_audio || source.local_path().is_none() {
         return (None, None);
     }
     let Ok(out) = Command::new(ffprobe)
@@ -1002,6 +1025,15 @@ pub fn run_movie_export(
     progress_file: Option<(&Path, Uuid)>,
 ) -> Result<ExportRunOutcome, (ExportError, String)> {
     let sources = doc.project.sources();
+    if sources
+        .iter()
+        .any(|s| !doc.cuts.excluded_sources().contains(&s.id) && s.local_path().is_none())
+    {
+        return Err((
+            ExportError::MediaUnavailable,
+            "Relink the source media on this machine before exporting.".into(),
+        ));
+    }
     if sources.is_empty() {
         return Err((
             ExportError::EmptyProject,
@@ -1326,13 +1358,7 @@ pub fn run_movie_export(
         )
     })?;
     let stage_dir = dest_parent.join(format!(".ugli-export-{}", Uuid::now_v7()));
-    let mut builder = fs::DirBuilder::new();
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::DirBuilderExt;
-        builder.mode(0o700);
-    }
-    builder.create(&stage_dir).map_err(|e| {
+    crate::lifecycle::create_job_dir(&stage_dir).map_err(|e| {
         (
             ExportError::WriteFailed,
             format!("Cannot create staging dir: {e}"),
@@ -3949,7 +3975,7 @@ pub fn run_movie_export(
             m_cmd.arg("-i").arg(vi_path);
         }
         m_cmd.args([
-            "-/filter_complex",
+            filtergraph_file_option(&tools.ffmpeg),
             "meter.txt",
             "-vn",
             "-map",
@@ -4085,7 +4111,12 @@ pub fn run_movie_export(
                 "-safe".into(),
                 "0".into(),
                 "-i".into(),
-                t_item.input_path.to_string_lossy().into_owned(),
+                t_item
+                    .input_path
+                    .file_name()
+                    .expect("staged manifest filename")
+                    .to_string_lossy()
+                    .into_owned(),
             ]);
         } else {
             ff_args.extend([
@@ -4113,7 +4144,11 @@ pub fn run_movie_export(
             "-safe".into(),
             "0".into(),
             "-i".into(),
-            dh_ff.to_string_lossy().into_owned(),
+            dh_ff
+                .file_name()
+                .expect("staged manifest filename")
+                .to_string_lossy()
+                .into_owned(),
         ]);
     }
     for tm_pam in &staged_text_mattes {
@@ -4150,7 +4185,7 @@ pub fn run_movie_export(
     }
 
     ff_args.extend([
-        "-/filter_complex".into(),
+        filtergraph_file_option(&tools.ffmpeg).into(),
         "filter.txt".into(),
         "-map".into(),
         format!("[{final_video_label}]"),
@@ -4615,7 +4650,10 @@ fn candidate_package_roots_for_graphic_resolution(doc: &Document) -> Vec<PathBuf
     }
 
     for src in doc.project.sources() {
-        for anc in src.path.ancestors() {
+        let Some(path) = src.local_path() else {
+            continue;
+        };
+        for anc in path.ancestors() {
             if anc
                 .extension()
                 .and_then(|e| e.to_str())

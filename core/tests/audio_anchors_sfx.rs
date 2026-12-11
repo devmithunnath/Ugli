@@ -49,7 +49,7 @@ fn make_source(order: u32, path: PathBuf, secs: i64) -> Source {
 fn batch4_seam_source_and_animation_audio_anchors_track_upstream_transitions() {
     let mut project = Project::new("Batch 4 Anchored SFX".into(), "natural".into());
     project.canvas = ProjectCanvas::Vertical9x16;
-    let src = make_source(0, PathBuf::from("/tmp/batch4-fixture.mp4"), 18);
+    let src = make_source(0, std::env::temp_dir().join("batch4-fixture.mp4"), 18);
     let sid = src.id;
     let sid_str = sid.as_uuid().to_string();
     project.add_source(src).unwrap();

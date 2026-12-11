@@ -31,8 +31,13 @@ fn ntsc_mixed_source_timeline_is_continuous_and_snapshot_matches() {
     let mut sources = [source(0, S * 10), source(1, S * 8)];
     sources[0].frame_rate = FrameRate::new(24000, 1001).unwrap();
     sources[1].frame_rate = FrameRate::new(30000, 1001).unwrap();
-    sources[0].path = "/Volumes/Media/A & B #1.mov".into();
-    sources[1].path = "/Volumes/Media/മലയാളം.mov".into();
+    let media = std::path::Path::new(if cfg!(windows) {
+        "C:/Volumes/Media"
+    } else {
+        "/Volumes/Media"
+    });
+    sources[0].path = media.join("A & B #1.mov");
+    sources[1].path = media.join("മലയാളം.mov");
     let mut data = metadata(&sources);
     data[1].timecode = Some("01:00:00;00".into());
     let mut cuts = CutList::new(&sources).unwrap();
@@ -57,10 +62,22 @@ fn ntsc_mixed_source_timeline_is_continuous_and_snapshot_matches() {
     assert_eq!(result.clip_count, 3);
     let expected =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/snapshots/mixed-rate.fcpxml");
+    let snapshot = if cfg!(windows) {
+        assert!(
+            result
+                .xml
+                .contains("file:///C:/Volumes/Media/A%20%26%20B%20%231.mov")
+        );
+        result
+            .xml
+            .replace("file:///C:/Volumes/Media/", "file:///Volumes/Media/")
+    } else {
+        result.xml.clone()
+    };
     if std::env::var_os("UPDATE_EXPORT_SNAPSHOTS").is_some() {
-        std::fs::write(&expected, &result.xml).unwrap();
+        std::fs::write(&expected, &snapshot).unwrap();
     }
-    assert_eq!(result.xml, std::fs::read_to_string(expected).unwrap());
+    assert_eq!(snapshot, std::fs::read_to_string(expected).unwrap());
     assert!(result.xml.contains("frameDuration=\"1001/24000s\""));
     assert!(result.xml.contains("frameDuration=\"1001/30000s\""));
     assert!(

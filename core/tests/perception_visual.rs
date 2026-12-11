@@ -114,7 +114,8 @@ fn fixture_doc(media_path: PathBuf, duration_ms: i64) -> (Document, SourceId) {
 
 #[test]
 fn storyboard_frame_and_preview_plans_map_edited_and_source_clocks_across_cuts() {
-    let (mut doc, _source_id) = fixture_doc(PathBuf::from("/tmp/unused-plan-only.mp4"), 100_000);
+    let (mut doc, _source_id) =
+        fixture_doc(std::env::temp_dir().join("unused-plan-only.mp4"), 100_000);
 
     // 4×4 storyboard over 16s window (1s/tile) starting at edited 0ms.
     let sb = tools::execute_on_document(
@@ -465,7 +466,7 @@ out_path = req["path"]
 start_ms = float(req.get("sampleStartMs", 0.0))
 end_ms = min(3050.0, float(req.get("sampleEndMs", 3050.0)))
 dur_sec = max(0.25, (end_ms - start_ms) / 1000.0)
-subprocess.run([
+encoded = subprocess.run([
     {ffmpeg:?}, "-hide_banner", "-loglevel", "error", "-y",
     "-ss", f"{{max(0.0, start_ms / 1000.0):.3f}}",
     "-t", f"{{dur_sec:.3f}}",
@@ -474,9 +475,10 @@ subprocess.run([
     "-color_range", "tv",
     "-c:v", {encoder:?}, "-b:v", "1000k", "-pix_fmt", "yuv420p", "-an",
     out_path
-], check=True)
+], capture_output=True, text=True)
+receipt = {{"state": "completed", "path": out_path}} if encoded.returncode == 0 else {{"state":"failed","message":encoded.stderr}}
 with open(os.path.join(job_dir, "result.tmp"), "w") as f:
-    json.dump({{"state": "completed", "path": out_path}}, f)
+    json.dump(receipt, f)
 os.replace(os.path.join(job_dir,"result.tmp"), os.path.join(job_dir,"result.json"))
 "#,
         encoder = encoding::fixture_encoder(),
@@ -489,6 +491,24 @@ os.replace(os.path.join(job_dir,"result.tmp"), os.path.join(job_dir,"result.json
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(&worker_script, fs::Permissions::from_mode(0o755)).unwrap();
     }
+
+    #[cfg(windows)]
+    let worker_script = {
+        // The server deliberately restricts the helper's PATH. Resolve the test
+        // interpreter before launching the server, just as we do for FFmpeg.
+        let python = std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default())
+            .map(|dir| dir.join("python.exe"))
+            .find(|path| path.is_absolute() && path.is_file())
+            .expect("Python 3 must be on PATH for the Windows movie-worker fixture");
+        let launcher = worker_script.with_extension("cmd");
+        fs::write(
+            &launcher,
+            format!("@echo off\r\n\"{}\" \"%~dp0ugli-movie-worker\" --ugli-movie-job \"%~2\" 2>>\"%~dp0worker-errors.log\"\r\n",
+                python.to_string_lossy().replace('%', "%%")),
+        )
+        .unwrap();
+        launcher
+    };
 
     let cache_dir = dir.path().join("caches");
     fs::create_dir_all(&cache_dir).unwrap();
@@ -548,8 +568,9 @@ os.replace(os.path.join(job_dir,"result.tmp"), os.path.join(job_dir,"result.json
                 let mut env: serde_json::Value = serde_json::from_slice(&reply.stdout).unwrap();
                 assert_ne!(
                     env["result"]["isError"], true,
-                    "concurrent get_clip_frame #{i} failed: {}",
-                    env["result"]["content"][0]["text"]
+                    "concurrent get_clip_frame #{i} failed: {} ({})",
+                    env["result"]["content"][0]["text"],
+                    fs::read_to_string(worker.with_file_name("worker-errors.log")).unwrap_or_default()
                 );
                 let result = env["result"].take();
                 let mime = result["content"][1]["mimeType"].as_str().unwrap().to_string();

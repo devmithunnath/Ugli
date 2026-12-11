@@ -1269,11 +1269,7 @@ fn serve_stdio_line_loop(profile: McpProfile) -> io::Result<()> {
         if line.len() > 1_048_576 {
             break;
         }
-        let reply = serde_json::from_str(&line)
-            .map(|req| response_for_profile(req, profile))
-            .unwrap_or_else(|_| {
-                Some(json!({"jsonrpc": "2.0", "id": null, "error": {"code": -32700, "message": "Invalid JSON"}}))
-            });
+        let reply = reply_for_stdio_line(line.as_bytes(), profile);
         if let Some(reply) = reply {
             writeln!(out, "{reply}")?;
             out.flush()?;
@@ -1406,7 +1402,11 @@ pub(crate) fn create_project_from_media_mcp(args: &Value) -> Result<Value, Strin
             .project
             .sources()
             .iter()
-            .map(|s| canonical(&s.path))
+            .map(|s| {
+                s.local_path()
+                    .map(&canonical)
+                    .unwrap_or_else(|| s.path.clone())
+            })
             .collect();
         let requested_paths: Vec<PathBuf> = media_paths
             .iter()

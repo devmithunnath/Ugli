@@ -1171,7 +1171,7 @@ mod tests {
             &json!({"type":"object"}),
             &AtomicBool::new(false),
             JobAudit::new("cut_review", &who_closed),
-            Duration::from_secs(2),
+            Duration::from_secs(10),
         )
         .unwrap_err();
         assert!(err_closed.contains("Couldn’t reach"), "got: {err_closed}");

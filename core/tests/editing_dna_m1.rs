@@ -908,7 +908,7 @@ fn project_style_context_from_project_and_same_context_three_override_promotion_
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/demo.mov"),
+            path: std::env::temp_dir().join("demo.mov"),
             file_fingerprint: Fingerprint {
                 size_bytes: 1024,
                 modified_at: Utc::now(),

@@ -54,7 +54,7 @@ fn make_source(order: u32, name: &str, dur_sec: i64) -> Source {
     Source {
         id: SourceId::new(),
         order,
-        path: PathBuf::from(format!("/tmp/{name}")),
+        path: std::env::temp_dir().join(name),
         file_fingerprint: Fingerprint {
             size_bytes: 4096,
             modified_at: Utc::now(),

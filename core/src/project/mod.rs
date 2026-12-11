@@ -582,6 +582,13 @@ pub fn read_committed(package: &Path) -> Result<Document, ProjectError> {
         let mut newer = current.format_version > VERSION;
         match read_generation(package, &current.generation, &mut newer) {
             Ok(mut doc) => {
+                let latest = pointer(package)?;
+                if latest.generation != current.generation
+                    && latest.previous.as_ref() != Some(&current.generation)
+                {
+                    current = latest;
+                    continue;
+                }
                 merge_ai_usage_sidecar(package, &mut doc);
                 return Ok(doc);
             }
