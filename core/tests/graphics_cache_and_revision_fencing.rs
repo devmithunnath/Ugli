@@ -187,9 +187,6 @@ fn hyperframes_cli_adapter_enforces_env_clear_telemetry_off_strict_vars_alpha_ch
     let rt_dir = tmp.path.join("GraphicsRuntime/v1");
     fs::create_dir_all(rt_dir.join("bin")).unwrap();
     fs::create_dir_all(rt_dir.join("node_modules/@hyperframes/cli/dist")).unwrap();
-    #[cfg(unix)]
-    std::os::unix::fs::symlink(&system_node, rt_dir.join("bin/node")).unwrap();
-    #[cfg(not(unix))]
     fs::copy(
         &system_node,
         rt_dir.join("bin").join(platform_exe_name("node")),
@@ -289,10 +286,11 @@ if (subcmd === "render") {
     // so `mock_cli_js` asserting both are undefined proves `Command::env_clear()` stripped the host env!
 
     let adapter = HyperFramesCliAdapter::new(tools.clone(), Some(rt_dir));
-    assert!(matches!(
-        adapter.detect_availability(),
-        EngineStatus::Installed { ref version, .. } if version == "0.10.18"
-    ));
+    let status = adapter.detect_availability();
+    assert!(
+        matches!(&status, EngineStatus::Installed { version, .. } if version == "0.10.18"),
+        "{status:?}"
+    );
 
     let src_dir = tmp.path.join("comp_src");
     fs::create_dir_all(&src_dir).unwrap();
