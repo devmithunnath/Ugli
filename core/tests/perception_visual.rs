@@ -494,10 +494,17 @@ os.replace(os.path.join(job_dir,"result.tmp"), os.path.join(job_dir,"result.json
 
     #[cfg(windows)]
     let worker_script = {
+        // The server deliberately restricts the helper's PATH. Resolve the test
+        // interpreter before launching the server, just as we do for FFmpeg.
+        let python = std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default())
+            .map(|dir| dir.join("python.exe"))
+            .find(|path| path.is_absolute() && path.is_file())
+            .expect("Python 3 must be on PATH for the Windows movie-worker fixture");
         let launcher = worker_script.with_extension("cmd");
         fs::write(
             &launcher,
-            "@echo off\r\npython \"%~dp0ugli-movie-worker\" --ugli-movie-job \"%~2\" 2>>\"%~dp0worker-errors.log\"\r\n",
+            format!("@echo off\r\n\"{}\" \"%~dp0ugli-movie-worker\" --ugli-movie-job \"%~2\" 2>>\"%~dp0worker-errors.log\"\r\n",
+                python.to_string_lossy().replace('%', "%%")),
         )
         .unwrap();
         launcher
