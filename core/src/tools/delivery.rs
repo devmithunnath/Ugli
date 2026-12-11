@@ -717,6 +717,21 @@ fn score_ppm_bytes(ppm: &[u8]) -> (f64, f64) {
     (sharpness, exposure)
 }
 
+// FFmpeg seeks to the first frame at or after a timestamp. For CFR footage,
+// sample the frame displayed at the requested instant, including between frames.
+fn cover_seek_ms(
+    time: crate::time::Time,
+    source: &crate::model::source::Source,
+) -> ToolResult<f64> {
+    let frame = if source.variable_frame_rate {
+        time
+    } else {
+        time.floor_to_frame(source.frame_rate)
+            .map_err(|err| ToolError::internal(err.to_string()))?
+    };
+    Ok((frame.0 as f64 * 1000.0 / FLICKS_PER_SECOND as f64).floor())
+}
+
 fn execute_find_best_cover_frame(
     doc: &Document,
     current_revision: u64,
@@ -744,7 +759,7 @@ fn execute_find_best_cover_frame(
             && let Some(src) = doc.project.sources().iter().find(|s| s.id == sid)
             && let Some(path) = src.local_path()
         {
-            let src_ms = src_time.0 as f64 * 1000.0 / FLICKS_PER_SECOND as f64;
+            let src_ms = cover_seek_ms(src_time, src)?;
             probes.push((
                 edited_ms,
                 src.id.as_uuid().to_string(),
@@ -950,28 +965,32 @@ fn execute_export_cover_frame(
     let clock = RenderedTimelineClock::build(&doc.project, &doc.cuts)
         .map_err(|e| ToolError::internal(format!("Could not build timeline clock: {e}")))?;
     let clamped_ms = time_ms.clamp(0.0, (clock.rendered_duration_ms - 33.0).max(0.0));
-    let (resolved_sid, src_ms) = if let Some((sid, src_time)) = clock.rendered_to_source(clamped_ms)
-    {
-        (sid, src_time.0 as f64 * 1000.0 / FLICKS_PER_SECOND as f64)
-    } else {
-        let seg = clock
-            .segments
-            .iter()
-            .find(|s| {
-                clamped_ms >= s.rendered_start_ms - 1.0 && clamped_ms <= s.rendered_end_ms + 1.0
-            })
-            .or_else(|| clock.segments.first())
-            .ok_or_else(|| ToolError::conflict("Project has no playable video segment."))?;
-        let fallback_ms = (seg.source_start_flicks as f64 * 1000.0 / FLICKS_PER_SECOND as f64)
-            + (clamped_ms - seg.rendered_start_ms).max(0.0);
-        (seg.source_id, fallback_ms)
-    };
+    let (resolved_sid, source_time) =
+        if let Some((sid, src_time)) = clock.rendered_to_source(clamped_ms) {
+            (sid, src_time)
+        } else {
+            let seg = clock
+                .segments
+                .iter()
+                .find(|s| {
+                    clamped_ms >= s.rendered_start_ms - 1.0 && clamped_ms <= s.rendered_end_ms + 1.0
+                })
+                .or_else(|| clock.segments.first())
+                .ok_or_else(|| ToolError::conflict("Project has no playable video segment."))?;
+            let fallback_ms = (seg.source_start_flicks as f64 * 1000.0 / FLICKS_PER_SECOND as f64)
+                + (clamped_ms - seg.rendered_start_ms).max(0.0);
+            (
+                seg.source_id,
+                crate::time::Time((fallback_ms * FLICKS_PER_SECOND as f64 / 1000.0).round() as i64),
+            )
+        };
     let src = doc
         .project
         .sources()
         .iter()
         .find(|s| s.id == resolved_sid)
         .ok_or_else(|| ToolError::not_found("Cover source not found."))?;
+    let src_ms = cover_seek_ms(source_time, src)?;
     if !src.local_path().is_some_and(Path::is_file) {
         return Err(ToolError::not_found(format!(
             "Source video not found on disk: {}",
