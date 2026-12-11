@@ -1451,8 +1451,10 @@ fn render_concat_preview(
         if has_audio {
             cmd.arg("-map").arg("[aout]").arg("-c:a").arg("aac");
         }
+        let encoder = crate::export::runner::probe_best_h264_encoder(ffmpeg);
         cmd.arg("-c:v")
-            .arg("h264_videotoolbox")
+            .arg(&encoder.codec)
+            .args(&encoder.extra_args)
             .arg("-b:v")
             .arg("1500k")
             .arg("-pix_fmt")
