@@ -632,7 +632,8 @@ fn run(command: &mut Command) -> Result<(), String> {
         Ok(())
     } else {
         Err(format!(
-            "Style renderer failed: {}",
+            "Style renderer failed ({}): {}",
+            result.status,
             String::from_utf8_lossy(&result.stderr)
                 .chars()
                 .take(600)

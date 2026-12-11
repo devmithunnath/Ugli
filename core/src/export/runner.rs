@@ -4111,7 +4111,12 @@ pub fn run_movie_export(
                 "-safe".into(),
                 "0".into(),
                 "-i".into(),
-                t_item.input_path.to_string_lossy().into_owned(),
+                t_item
+                    .input_path
+                    .file_name()
+                    .expect("staged manifest filename")
+                    .to_string_lossy()
+                    .into_owned(),
             ]);
         } else {
             ff_args.extend([
@@ -4139,7 +4144,11 @@ pub fn run_movie_export(
             "-safe".into(),
             "0".into(),
             "-i".into(),
-            dh_ff.to_string_lossy().into_owned(),
+            dh_ff
+                .file_name()
+                .expect("staged manifest filename")
+                .to_string_lossy()
+                .into_owned(),
         ]);
     }
     for tm_pam in &staged_text_mattes {

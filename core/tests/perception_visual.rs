@@ -466,7 +466,7 @@ out_path = req["path"]
 start_ms = float(req.get("sampleStartMs", 0.0))
 end_ms = min(3050.0, float(req.get("sampleEndMs", 3050.0)))
 dur_sec = max(0.25, (end_ms - start_ms) / 1000.0)
-subprocess.run([
+encoded = subprocess.run([
     {ffmpeg:?}, "-hide_banner", "-loglevel", "error", "-y",
     "-ss", f"{{max(0.0, start_ms / 1000.0):.3f}}",
     "-t", f"{{dur_sec:.3f}}",
@@ -475,9 +475,10 @@ subprocess.run([
     "-color_range", "tv",
     "-c:v", {encoder:?}, "-b:v", "1000k", "-pix_fmt", "yuv420p", "-an",
     out_path
-], check=True)
+], capture_output=True, text=True)
+receipt = {{"state": "completed", "path": out_path}} if encoded.returncode == 0 else {{"state":"failed","message":encoded.stderr}}
 with open(os.path.join(job_dir, "result.tmp"), "w") as f:
-    json.dump({{"state": "completed", "path": out_path}}, f)
+    json.dump(receipt, f)
 os.replace(os.path.join(job_dir,"result.tmp"), os.path.join(job_dir,"result.json"))
 "#,
         encoder = encoding::fixture_encoder(),
@@ -496,7 +497,7 @@ os.replace(os.path.join(job_dir,"result.tmp"), os.path.join(job_dir,"result.json
         let launcher = worker_script.with_extension("cmd");
         fs::write(
             &launcher,
-            "@echo off\r\npython \"%~dp0ugli-movie-worker\" %*\r\n",
+            "@echo off\r\npython \"%~dp0ugli-movie-worker\" --ugli-movie-job \"%~2\" 2>>\"%~dp0worker-errors.log\"\r\n",
         )
         .unwrap();
         launcher
@@ -560,8 +561,9 @@ os.replace(os.path.join(job_dir,"result.tmp"), os.path.join(job_dir,"result.json
                 let mut env: serde_json::Value = serde_json::from_slice(&reply.stdout).unwrap();
                 assert_ne!(
                     env["result"]["isError"], true,
-                    "concurrent get_clip_frame #{i} failed: {}",
-                    env["result"]["content"][0]["text"]
+                    "concurrent get_clip_frame #{i} failed: {} ({})",
+                    env["result"]["content"][0]["text"],
+                    fs::read_to_string(worker.with_file_name("worker-errors.log")).unwrap_or_default()
                 );
                 let result = env["result"].take();
                 let mime = result["content"][1]["mimeType"].as_str().unwrap().to_string();

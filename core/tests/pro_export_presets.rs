@@ -25,7 +25,7 @@ fn bundled_ffmpeg() -> PathBuf {
 }
 
 #[test]
-fn export_presets_recommend_hdr_and_encode_cleanly_with_videotoolbox() {
+fn export_presets_recommend_hdr_and_encode_with_the_host_encoder() {
     let mut project = Project::new("HDR Export".into(), "default".into());
     let duration = ms(5000);
     project
@@ -70,11 +70,16 @@ fn export_presets_recommend_hdr_and_encode_cleanly_with_videotoolbox() {
 
     let hdr = ExportPresetSpec::by_id(ExportPresetId::Hdr10Bit4k60);
     let hdr_args = hdr.ffmpeg_encode_args();
-    assert!(hdr_args.contains(&"hevc_videotoolbox".to_string()));
+    let expected_hevc = if cfg!(target_os = "macos") {
+        "hevc_videotoolbox"
+    } else {
+        "libx265"
+    };
+    assert!(hdr_args.contains(&expected_hevc.to_owned()));
     assert!(hdr_args.contains(&"smpte2084".to_string()));
     assert!(hdr_args.contains(&"hvc1".to_string()));
 
-    // Verify Social1080p VideoToolbox args actually encode a real MP4 with bundled FFmpeg!
+    // Verify Social1080p host encoder args actually encode a real MP4 with bundled FFmpeg!
     let out_mp4 = std::env::temp_dir().join(format!("ugli-pro06-{}.mp4", Uuid::now_v7()));
     let preset = ExportPresetSpec::by_id(ExportPresetId::Social1080p);
     let mut cmd = Command::new(bundled_ffmpeg());
@@ -93,5 +98,5 @@ fn export_presets_recommend_hdr_and_encode_cleanly_with_videotoolbox() {
     cmd.arg(&out_mp4);
     let status = cmd.status().expect("ffmpeg must run");
     let _ = fs::remove_file(&out_mp4);
-    assert!(status.success(), "VideoToolbox export preset encode failed");
+    assert!(status.success(), "Host export preset encode failed");
 }

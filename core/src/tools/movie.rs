@@ -299,7 +299,13 @@ fn launch(
     crate::lifecycle::create_job_dir(&dir).map_err(job_io)?;
     let result =
         (|| {
-            let worker_lock = fs::File::create_new(dir.join("worker.lock")).map_err(job_io)?;
+            // The child inherits the lock as stdin, which must be readable on Windows.
+            let worker_lock = fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create_new(true)
+                .open(dir.join("worker.lock"))
+                .map_err(job_io)?;
             worker_lock.lock().map_err(job_io)?;
 
             if let Some(executable) = explicit_worker {
