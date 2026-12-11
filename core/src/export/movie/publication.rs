@@ -37,7 +37,14 @@ fn move_exclusive(from: &Path, to: &Path) -> io::Result<()> {
 }
 #[cfg(not(target_os = "macos"))]
 fn move_exclusive(from: &Path, to: &Path) -> io::Result<()> {
-    fs::hard_link(from, to)
+    fs::hard_link(from, to)?;
+    if let Err(err) = fs::remove_file(from) {
+        if same_file::is_same_file(from, to).unwrap_or(false) {
+            let _ = fs::remove_file(to);
+        }
+        return Err(err);
+    }
+    Ok(())
 }
 fn install_new(from: &Path, to: &Path, alternatives: bool) -> Result<PathBuf, ExportError> {
     for index in 1..=10000 {
