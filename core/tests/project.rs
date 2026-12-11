@@ -140,10 +140,7 @@ fn rejects_cross_source_corruption_links_and_unrelated_targets() {
 
 #[test]
 fn conversation_envelope_roundtrips_and_open_project_repairs_truncated_tail_unless_read_only() {
-    use std::sync::Arc;
     use ugli_core::{
-        engine::Engine,
-        events::{EngineEventBatch, EngineListener},
         model::{
             SourceId,
             piece::{Piece, PieceStatus},
@@ -152,10 +149,6 @@ fn conversation_envelope_roundtrips_and_open_project_repairs_truncated_tail_unle
         project::Checkpoint,
         time::{FrameRate, Time, TimeRange},
     };
-    struct NoopListener;
-    impl EngineListener for NoopListener {
-        fn on_event(&self, _: EngineEventBatch) {}
-    }
 
     let p = package();
     let root = p.parent().unwrap().to_path_buf();
@@ -247,6 +240,15 @@ fn conversation_envelope_roundtrips_and_open_project_repairs_truncated_tail_unle
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
+        use std::sync::Arc;
+        use ugli_core::{
+            engine::Engine,
+            events::{EngineEventBatch, EngineListener},
+        };
+        struct NoopListener;
+        impl EngineListener for NoopListener {
+            fn on_event(&self, _: EngineEventBatch) {}
+        }
         let res_dir = root.join("Resources");
         let bin_dir = res_dir.join("bin");
         fs::create_dir_all(&bin_dir).unwrap();

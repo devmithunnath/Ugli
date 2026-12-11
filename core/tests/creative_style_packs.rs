@@ -19,7 +19,7 @@ use ugli_core::{
             BUILTIN_STYLE_PACK_SLUGS, CreativeStylePack, UGLI_STYLE_PACK_SCHEMA_VERSION,
             apply_style_pack_to_document, builtin_style_packs, delete_user_style_pack,
             export_style_pack_json, extract_style_pack_from_document, import_user_style_pack_json,
-            list_all_style_packs, load_user_style_packs, resolve_style_pack, save_user_style_pack,
+            list_all_style_packs, resolve_style_pack, save_user_style_pack,
         },
     },
     graphics::instantiate_motion_template,
@@ -782,6 +782,7 @@ fn reviewer_regressions_mcp_fencing_appearance_sync_native_graphics_and_compact_
 
     #[cfg(unix)]
     {
+        use ugli_core::catalog::style_packs::load_user_style_packs;
         let sym_styles = dir.join("sym_styles");
         fs::create_dir_all(&sym_styles).unwrap();
         let target_pack = dir.join("outside.ugli-style.json");

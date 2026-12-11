@@ -1,7 +1,7 @@
 use chrono::Utc;
 use std::{fs, path::PathBuf};
 use ugli_core::{
-    audio::cache::{CacheError, ProjectCache},
+    audio::cache::ProjectCache,
     model::{ProjectId, SourceId, source::Fingerprint},
     time::Time,
 };
@@ -74,6 +74,7 @@ fn clear_is_idempotent_preserves_media_and_other_projects_and_allows_regeneratio
 #[test]
 fn cache_creation_and_clear_refuse_links_into_unrelated_data() {
     use std::os::unix::fs::symlink;
+    use ugli_core::audio::cache::CacheError;
     let dir = Temporary::new();
     let outside = Temporary::new();
     let keep = outside.0.join("keep.mov");
