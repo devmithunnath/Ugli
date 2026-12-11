@@ -365,6 +365,13 @@ pub fn pid_is_alive(pid: u32) -> bool {
         if raw <= 0 {
             return false;
         }
+        #[cfg(target_os = "linux")]
+        if fs::read_to_string(format!("/proc/{raw}/stat")).is_ok_and(|stat| {
+            stat.rsplit_once(") ")
+                .is_some_and(|(_, fields)| matches!(fields.as_bytes().first(), Some(b'Z' | b'X')))
+        }) {
+            return false;
+        }
         matches!(kill(Pid::from_raw(raw), None), Ok(()) | Err(Errno::EPERM))
     }
     #[cfg(not(unix))]
