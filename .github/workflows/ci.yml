@@ -50,7 +50,9 @@ jobs:
           brew install ffmpeg-full
           echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
       - if: runner.os == 'Windows'
-        run: choco install ffmpeg --yes --no-progress
+        run: |
+          choco install ffmpeg --yes --no-progress
+          Add-Content $env:GITHUB_PATH "$env:ProgramFiles\Git\bin"
       - run: python -m pip install onnxruntime==1.32.0
       - name: Locate the ONNX Runtime shared library
         shell: python
@@ -68,4 +70,15 @@ jobs:
               print(f"UGLI_ORT_DYLIB_PATH={candidates[0]}", file=dest)
       - run: cargo clippy --locked --all-targets --keep-going -- -D warnings
       - run: cargo check --locked -p ugli-core --features ffi
+      - name: Isolate test files and user configuration
+        shell: python
+        run: |
+          import os, subprocess
+          from pathlib import Path
+          host = next(line.split()[1] for line in subprocess.check_output(
+              ["rustc", "-vV"], text=True).splitlines() if line.startswith("host:"))
+          runner = Path(".github/scripts/run-engine-test.py").resolve().as_posix()
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as dest:
+              target = host.upper().replace("-", "_")
+              print(f"CARGO_TARGET_{target}_RUNNER=python {runner}", file=dest)
       - run: cargo test --locked -p ugli-core --no-fail-fast
