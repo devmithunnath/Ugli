@@ -1,8 +1,4 @@
-use std::{
-    io::{Read, Write},
-    net::{TcpListener, TcpStream},
-    thread,
-};
+use std::{net::TcpListener, thread};
 use ugli_core::agent_server::{
     McpProfile, serve_http_on_listener_with_profile, serve_http_with_profile,
 };
@@ -17,19 +13,29 @@ fn loopback_rpc_requires_authorized_local_requests() {
         serve_http_on_listener_with_profile(listener, token, McpProfile::Full).unwrap()
     });
     let body = r#"{"jsonrpc":"2.0","id":1,"method":"ping"}"#;
+    let client = reqwest::blocking::Client::builder()
+        .no_proxy()
+        .build()
+        .unwrap();
     for (host, auth, path, status) in [
         ("localhost", "", "/mcp", 401),
         ("example.invalid", token, "/mcp", 403),
         ("localhost", token, "/unknown", 404),
         ("localhost", token, "/mcp", 200),
     ] {
-        let mut stream = TcpStream::connect(addr).unwrap();
-        write!(stream,"POST {path} HTTP/1.1\r\nHost: {host}:{}\r\nAuthorization: Bearer {auth}\r\nContent-Length: {}\r\n\r\n{body}",addr.port(),body.len()).unwrap();
-        let mut response = String::new();
-        stream.read_to_string(&mut response).unwrap();
-        assert!(
-            response.starts_with(&format!("HTTP/1.1 {status}")),
-            "{response}"
-        );
+        let response = client
+            .post(format!("http://{addr}{path}"))
+            .header(reqwest::header::HOST, format!("{host}:{}", addr.port()))
+            .bearer_auth(auth)
+            .body(body)
+            .send()
+            .unwrap();
+        assert_eq!(response.status().as_u16(), status);
+        let payload: serde_json::Value = response.json().unwrap();
+        if status == 200 {
+            assert_eq!(payload["id"], 1);
+        } else {
+            assert!(payload["error"].is_string(), "{payload}");
+        }
     }
 }
