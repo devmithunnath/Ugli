@@ -217,6 +217,29 @@ pub fn ffmpeg_supports_decoder(ffmpeg: &Path, decoder_name: &str) -> bool {
     has
 }
 
+/// FFmpeg 6 uses a named option to read a graph from a file. Newer builds
+/// also accept the file-indirection syntax and may omit the legacy option.
+fn filtergraph_file_option(ffmpeg: &Path) -> &'static str {
+    static CACHE: OnceLock<Mutex<HashMap<PathBuf, &'static str>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(Default::default);
+    let mut options = cache.lock().unwrap_or_else(|e| e.into_inner());
+    options.entry(ffmpeg.to_owned()).or_insert_with(|| {
+        let legacy = Command::new(ffmpeg)
+            .args(["-hide_banner", "-h", "full"])
+            .output()
+            .is_ok_and(|out| {
+                String::from_utf8_lossy(&out.stdout)
+                    .lines()
+                    .any(|line| line.split_whitespace().next() == Some("-filter_complex_script"))
+            });
+        if legacy {
+            "-filter_complex_script"
+        } else {
+            "-/filter_complex"
+        }
+    })
+}
+
 /// Probes whether `ffmpeg` supports a specific encoder (e.g. `"libvpx-vp9"`, `"libopus"`).
 pub fn ffmpeg_supports_encoder(ffmpeg: &Path, encoder_name: &str) -> bool {
     static ENCODER_LIST: OnceLock<Mutex<HashMap<PathBuf, BTreeSet<String>>>> = OnceLock::new();
@@ -3952,7 +3975,7 @@ pub fn run_movie_export(
             m_cmd.arg("-i").arg(vi_path);
         }
         m_cmd.args([
-            "-/filter_complex",
+            filtergraph_file_option(&tools.ffmpeg),
             "meter.txt",
             "-vn",
             "-map",
@@ -4153,7 +4176,7 @@ pub fn run_movie_export(
     }
 
     ff_args.extend([
-        "-/filter_complex".into(),
+        filtergraph_file_option(&tools.ffmpeg).into(),
         "filter.txt".into(),
         "-map".into(),
         format!("[{final_video_label}]"),
