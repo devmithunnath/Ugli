@@ -7,12 +7,15 @@ use chrono::{DateTime, Utc};
 use std::path::Path;
 
 pub fn available(source: &Source) -> bool {
-    source.path.metadata().is_ok_and(|m| {
-        m.is_file()
-            && m.len() == source.file_fingerprint.size_bytes
-            && m.modified()
-                .is_ok_and(|t| DateTime::<Utc>::from(t) == source.file_fingerprint.modified_at)
-    })
+    source
+        .local_path()
+        .and_then(|p| p.metadata().ok())
+        .is_some_and(|m| {
+            m.is_file()
+                && m.len() == source.file_fingerprint.size_bytes
+                && m.modified()
+                    .is_ok_and(|t| DateTime::<Utc>::from(t) == source.file_fingerprint.modified_at)
+        })
 }
 
 pub fn locate(expected: &Source, path: &Path, resources: &Path) -> Result<Source, String> {

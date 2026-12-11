@@ -46,9 +46,9 @@ pub(crate) fn atomic(
                 {
                     use std::os::unix::fs::MetadataExt;
                     if sources.iter().any(|s| {
-                        s.path
-                            .metadata()
-                            .is_ok_and(|m| m.dev() == metadata.dev() && m.ino() == metadata.ino())
+                        s.local_path()
+                            .and_then(|path| path.metadata().ok())
+                            .is_some_and(|m| m.dev() == metadata.dev() && m.ino() == metadata.ino())
                     }) {
                         return Err(ExportError::UnsafeDestination);
                     }

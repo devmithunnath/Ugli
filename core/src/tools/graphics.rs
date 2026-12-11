@@ -506,7 +506,7 @@ fn resolve_approved_assets_map(
             .iter()
             .find(|s| s.id.as_uuid().to_string() == *r)
         {
-            if src.path.is_file() {
+            if src.local_path().is_some_and(std::path::Path::is_file) {
                 out.insert(r.clone(), src.path.clone());
             }
         } else if r.starts_with("assets/")

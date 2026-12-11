@@ -74,7 +74,8 @@ pub struct ExtractedAudio {
 
 fn unchanged(source: &Source) -> Result<(), ExtractError> {
     let metadata = source
-        .path
+        .local_path()
+        .ok_or(ExtractError::SourceChanged)?
         .metadata()
         .map_err(|_| ExtractError::SourceChanged)?;
     let modified = DateTime::<Utc>::from(

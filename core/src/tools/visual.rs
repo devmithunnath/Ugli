@@ -389,7 +389,7 @@ fn extract_single_frame(
     output: &Path,
     format: &str,
 ) -> ToolResult<()> {
-    if !path.is_file() {
+    if !path.is_absolute() || !path.is_file() {
         return Err(ToolError::not_found(format!(
             "Source media file is missing on disk: {}",
             path.display()
@@ -1292,7 +1292,7 @@ pub fn execute_clip_preview(
         let wav_out = out_dir.join(format!("preview-{key}.wav"));
 
         for seg in &segments {
-            if !seg.source.path.is_file() {
+            if !seg.source.local_path().is_some_and(Path::is_file) {
                 return Err(ToolError::not_found(format!(
                     "Source media file is missing on disk: {}",
                     seg.source.path.display()

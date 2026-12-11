@@ -472,6 +472,12 @@ pub fn analyze_media_visual_index(
     duration: Time,
     sample_interval_ms: u32,
 ) -> io::Result<VisualIndex> {
+    if !media_path.is_absolute() {
+        return Err(io::Error::new(
+            io::ErrorKind::NotFound,
+            "Relink the source on this machine.",
+        ));
+    }
     let interval_ms = sample_interval_ms.clamp(250, 5_000);
     let fps = 1000.0 / f64::from(interval_ms);
     let vf = format!("fps={fps:.4},scale={SAMPLE_WIDTH}:{SAMPLE_HEIGHT}:flags=fast_bilinear");

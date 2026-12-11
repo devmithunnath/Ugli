@@ -128,6 +128,9 @@ impl MovieRenderPlan {
                     .map(|m| Path::new(&m.asset_path)),
             );
         for input in paths {
+            if !input.is_absolute() {
+                return Err(ExportError::MediaUnavailable);
+            }
             let resolved = input
                 .canonicalize()
                 .map_err(|_| ExportError::MediaUnavailable)?;

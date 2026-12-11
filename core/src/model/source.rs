@@ -2,7 +2,7 @@ use super::{ModelError, SourceId};
 use crate::time::{FrameRate, Time};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Fingerprint {
@@ -215,6 +215,12 @@ impl From<Source> for SourceData {
 }
 
 impl Source {
+    /// Returns the stored source reference only when this host can address it directly.
+    /// A project from another operating system can be edited offline and relinked.
+    pub fn local_path(&self) -> Option<&Path> {
+        self.path.is_absolute().then_some(self.path.as_path())
+    }
+
     /// Portable forward-slash path stripped of Windows `\\?\` verbatim prefixes.
     pub fn display_path(&self) -> String {
         crate::settings::paths::normalize_display_path(&self.path)
@@ -240,7 +246,7 @@ impl Source {
     }
 
     pub fn validate(&self) -> Result<(), ModelError> {
-        if !self.path.is_absolute() {
+        if self.local_path().is_none() && !is_foreign_absolute_reference(&self.path) {
             return Err(ModelError::Invalid("source path must be absolute"));
         }
         if self.duration <= Time::ZERO || self.file_fingerprint.duration != self.duration {
@@ -265,4 +271,28 @@ impl Source {
         self.framing.validate()?;
         Ok(())
     }
+}
+
+fn is_foreign_absolute_reference(path: &Path) -> bool {
+    let Some(raw) = path.to_str() else {
+        return false;
+    };
+    if cfg!(windows) {
+        // A POSIX root carries no Windows drive. Never resolve it on the current drive.
+        return raw.starts_with('/') && !raw.starts_with("//");
+    }
+    let portable = crate::settings::paths::normalize_display_path_str(raw);
+    let bytes = portable.as_bytes();
+    if bytes.len() >= 3 && bytes[0].is_ascii_alphabetic() && &bytes[1..3] == b":/" {
+        return true;
+    }
+    let Some(unc) = portable.strip_prefix("//") else {
+        return false;
+    };
+    let mut parts = unc.split('/');
+    let host = parts.next().unwrap_or_default();
+    !host.is_empty()
+        && host != "."
+        && host != "?"
+        && parts.next().is_some_and(|share| !share.is_empty())
 }

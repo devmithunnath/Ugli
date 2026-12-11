@@ -209,7 +209,7 @@ impl Engine {
             }
             let id = source.id.as_uuid().to_string();
             if settings.unavailable_sources.contains(&id)
-                || !source.path.is_file()
+                || !source.local_path().is_some_and(Path::is_file)
                 || source.duration.0 <= 0
             {
                 continue;

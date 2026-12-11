@@ -1402,7 +1402,11 @@ pub(crate) fn create_project_from_media_mcp(args: &Value) -> Result<Value, Strin
             .project
             .sources()
             .iter()
-            .map(|s| canonical(&s.path))
+            .map(|s| {
+                s.local_path()
+                    .map(&canonical)
+                    .unwrap_or_else(|| s.path.clone())
+            })
             .collect();
         let requested_paths: Vec<PathBuf> = media_paths
             .iter()

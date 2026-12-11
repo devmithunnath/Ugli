@@ -717,8 +717,9 @@ impl GraphicsJobManager {
                     .sources()
                     .iter()
                     .find(|s| s.id.as_uuid().to_string() == *r)
+                    && let Some(path) = src.local_path()
                 {
-                    approved_map.insert(r.clone(), src.path.clone());
+                    approved_map.insert(r.clone(), path.to_owned());
                 }
             }
             let job_id = self.enqueue_render(

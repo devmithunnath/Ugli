@@ -180,7 +180,7 @@ fn rgb_distance(a: [f64; 3], b: [f64; 3]) -> f64 {
 /// Probe a source file at 0.5-second resolution (32x18 RGB + 8kHz mono PCM) in a single
 /// fast FFmpeg invocation per stream, cached by `(path, size_bytes, duration)`.
 fn probe_source_samples(source: &Source, ctx: &ToolContext<'_>) -> Vec<MediaSliceSample> {
-    if !source.path.is_file() {
+    if !source.local_path().is_some_and(std::path::Path::is_file) {
         return Vec::new();
     }
     let cache_key = format!(
@@ -2813,7 +2813,7 @@ pub fn render_plan_preview_mp4(
     for slot in &plan.slots {
         let src = find_source(doc, &slot.source_id)
             .ok_or_else(|| format!("Source `{}` not found.", slot.source_id))?;
-        if !src.path.is_file() {
+        if !src.local_path().is_some_and(std::path::Path::is_file) {
             return Err(format!(
                 "Source media missing on disk: {}",
                 src.path.display()

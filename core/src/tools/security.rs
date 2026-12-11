@@ -517,6 +517,11 @@ impl SandboxPolicy {
     /// Validates an existing local media or subtitle file for read-only access.
     pub fn validate_read_path(&self, raw: &str) -> Result<PathBuf, SecurityError> {
         let checked = validate_safe_local_path(raw)?;
+        if !checked.is_absolute() {
+            return Err(SecurityError::Io(
+                "Relink this media to an absolute path on the current host.".into(),
+            ));
+        }
         let resolved = canonicalize_portable(&checked)
             .map_err(|e| SecurityError::Io(format!("Media file unavailable `{raw}`: {e}")))?;
         check_sensitive_path_str(&resolved.to_string_lossy())?;

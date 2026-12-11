@@ -528,7 +528,7 @@ fn iso639_code(lang: &str) -> &'static str {
 }
 
 fn probe_source_audio_stems(ffprobe: &Path, source: &Source) -> (Option<u32>, Option<u32>) {
-    if !source.has_audio {
+    if !source.has_audio || source.local_path().is_none() {
         return (None, None);
     }
     let Ok(out) = Command::new(ffprobe)
@@ -1002,6 +1002,15 @@ pub fn run_movie_export(
     progress_file: Option<(&Path, Uuid)>,
 ) -> Result<ExportRunOutcome, (ExportError, String)> {
     let sources = doc.project.sources();
+    if sources
+        .iter()
+        .any(|s| !doc.cuts.excluded_sources().contains(&s.id) && s.local_path().is_none())
+    {
+        return Err((
+            ExportError::MediaUnavailable,
+            "Relink the source media on this machine before exporting.".into(),
+        ));
+    }
     if sources.is_empty() {
         return Err((
             ExportError::EmptyProject,
@@ -4609,7 +4618,10 @@ fn candidate_package_roots_for_graphic_resolution(doc: &Document) -> Vec<PathBuf
     }
 
     for src in doc.project.sources() {
-        for anc in src.path.ancestors() {
+        let Some(path) = src.local_path() else {
+            continue;
+        };
+        for anc in path.ancestors() {
             if anc
                 .extension()
                 .and_then(|e| e.to_str())
