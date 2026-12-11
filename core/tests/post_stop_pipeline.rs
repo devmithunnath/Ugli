@@ -52,7 +52,7 @@ fn auto_polish_demo_post_stop_recipe_chains_zooms_layouts_and_verification_atomi
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-poststop.mp4"),
+            path: std::env::temp_dir().join("ugli-poststop.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 4096,
                 modified_at: Utc::now(),

@@ -32,7 +32,7 @@ fn export_presets_recommend_hdr_and_encode_cleanly_with_videotoolbox() {
         .add_source(Source {
             id: SourceId::new(),
             order: 0,
-            path: PathBuf::from("/tmp/iphone-hdr.mov"),
+            path: std::env::temp_dir().join("iphone-hdr.mov"),
             file_fingerprint: Fingerprint {
                 size_bytes: 8192,
                 modified_at: Utc::now(),

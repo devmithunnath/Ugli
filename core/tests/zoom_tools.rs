@@ -61,7 +61,7 @@ fn generate_auto_zooms_respects_cuts_and_preserves_manual_zooms() {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-autozoom.mp4"),
+            path: std::env::temp_dir().join("ugli-autozoom.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 2048,
                 modified_at: Utc::now(),

@@ -55,7 +55,7 @@ fn synthetic_audio_fixture() -> (Document, SourceId, Arc<Peaks>, Arc<SilenceMap>
     let source = Source {
         id: source_id,
         order: 0,
-        path: PathBuf::from("/tmp/ugli-audio-fixture.mp4"),
+        path: std::env::temp_dir().join("ugli-audio-fixture.mp4"),
         file_fingerprint: Fingerprint {
             size_bytes: 4096,
             modified_at: Utc::now(),

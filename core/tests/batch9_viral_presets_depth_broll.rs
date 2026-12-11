@@ -4,7 +4,7 @@
 //! - `import_media` + `add_broll_cutaway(mode: "floating_card", frameStyle: "macos_window", kenBurns: ...)`
 //!   preserving V1 voiceover and generating valid FFmpeg `overlay_graph`
 use serde_json::json;
-use std::{fs, path::PathBuf};
+use std::fs;
 use ugli_core::{
     api::dto::KeptRecord,
     export::movie::{MoviePixels, MovieRenderPlan},
@@ -31,7 +31,7 @@ fn build_doc(canvas: ProjectCanvas) -> (Document, SourceId) {
     let src = Source {
         id: sid,
         order: 0,
-        path: PathBuf::from("/tmp/batch9-source.mp4"),
+        path: std::env::temp_dir().join("batch9-source.mp4"),
         file_fingerprint: Fingerprint {
             size_bytes: 4096,
             modified_at: chrono::Utc::now(),

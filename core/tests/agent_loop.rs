@@ -62,7 +62,7 @@ fn fixture_doc() -> (Document, SourceId) {
         .add_source(Source {
             id: source_id,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-agent-loop.mp4"),
+            path: std::env::temp_dir().join("ugli-agent-loop.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 2048,
                 modified_at: Utc::now(),

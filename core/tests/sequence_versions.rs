@@ -1,6 +1,5 @@
 use chrono::Utc;
 use serde_json::json;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -30,7 +29,7 @@ fn multi_version_sequences_isolate_cuts_and_canvas_across_switches() {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-ver.mp4"),
+            path: std::env::temp_dir().join("ugli-ver.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 8192,
                 modified_at: Utc::now(),

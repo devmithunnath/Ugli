@@ -1,6 +1,5 @@
 use chrono::Utc;
 use serde_json::json;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -24,7 +23,7 @@ fn make_doc() -> Document {
         .add_source(Source {
             id: SourceId::new(),
             order: 0,
-            path: PathBuf::from("/tmp/ugli-audiomix.mp4"),
+            path: std::env::temp_dir().join("ugli-audiomix.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 2048,
                 modified_at: Utc::now(),

@@ -4,7 +4,6 @@
 //! - `compact: true` (`detail: "words"`) reduces payload bytes by >= 75%
 //! - 1-call `get_editing_brief` on a 30s project is <= 5 KB and preserves all project state.
 use serde_json::json;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -27,7 +26,7 @@ fn build_fixture(duration_secs: i64, word_count: usize) -> (Document, String) {
     let src = Source {
         id: sid,
         order: 0,
-        path: PathBuf::from("/tmp/fake-t2.mp4"),
+        path: std::env::temp_dir().join("fake-t2.mp4"),
         file_fingerprint: Fingerprint {
             size_bytes: 500_000,
             modified_at: chrono::Utc::now(),

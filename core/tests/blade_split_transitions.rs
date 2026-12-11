@@ -51,7 +51,7 @@ fn make_source(order: u32, path: PathBuf, secs: i64) -> Source {
 fn batch3_blade_split_seams_unified_post_xfade_clock_and_audio_acrossfade() {
     let mut project = Project::new("Batch 3 Blade Split Transitions".into(), "natural".into());
     project.canvas = ProjectCanvas::Vertical9x16;
-    let src = make_source(0, PathBuf::from("/tmp/batch3-fixture.mp4"), 20);
+    let src = make_source(0, std::env::temp_dir().join("batch3-fixture.mp4"), 20);
     let sid = src.id;
     let sid_str = sid.as_uuid().to_string();
     project.add_source(src).unwrap();

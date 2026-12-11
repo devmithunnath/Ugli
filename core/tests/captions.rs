@@ -1443,8 +1443,8 @@ mod retake_convergence_stage1 {
         // 1. Two sources with identical filenames starting at 00:00 + filler `#local_idx` tags (P2.1 & P2.2)
         let mut s1 = source(0, 20 * F);
         let mut s2 = source(1, 20 * F);
-        s1.path = "/tmp/clipA/recording.mov".into();
-        s2.path = "/tmp/clipB/recording.mov".into();
+        s1.path = std::env::temp_dir().join("clipA/recording.mov");
+        s2.path = std::env::temp_dir().join("clipB/recording.mov");
         let mut p = Project::new("Two same-name clips".into(), "natural".into());
         p.add_source(s1.clone()).unwrap();
         p.add_source(s2.clone()).unwrap();

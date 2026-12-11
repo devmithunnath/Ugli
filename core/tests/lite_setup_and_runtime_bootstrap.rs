@@ -299,24 +299,12 @@ fn cross_os_lite_mcp_host_registration_backups_non_destructive_merge_and_unregis
 
         // Verify exact OS-specific Claude Desktop config location
         let claude_desktop_cfg = McpClientTarget::ClaudeDesktop.config_path_for_os(&home, os);
-        match os {
-            HostOsKind::MacOs => assert!(
-                claude_desktop_cfg
-                    .to_string_lossy()
-                    .ends_with("Library/Application Support/Claude/claude_desktop_config.json")
-            ),
-            HostOsKind::Windows => assert!(
-                claude_desktop_cfg
-                    .to_string_lossy()
-                    .replace('\\', "/")
-                    .ends_with("AppData/Roaming/Claude/claude_desktop_config.json")
-            ),
-            HostOsKind::Linux => assert!(
-                claude_desktop_cfg
-                    .to_string_lossy()
-                    .ends_with(".config/Claude/claude_desktop_config.json")
-            ),
-        }
+        let expected_suffix = match os {
+            HostOsKind::MacOs => "Library/Application Support/Claude/claude_desktop_config.json",
+            HostOsKind::Windows => "AppData/Roaming/Claude/claude_desktop_config.json",
+            HostOsKind::Linux => ".config/Claude/claude_desktop_config.json",
+        };
+        assert!(claude_desktop_cfg.ends_with(expected_suffix));
 
         for client in McpClientTarget::ALL {
             let cfg_path = client.config_path_for_os(&home, os);

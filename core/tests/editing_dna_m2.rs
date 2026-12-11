@@ -53,7 +53,7 @@ fn build_reel_doc(name: &str) -> (Document, SourceId) {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/m2-source.mov"),
+            path: std::env::temp_dir().join("m2-source.mov"),
             file_fingerprint: Fingerprint {
                 size_bytes: 4096,
                 modified_at: Utc::now(),

@@ -27,7 +27,7 @@ fn make_doc() -> (Document, SourceId) {
     let src = Source {
         id: sid,
         order: 0,
-        path: PathBuf::from("/tmp/batch10-source.mp4"),
+        path: std::env::temp_dir().join("batch10-source.mp4"),
         file_fingerprint: Fingerprint {
             size_bytes: 8192,
             modified_at: chrono::Utc::now(),

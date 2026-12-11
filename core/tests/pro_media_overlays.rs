@@ -1,6 +1,5 @@
 use chrono::Utc;
 use serde_json::json;
-use std::path::PathBuf;
 use ugli_core::{
     model::{
         SourceId,
@@ -26,7 +25,7 @@ fn v2_media_overlays_crud_fade_and_validation() {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-pro01.mp4"),
+            path: std::env::temp_dir().join("ugli-pro01.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 4096,
                 modified_at: Utc::now(),
@@ -109,7 +108,7 @@ fn v2_and_v3_multi_track_video_layers_order_and_offset() {
         .add_source(Source {
             id: sid,
             order: 0,
-            path: PathBuf::from("/tmp/ugli-v1.mp4"),
+            path: std::env::temp_dir().join("ugli-v1.mp4"),
             file_fingerprint: Fingerprint {
                 size_bytes: 4096,
                 modified_at: Utc::now(),

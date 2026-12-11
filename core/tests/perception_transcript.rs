@@ -53,7 +53,7 @@ fn fixture_with_cut() -> (Document, SourceId) {
     let source = Source {
         id: source_id,
         order: 0,
-        path: PathBuf::from("/tmp/ugli-dual-clock.mp4"),
+        path: std::env::temp_dir().join("ugli-dual-clock.mp4"),
         file_fingerprint: Fingerprint {
             size_bytes: 2048,
             modified_at: Utc::now(),

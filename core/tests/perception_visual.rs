@@ -114,7 +114,8 @@ fn fixture_doc(media_path: PathBuf, duration_ms: i64) -> (Document, SourceId) {
 
 #[test]
 fn storyboard_frame_and_preview_plans_map_edited_and_source_clocks_across_cuts() {
-    let (mut doc, _source_id) = fixture_doc(PathBuf::from("/tmp/unused-plan-only.mp4"), 100_000);
+    let (mut doc, _source_id) =
+        fixture_doc(std::env::temp_dir().join("unused-plan-only.mp4"), 100_000);
 
     // 4×4 storyboard over 16s window (1s/tile) starting at edited 0ms.
     let sb = tools::execute_on_document(

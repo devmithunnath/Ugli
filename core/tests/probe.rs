@@ -1,6 +1,5 @@
 use chrono::Utc;
 use serde_json::{Value, json};
-use std::path::PathBuf;
 use ugli_core::{
     media::probe::{ProbeError, parse_metadata},
     time::FLICKS_PER_SECOND,
@@ -15,7 +14,7 @@ fn metadata() -> Value {
 fn parse(value: &Value) -> Result<ugli_core::media::probe::ProbedMedia, ProbeError> {
     parse_metadata(
         &serde_json::to_vec(value).unwrap(),
-        PathBuf::from("/test/clip.mp4"),
+        std::env::temp_dir().join("clip.mp4"),
         2,
         123,
         Utc::now(),
@@ -112,7 +111,14 @@ fn malformed_dimensions_rates_and_json_are_rejected() {
     value["streams"][0]["avg_frame_rate"] = json!("0/0");
     assert_eq!(parse(&value).unwrap_err(), ProbeError::UnsupportedFrameRate);
     assert_eq!(
-        parse_metadata(b"not json", PathBuf::from("/test/a.mp4"), 0, 1, Utc::now()).unwrap_err(),
+        parse_metadata(
+            b"not json",
+            std::env::temp_dir().join("a.mp4"),
+            0,
+            1,
+            Utc::now()
+        )
+        .unwrap_err(),
         ProbeError::InvalidMetadata
     );
 }
