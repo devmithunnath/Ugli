@@ -47,12 +47,19 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y cmake clang libclang-dev ffmpeg bubblewrap
       - if: runner.os == 'macOS'
         run: |
-          brew install ffmpeg-full
-          echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
+          command -v ffprobe >/dev/null || brew install ffmpeg
+          python -m pip install imageio-ffmpeg==0.8.2
+          mkdir -p "$RUNNER_TEMP/media-tools"
+          cp "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/media-tools/ffmpeg"
+          ln -s "$(command -v ffprobe)" "$RUNNER_TEMP/media-tools/ffprobe"
+          echo "$RUNNER_TEMP/media-tools" >> "$GITHUB_PATH"
       - if: runner.os == 'Windows'
         run: |
           choco install ffmpeg --yes --no-progress
-          Add-Content $env:GITHUB_PATH "$env:ProgramFiles\Git\bin"
+          $ffmpeg = Get-ChildItem "$env:ChocolateyInstall/lib/ffmpeg" -Filter ffmpeg.exe -Recurse | Select-Object -First 1
+          if (!$ffmpeg) { throw "FFmpeg package executable missing" }
+          Add-Content $env:GITHUB_PATH $ffmpeg.DirectoryName
+          Add-Content $env:GITHUB_ENV "UGLI_TEST_BASH=$env:ProgramFiles/Git/bin/bash.exe"
       - run: python -m pip install onnxruntime==1.32.0
       - name: Locate the ONNX Runtime shared library
         shell: python

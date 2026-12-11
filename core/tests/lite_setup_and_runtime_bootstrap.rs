@@ -120,8 +120,8 @@ fn signed_graphics_runtime_pack_ed25519_sha256_install_resolve_tamper_tarslip_an
         .as_slug();
     let pack_out = root.join("pack_out");
     let script = repo_root().join("scripts/build-graphics-runtime-pack.sh");
-    let out = Command::new("bash")
-        .arg(&script)
+    let out = Command::new(std::env::var_os("UGLI_TEST_BASH").unwrap_or_else(|| "bash".into()))
+        .arg(script.to_str().unwrap().replace('\\', "/"))
         .args([
             "--target",
             target,
@@ -530,20 +530,21 @@ fn remote_graphics_runtime_pack_downloads_resumes_verifies_ed25519_and_resolves_
         .parent()
         .unwrap()
         .join("scripts/build-graphics-runtime-pack.sh");
-    let build_status = Command::new("bash")
-        .arg(&script_path)
-        .args([
-            "--target",
-            host_target,
-            "--from-staged",
-            staged.to_str().unwrap(),
-            "--out-dir",
-            pack_out.to_str().unwrap(),
-            "--version",
-            "1.0.0",
-        ])
-        .status()
-        .expect("run build-graphics-runtime-pack.sh");
+    let build_status =
+        Command::new(std::env::var_os("UGLI_TEST_BASH").unwrap_or_else(|| "bash".into()))
+            .arg(script_path.to_str().unwrap().replace('\\', "/"))
+            .args([
+                "--target",
+                host_target,
+                "--from-staged",
+                staged.to_str().unwrap(),
+                "--out-dir",
+                pack_out.to_str().unwrap(),
+                "--version",
+                "1.0.0",
+            ])
+            .status()
+            .expect("run build-graphics-runtime-pack.sh");
     assert!(build_status.success());
 
     let manifest_path = pack_out.join("manifest.json");

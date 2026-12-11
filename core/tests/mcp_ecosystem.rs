@@ -64,14 +64,8 @@ fn multi_client_mcp_registration_and_loopback_http_transport_work_securely() {
     // Request 1: Missing bearer token -> 401 Unauthorized
     {
         let mut s = TcpStream::connect(addr).unwrap();
-        let body = json!({"jsonrpc":"2.0","id":1,"method":"ping"}).to_string();
-        write!(
-            s,
-            "POST /mcp HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: {}\r\n\r\n{}",
-            body.len(),
-            body
-        )
-        .unwrap();
+        s.write_all(b"POST /mcp HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 0\r\n\r\n")
+            .unwrap();
         let mut resp = String::new();
         s.read_to_string(&mut resp).unwrap();
         assert!(resp.starts_with("HTTP/1.1 401 Unauthorized"), "resp={resp}");
@@ -203,7 +197,7 @@ fn mcp_initialize_instructions_prompts_and_active_project_hint_work_together() {
         .as_str()
         .unwrap();
     assert!(msg.contains("Product Demo"));
-    assert!(msg.contains(&project_pkg.to_string_lossy().into_owned()));
+    assert!(msg.contains(&serde_json::to_string(&project_pkg).unwrap()));
     assert!(msg.contains("Trim fillers and add intro title"));
 
     // 4. get_active_project schema does not require `project`, and returns clean hint when cleared

@@ -273,7 +273,8 @@ if (subcmd === "render") {
 
   const res = spawnSync(ffmpeg, ffArgs, { stdio: "inherit" });
   console.log(JSON.stringify({ progress: 0.92 }));
-  process.exit(res.status || 0);
+  if (res.error) console.error(res.error.message);
+  process.exit(res.status ?? 1);
 }
 "#;
     fs::write(
