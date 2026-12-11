@@ -42,15 +42,17 @@ pub(crate) fn atomic(
                 if !metadata.file_type().is_file() || metadata.file_type().is_symlink() {
                     return Err(ExportError::UnsafeDestination);
                 }
-                #[cfg(unix)]
-                {
-                    use std::os::unix::fs::MetadataExt;
-                    if sources.iter().any(|s| {
-                        s.local_path()
-                            .and_then(|path| path.metadata().ok())
-                            .is_some_and(|m| m.dev() == metadata.dev() && m.ino() == metadata.ino())
-                    }) {
-                        return Err(ExportError::UnsafeDestination);
+                let destination_id = same_file::Handle::from_path(&destination)
+                    .map_err(|_| ExportError::UnsafeDestination)?;
+                for source in sources.iter().filter_map(Source::local_path) {
+                    match same_file::Handle::from_path(source) {
+                        Ok(identity) if identity == destination_id => {
+                            return Err(ExportError::UnsafeDestination);
+                        }
+                        Err(err) if err.kind() != std::io::ErrorKind::NotFound => {
+                            return Err(ExportError::UnsafeDestination);
+                        }
+                        _ => {}
                     }
                 }
                 if !replace {

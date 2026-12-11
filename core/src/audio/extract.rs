@@ -230,7 +230,10 @@ impl MediaTools {
         result?;
         unchanged(source)?;
         let pcm = validated(&temporary.0, source, options.sample_rate)?;
-        fs::File::open(&temporary.0)
+        fs::OpenOptions::new()
+            .read(true)
+            .write(cfg!(windows))
+            .open(&temporary.0)
             .and_then(|file| file.sync_all())
             .map_err(|_| ExtractError::CacheUnavailable)?;
         cancel.check()?;

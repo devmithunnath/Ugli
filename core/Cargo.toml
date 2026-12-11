@@ -44,6 +44,7 @@ fs2 = "0.4"
 whisper-rs = "=0.16.0"
 dirs = "7.0"
 dunce = "1.0"
+same-file = "1.0.6"
 rustfft = "6.2"
 blake3 = "1.5"
 cosmic-text = { version = "0.12", default-features = false, features = ["std", "swash", "shape-run-cache"] }
