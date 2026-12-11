@@ -38,8 +38,10 @@ jobs:
           package = Path("stage", name)
           package.mkdir(parents=True)
           shutil.copy2(binary, package / binary.name)
-          for file in ["README.md", "LICENSE", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.md"]:
+          for file in ["LICENSE", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.md"]:
               shutil.copy2(file, package)
+          if Path("README.md").is_file():
+              shutil.copy2("README.md", package)
           shutil.copytree("resources", package / "resources")
           subprocess.run([str((package / binary.name).resolve()), "--version"], check=True)
           Path("dist").mkdir()
