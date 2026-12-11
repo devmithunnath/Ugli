@@ -29,7 +29,10 @@ impl EngineListener for Listener {
 }
 fn request() -> TranscribeRequest {
     TranscribeRequest {
-        audio_path: "/cache/generated.wav".into(),
+        audio_path: std::env::temp_dir()
+            .join("generated.wav")
+            .to_string_lossy()
+            .into_owned(),
         start_flicks: 100,
         end_flicks: 500,
         locale: "en-US".into(),

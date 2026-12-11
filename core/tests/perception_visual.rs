@@ -491,6 +491,17 @@ os.replace(os.path.join(job_dir,"result.tmp"), os.path.join(job_dir,"result.json
         fs::set_permissions(&worker_script, fs::Permissions::from_mode(0o755)).unwrap();
     }
 
+    #[cfg(windows)]
+    let worker_script = {
+        let launcher = worker_script.with_extension("cmd");
+        fs::write(
+            &launcher,
+            "@echo off\r\npython \"%~dp0ugli-movie-worker\" %*\r\n",
+        )
+        .unwrap();
+        launcher
+    };
+
     let cache_dir = dir.path().join("caches");
     fs::create_dir_all(&cache_dir).unwrap();
     let saved_pkg = dir.path().join("batch1.ugli");

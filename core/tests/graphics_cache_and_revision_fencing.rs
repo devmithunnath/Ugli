@@ -286,12 +286,6 @@ if (subcmd === "render") {
     // so `mock_cli_js` asserting both are undefined proves `Command::env_clear()` stripped the host env!
 
     let adapter = HyperFramesCliAdapter::new(tools.clone(), Some(rt_dir));
-    let status = adapter.detect_availability();
-    assert!(
-        matches!(&status, EngineStatus::Installed { version, .. } if version == "0.10.18"),
-        "{status:?}"
-    );
-
     let src_dir = tmp.path.join("comp_src");
     fs::create_dir_all(&src_dir).unwrap();
     let clean_html = r#"<!DOCTYPE html>
@@ -326,20 +320,35 @@ if (subcmd === "render") {
 
     let mut val_files = BTreeMap::new();
     val_files.insert("index.html".into(), clean_html.into());
-    let check_rep = adapter
-        .validate(&GraphicValidationInput {
-            engine: GraphicsEngineId::Hyperframes,
-            source_format: GraphicSourceFormat::HyperframesHtml,
-            source_files: val_files,
-            entry_file: "index.html".into(),
-            manifest: make_manifest("normal"),
-            width: 540,
-            height: 960,
-            fps_num: 30,
-            fps_den: 1,
-            duration_ms: 1000,
-        })
-        .expect("hyperframes check --json");
+    let input = GraphicValidationInput {
+        engine: GraphicsEngineId::Hyperframes,
+        source_format: GraphicSourceFormat::HyperframesHtml,
+        source_files: val_files,
+        entry_file: "index.html".into(),
+        manifest: make_manifest("normal"),
+        width: 540,
+        height: 960,
+        fps_num: 30,
+        fps_den: 1,
+        duration_ms: 1000,
+    };
+    assert_eq!(adapter.resolve_runtime().unwrap().version, "0.10.18");
+    if let ugli_core::graphics::SandboxCapability::DegradedTemplateOnly { .. } =
+        ugli_core::graphics::cached_sandbox_capability().capability
+    {
+        assert!(matches!(
+            adapter.validate(&input),
+            Err(GraphicsError::SandboxViolation(_))
+        ));
+        return;
+    }
+    let status = adapter.detect_availability();
+    assert!(
+        matches!(&status, EngineStatus::Installed { version, .. } if version == "0.10.18"),
+        "{status:?}"
+    );
+
+    let check_rep = adapter.validate(&input).expect("hyperframes check --json");
     assert!(
         check_rep.valid,
         "clean composition must pass check: {check_rep:?}"
