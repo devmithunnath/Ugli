@@ -55,6 +55,14 @@ fn escape(text: &str) -> String {
     }
     value
 }
+#[cfg(windows)]
+fn url(source: &Source) -> Result<String, ExportError> {
+    let url = reqwest::Url::from_file_path(dunce::simplified(&source.path))
+        .map_err(|()| ExportError::InvalidMetadata)?;
+    Ok(url.as_str().replace('&', "%26"))
+}
+
+#[cfg(not(windows))]
 fn url(source: &Source) -> Result<String, ExportError> {
     let path = source.path.to_str().ok_or(ExportError::InvalidMetadata)?;
     let mut result = String::from("file://");
